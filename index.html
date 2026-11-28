@@ -258,7 +258,7 @@ body.night .vcat{background:#2f7bff}body.night .vmsg{background:#3a3220;color:#f
 #intro{position:absolute;inset:0;z-index:50;background:#2a7fe0;display:grid;place-items:center;overflow:hidden;transition:opacity .5s ease}
 #intro .ibg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(24px) saturate(1.2);transform:scale(1.1)}
 #intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-#intro.bye{opacity:0;pointer-events:none} #intro{background:#1f2a44} #intro img{animation:ifade .5s ease both} @keyframes ifade{from{opacity:0}to{opacity:1}} #intro .ibar{position:absolute;left:50%;bottom:calc(9% + env(safe-area-inset-bottom));width:min(62vw,300px);height:18px;transform:translateX(-50%);border-radius:99px;background:rgba(15,29,58,.55);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);overflow:hidden} #intro .ibar i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#ffd21f,#ffb020);transform-origin:0 50%;transform:scaleX(.03);animation:ifill 4s cubic-bezier(.15,.7,.3,1) forwards} #intro.done .ibar i{animation:none;transform:scaleX(1);transition:transform .45s ease} @keyframes ifill{to{transform:scaleX(.88)}}
+#intro.bye{opacity:0;pointer-events:none} #intro{background:#1f2a44} #intro img{animation:ifade .5s ease both} @keyframes ifade{from{opacity:0}to{opacity:1}} #intro .ibar{position:absolute;left:50%;bottom:calc(9% + env(safe-area-inset-bottom));width:min(62vw,300px);height:18px;transform:translateX(-50%);border-radius:99px;background:rgba(15,29,58,.55);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);overflow:hidden} #intro .ibar i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#ffd21f,#ffb020);transform-origin:0 50%;transform:scaleX(.03);animation:ifill 4s cubic-bezier(.15,.7,.3,1) forwards} #intro.ready .ibar i{animation:none;transform:scaleX(1);transition:transform .45s ease} @keyframes ifill{to{transform:scaleX(.88)}}
 #ver{position:absolute;left:calc(12px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;font:700 11px/1 var(--body);color:rgba(15,29,58,.55);letter-spacing:.5px;pointer-events:none}
 #menu .levels{display:flex;justify-content:center;gap:2px;margin:10px auto 0;padding:3px;width:fit-content;max-width:calc(100% - 32px);align-self:center;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);border-radius:999px;box-shadow:0 4px 14px rgba(15,29,58,.10)}
 #nightBtn.isnight{background:#1b2a55}
@@ -411,7 +411,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v9.4</div>
+    <div id="ver">v9.5</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5376,7 +5376,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v9.4</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v9.5</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -8408,7 +8408,7 @@ $('setBtn').onclick=()=>{A();sfx.pop();openSettings(false);};
   document.addEventListener('pointerdown',()=>{A();greet();},{capture:true});}
 
 {const it=$('intro');it.querySelector('.ibg').style.backgroundImage=`url("${it.querySelector('img').src}")`;let gone=false;
-  const hide=()=>{if(gone)return;gone=true;it.classList.add('bye');setTimeout(()=>it.remove(),600);try{window.__autoGreet&&window.__autoGreet();}catch(e){}};const t0=(window.performance&&performance.now())||0;it.classList.add('done');setTimeout(hide,Math.max(1300,3800-t0));it.addEventListener('pointerdown',()=>{if(((window.performance&&performance.now())||0)>1500){it.classList.add('done');hide();}});}
+  const hide=()=>{if(gone)return;gone=true;it.classList.add('bye');setTimeout(()=>it.remove(),600);try{window.__autoGreet&&window.__autoGreet();}catch(e){}};const t0=(window.performance&&performance.now())||0;it.classList.add('ready');setTimeout(hide,Math.max(1300,3800-t0));it.addEventListener('pointerdown',()=>{if(((window.performance&&performance.now())||0)>1500){it.classList.add('ready');hide();}});}
 {const sh=$('sheet');const up=()=>document.body.classList.toggle('sheeting',!sh.hidden);new MutationObserver(up).observe(sh,{attributes:true,attributeFilter:['hidden']});up();}
 document.querySelectorAll('.coinIcon').forEach(s=>s.innerHTML=coinSvg);
 try{window.speechSynthesis&&window.speechSynthesis.getVoices();}catch(e){}
