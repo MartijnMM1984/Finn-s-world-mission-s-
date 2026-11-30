@@ -413,7 +413,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.0</div>
+    <div id="ver">v11.1</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5445,7 +5445,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.0</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.1</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -7347,10 +7347,14 @@ function startCity(m){
   function mudTex(){if(window.__mudT)return window.__mudT;return window.__mudT=tex(128,128,(q,w,hh)=>{q.clearRect(0,0,w,hh);const blob=(cx,cy,rr,c)=>{q.fillStyle=c;q.beginPath();for(let i=0;i<=18;i++){const a=i/18*Math.PI*2,k=rr*(.72+Math.sin(i*2.7+cx)*.18+Math.cos(i*1.3+cy)*.12);q.lineTo(cx+Math.cos(a)*k,cy+Math.sin(a)*k);}q.fill();};
     blob(64,64,40,'#6b4a2b');blob(56,58,26,'#7d5835');blob(70,72,14,'#5a3d22');[[22,30,8],[106,40,7],[100,100,9],[30,104,6],[64,14,5]].forEach(([a,b,rr])=>blob(a,b,rr,'#6b4a2b'));});}
   function mudPlace(obj,root,dirs,n,minD){const out=[],rc=new T.Raycaster(),bb=new T.Box3().setFromObject(obj);obj.updateMatrixWorld(true);let tries=0;
-    while(out.length<n&&tries++<n*14){const d=dirs[Math.floor(Math.random()*dirs.length)].clone().normalize();const p=new T.Vector3(bb.min.x+(bb.max.x-bb.min.x)*(.1+Math.random()*.8),bb.min.y+(bb.max.y-bb.min.y)*(.18+Math.random()*.5),bb.min.z+(bb.max.z-bb.min.z)*(.1+Math.random()*.8));
+    while(out.length<n&&tries++<n*14){const d=dirs[Math.floor(Math.random()*dirs.length)].clone().normalize();const p=new T.Vector3(bb.min.x+(bb.max.x-bb.min.x)*(.1+Math.random()*.8),bb.min.y+(bb.max.y-bb.min.y)*(.14+Math.random()*.38),bb.min.z+(bb.max.z-bb.min.z)*(.1+Math.random()*.8));
       rc.set(p.clone().addScaledVector(d,20),d.clone().negate());const h=rc.intersectObject(obj,true).find(q=>q.face&&q.object.visible);if(!h)continue;const nn=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(nn.dot(d)<.45)continue;
-      if(out.some(o=>o.p.distanceTo(h.point)<minD))continue;out.push({p:h.point.clone(),n:nn});}
-    return out.map(o=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshStandardMaterial({map:mudTex(),transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-2}));const s2=.8+Math.random()*.6;m.scale.set(s2,s2,1);
+      if(out.some(o=>o.p.distanceTo(h.point)<minD))continue;
+      {const s2=.55+Math.random()*.4,ta=new T.Vector3(0,1,0).cross(nn);if(ta.lengthSq()<1e-4)ta.set(1,0,0);ta.normalize();const tb=nn.clone().cross(ta).normalize();let ok=true;
+        for(const [a1,b1] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const q=h.point.clone().addScaledVector(ta,a1*s2*.42).addScaledVector(tb,b1*s2*.42);rc.set(q.clone().addScaledVector(nn,2),nn.clone().negate());const h2=rc.intersectObject(obj,true).find(z=>z.face&&z.object.visible);
+          if(!h2||Math.abs(h2.distance-2)>.12||h2.face.normal.clone().transformDirection(h2.object.matrixWorld).dot(nn)<.9){ok=false;break;}}
+        if(!ok)continue;out.push({p:h.point.clone(),n:nn,s:s2});}}
+    return out.map(o=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshStandardMaterial({map:mudTex(),transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-2}));const s2=o.s||.7;m.scale.set(s2,s2,1);
       const wp=o.p.clone().addScaledVector(o.n,.03);root.worldToLocal(wp);m.position.copy(wp);const look=o.p.clone().addScaledVector(o.n,1);root.worldToLocal(look);m.lookAt(look);m.rotateZ(Math.random()*6.3);root.add(m);return m;});}
   function mudOn(v){if(v&&!mudBuilt){mudBuilt=true;const p0=truck.position.clone(),r0=truck.rotation.y;truck.position.set(0,0,0);truck.rotation.y=0;truck.updateMatrixWorld(true);mudG.visible=false;
       mudPlace(truck,mudG,[new T.Vector3(1,.15,0),new T.Vector3(-1,.15,0),new T.Vector3(0,.2,-1),new T.Vector3(0,.2,1)],26,.55);truck.position.copy(p0);truck.rotation.y=r0;}mudG.visible=!!v;}
@@ -7427,11 +7431,11 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     traffic.forEach(c=>{if(tkClosed){const [qx,qz]=carPos(c);if(Math.hypot(qx-endP.x,qz-endP.z)<55||!c.g.visible){respawn(c);return;}}let want=c.v;const [x,z]=carPos(c),hx=c.ax==='x'?c.dir:0,hz=c.ax==='z'?c.dir:0;
       const near=(ox,oz,r)=>{const dx=ox-x,dz=oz-z,f=dx*hx+dz*hz,s=Math.abs(dx*hz-dz*hx);return f>0&&f<r&&s<2.6;};
       {const rx=x-tx,rz=z-tz,ahead=rx*st.hx+rz*st.hz,lat=Math.abs(rx*st.hz-rz*st.hx),same=hx*st.hx+hz*st.hz;let offT=0;const HR=st.honk>0?24:0,EMG=lstate.S||lstate.Z||st.sirT>0;
-        if(EMG&&same>.7&&ahead>-5&&ahead<34+HR&&lat<RW/2+2&&!c.lane){offT=LA-LI;if(ahead<14)want=Math.min(want,c.v*.6);}
+        const myL=(st.lo||LI)>(LI+LA)/2?1:0;if(EMG&&same>.7&&ahead>-5&&ahead<34+HR&&lat<RW/2+2&&c.lane===myL){offT=c.lane?LI-LA:LA-LI;if(ahead<14)want=Math.min(want,c.v*.6);}
         else if(EMG&&same<-.7&&ahead>-4&&ahead<36&&lat<RW+2&&!c.lane){offT=LA-LI;want=Math.min(want,4);}
         else if(Math.abs(same)<.3){const d=rx*st.hz-rz*st.hx,toward=d*(hx*st.hz-hz*st.hx)<0,ad=Math.abs(d);
           const TLh=truck.userData.kenney?3.6:2.6;if(toward&&ahead>-TLh-3&&ahead<45){if(ad>RW/2+.5&&ad<34)want=Math.min(want,Math.max(0,(ad-RW/2-2)*.9));else if(ad<=RW/2+.5)want=Math.max(want,c.v*1.3);}}
-        c.off=(c.off||0)+(offT-(c.off||0))*Math.min(1,dt*1.8);if(!c.lane&&c.off>LA-LI-.15){c.lane=1;c.off=0;}}
+        c.off=(c.off||0)+(offT-(c.off||0))*Math.min(1,dt*1.8);if(Math.abs(c.off)>LA-LI-.15){c.lane=c.off>0?1:0;c.off=0;}}
       {const TLh=truck.userData.kenney?3.6:2.6,fx2=hx,fz2=hz,fpx=x+fx2*3.2,fpz=z+fz2*3.2,rx2=fpx-tx,rz2=fpz-tz,al=Math.max(-TLh,Math.min(TLh,rx2*st.hx+rz2*st.hz)),qx=tx+st.hx*al,qz=tz+st.hz*al;if(Math.hypot(fpx-qx,fpz-qz)<2.4&&((tx-x)*fx2+(tz-z)*fz2)>0)want=0;}if(!c.ev){const ld=carLight(c);if(ld!=null)want=Math.min(want,ld<.4?0:Math.sqrt(ld*2*6));}
       if(WBLK.length)WBLK.forEach(([bx,bz,zz])=>{if(zz){const dx=bx-x,dz=bz-z,f=dx*hx+dz*hz,sd=Math.abs(dx*hz-dz*hx);if(f>0&&f<22&&sd<RW)want=Math.min(want,f>5.5?(f-5.5)*.7:0);}else if(near(bx,bz,16))want=0;});
       {const X=XL[c.ax+':'+c.line];if(X&&(X.closed||X.ang<1.3)){const cu=X.ax==='z'?X.cz:X.cx,dd=(cu-c.dir*4.9-(c.p+c.dir*2.4))*c.dir;if(dd>-1.2&&dd<38)want=Math.min(want,dd<.3?0:Math.sqrt(dd*2*6));}}
@@ -8179,7 +8183,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       st.hx=Math.sin(a)*o[0]+Math.cos(a)*i[0];st.hz=Math.sin(a)*o[1]+Math.cos(a)*i[1];st.v+=(target*.75-st.v)*Math.min(1,dt*2);
       if(a>=Math.PI/2){st.d=tr.o;st.turn=null;st.hx=o[0];st.hz=o[1];afterNode(tr.node,tr.o,tr.i);}return;}
     const fx=DV[st.d][0],fz=DV[st.d][1];let stopAt=null;
-    {const n0=nodes[st.ni],tg=(n0&&n0.end&&!ROAM.on)?SH+LO:LI;st.lo+=(tg-st.lo)*Math.min(1,dt*2.4);}
+    {const n0=nodes[st.ni],tg=(n0&&n0.end&&!ROAM.on)?SH+LO:st.laneR?LA:LI;st.lo+=(tg-st.lo)*Math.min(1,dt*2.4);}
     if(st.wrong>0){st.wrong-=dt;if(st.wrong<=0){resetToNode();return;}}
     else if(n){const [jx,jz]=nodePos(n),dist=(jx-st.x)*fx+(jz-st.z)*fz;
       if(n.end){stopAt=dist;if(dist<.2){st.x=jx;st.z=jz;arrive();return;}}
@@ -8212,9 +8216,9 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const spotsF=[[-2.6,7.9],[1.6,7.7],[5.6,7.9]].slice(0,S.level==='beginner'?2:3);
     spotsF.forEach(([u,w],i)=>{const F=ffHuman();F.g.visible=false;scene.add(F.g);XTRA.push(F.g);const [gx,gz]=tkP(u,w);
       const nz=new T.Group();nz.position.set(0,1.02,.5);F.g.add(nz);const n1=cyl(nz,.07,.09,.5,NOZ,0,0,0,10);n1.rotation.x=Math.PI/2;const n2=cyl(nz,.09,.09,.12,HOSE,0,0,-.25,10);n2.rotation.x=Math.PI/2;nz.visible=false;
-      crew2.push({F,nz,stage:0,t:-i*.45,ex:tp(1.6-i*1.1,1.05),out:tp(1.6-i*1.1,2.3),locker:tp(-1.2-i*.9,2.1),goal:new T.Vector3(gx,.26,gz),pump:tp(-1.5-i*.3,1.3,.8),hose:null,ht:0,ph:0});});
+      const RB=truck.userData.kenney?4.1:3.1;crew2.push({F,nz,stage:0,t:-i*.6,ex:tp(1.6-i*1.1,1.05),out:tp(1.6-i*1.1,2.3),locker:tp(-RB-.9,-.7+i*.8),goal:new T.Vector3(gx,.26,gz),pump:tp(-RB+.1,-.5+i*.55,.75),hose:null,ht:0,ph:0,rear:true});});
     dmsg('De brandweermannen pakken de slangen!',2400);say('We zijn er! De brandweermannen stappen uit en pakken de slangen.');}
-  function hoseUpd(c){const hand=new T.Vector3(0,1.02,.3);c.F.g.localToWorld(hand);const foot=c.F.g.position.clone();const pts=[c.pump.clone(),c.pump.clone().setY(.12).add(new T.Vector3(destRight[0]*.6,0,destRight[1]*.6))];
+  function hoseUpd(c){const hand=new T.Vector3(0,1.02,.3);c.F.g.localToWorld(hand);const foot=c.F.g.position.clone();const pts=[c.pump.clone(),c.pump.clone().setY(.12).add(c.rear?new T.Vector3(-st.hx*.7,0,-st.hz*.7):new T.Vector3(destRight[0]*.6,0,destRight[1]*.6))];
     const a=pts[1],n=5;for(let i=1;i<n;i++){const u=i/n;const q=new T.Vector3().lerpVectors(a,foot,u);q.y=.1;q.x+=Math.sin(u*Math.PI)*(c.side||.8)*st.hx;q.z+=Math.sin(u*Math.PI)*(c.side||.8)*st.hz;pts.push(q);}
     pts.push(foot.clone().setY(.12).add(new T.Vector3(0,0,0)).lerp(hand,.1).setY(.12));pts.push(hand);
     const geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts),48,.11,7,false);if(c.hose){c.hose.geometry.dispose();c.hose.geometry=geo;}else{c.hose=new T.Mesh(geo,HOSE);c.hose.castShadow=false;scene.add(c.hose);XTRA.push(c.hose);}}
@@ -8222,7 +8226,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const go=(a,b,sp,mode)=>{const d=a.distanceTo(b),u=Math.min(1,c.t*sp/Math.max(.01,d));F.g.position.lerpVectors(a,b,u);F.g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);c.ph+=dt*7;hPose(F,mode,c.ph,dt);return u>=1;};
       if(c.stage===0){if(go(c.ex,c.out,2.4,'walk')){c.stage=1;c.t=0;}}
       else if(c.stage===1){if(go(c.out,c.locker,2.2,'run')){c.stage=2;c.t=0;}}
-      else if(c.stage===2){F.g.rotation.y=Math.atan2(-st.hx,-st.hz);hPose(F,c.t<.5?'point':'hold',0,dt);if(c.t>.4&&!c.nz.visible){c.nz.visible=true;sfx.pop();}if(c.nz.visible){c.ht-=dt;if(c.ht<=0){c.ht=.1;hoseUpd(c);}}if(c.t>.85){c.stage=3;c.t=0;}}
+      else if(c.stage===2){F.g.rotation.y=c.rear?Math.atan2(st.hx,st.hz):Math.atan2(-st.hx,-st.hz);hPose(F,c.t<.6?'point':'hold',0,dt);if(c.t>.5&&!c.nz.visible){c.nz.visible=true;sfx.pop();}if(c.nz.visible){c.ht-=dt;if(c.ht<=0){c.ht=.1;hoseUpd(c);}}if(c.t>1.3){c.stage=3;c.t=0;}}
       else if(c.stage===3){const done=go(c.locker,c.goal,2.1,'carry');c.ht-=dt;if(c.ht<=0){c.ht=.1;hoseUpd(c);}if(done){c.stage=4;c.t=0;hoseUpd(c);}}
       else{hPose(F,c.cheer?'cheer':'hold',c.ph+=dt*2,dt);const tgt=c.aim||new T.Vector3(...[dest2[0],0,dest2[1]]);const want=Math.atan2(tgt.x-F.g.position.x,tgt.z-F.g.position.z);let dA=((want-F.g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;F.g.rotation.y+=dA*Math.min(1,dt*5);
         if(c.cheer)c.nz.visible=false;}
@@ -8292,7 +8296,10 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     if(tp==='pointermove'){if(st.pd&&st.phase==='cat'&&LV.aim&&st.catT<0){const dx=e.clientX-st.pd.x;st.yaw=st.pd.yaw0-dx*.012;}return;}
     if(tp==='pointercancel'){st.pd=null;return;}
     if(tp!=='pointerup'||!st.pd)return;const dx=e.clientX-st.pd.x,dy=e.clientY-st.pd.y;st.pd=null;A();
-    if(st.phase==='drive'){if(Math.abs(dx)<18&&Math.abs(dy)<18)choose('straight');}
+    if(st.phase==='drive'){if(Math.abs(dx)<18&&Math.abs(dy)<18){const n=nodes[st.ni];let pend=false;if(n&&n.decide&&st.choice==null&&!st.turn){const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];pend=dist<TR+30;}
+      if(pend)choose('straight');else{// tik rechts of links van de wagen: van rijstrook wisselen
+        const [qx,qz]=truckPose(),v=new T.Vector3(qx,1,qz).project(cam),r=cvs.getBoundingClientRect(),sx=r.left+(v.x+1)/2*r.width,R=e.clientX>sx;
+        if(R!==!!st.laneR){st.laneR=R;tone(R?660:520,.07,'triangle',.06);tone(R?880:440,.07,'triangle',.05,.08);}}}}
     else if(st.phase==='fight'){if(Math.abs(dx)<20&&Math.abs(dy)<20)tapAt(e.clientX,e.clientY);}
     else if(st.phase==='cat'){if(!LV.aim||Math.abs(dx)<14)catTap();}
     else if(st.phase==='amb'){if(Math.abs(dx)<20&&Math.abs(dy)<20)ambTap(e.clientX,e.clientY);}
@@ -8365,7 +8372,7 @@ if(TRN){engSet(0);}else if(st.phase==='drive'){engStart('truck');engSet(st.v/LV.
     if(TRN&&TRAIN){[cp,cl]=trainCam();}
     else if(st.phase==='drive'){const cb=truck.userData.kenney?(AMBK||LK||POLF||MONF?14.5:16):13,ch=truck.userData.kenney?(LK||POLF||MONF?7.6:8.6):7;cp=new T.Vector3(px-st.hx*cb,ch,pz-st.hz*cb);cl=new T.Vector3(px+st.hx*10,1,pz+st.hz*10);if(FREE){const cL=(a,b,v)=>Math.max(a*B-RW/2-.4,Math.min(b*B+RW/2+.4,v));cp.x=cL(-EXT,EXT,cp.x);cp.z=cL(-EXT,EXT,cp.z);}}
     else{const n=[-destRight[0],-destRight[1]],side=[st.hx,st.hz];
-      if(TK&&!crewReady&&crew2.length){const a=tkP(17,11.5),b=tkP(-.5,5.2);cp=new T.Vector3(a[0],11.5,a[1]);cl=new T.Vector3(b[0],-.6,b[1]);}
+      if(TK&&!crewReady&&crew2.length){const r=destRight;cp=new T.Vector3(px-st.hx*17-r[0]*7,11.5,pz-st.hz*17-r[1]*7);cl=new T.Vector3(px-st.hx*1.5+r[0]*2.6,.5,pz-st.hz*1.5+r[1]*2.6);}
       else if(LD){const q=[-6,-18,19,1,13,2],a=tkP(q[0],q[1]),b=tkP(q[3],q[4]);cp=new T.Vector3(a[0],q[2],a[1]);cl=new T.Vector3(b[0],q[5],b[1]);}
       else if(TK){const a=tkP(-31,-3),b=tkP(2,5);cp=new T.Vector3(a[0],12.5,a[1]);cl=new T.Vector3(b[0],1.2,b[1]);}
       else if(kind==='fire'){cp=new T.Vector3(px+n[0]*7-side[0]*12,6,pz+n[1]*7-side[1]*12);cl=new T.Vector3(dest[0],4.5,dest[1]);}
