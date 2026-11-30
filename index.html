@@ -427,7 +427,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.14</div>
+    <div id="ver">v11.15</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5473,7 +5473,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.14</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.15</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -7519,11 +7519,11 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       if((ax==='z'&&badX.has(line))||(ax==='x'&&badZ.has(line)))continue;
       if(tkClosed&&(ax==='z'?Math.abs(line*B-endP.x)<40:Math.abs(line*B-endP.z)<40))continue;
       c.ax=ax;c.dir=dir;c.line=line;c.seg=null;{const X=XL[ax+':'+line];c.p=dir>0?(X&&X.out<0?(FREE?-EXT*B-6:X.rc-68):(ax==='z'?gz0:gx0)*B-6):(X&&X.out>0?(FREE?EXT*B+6:X.rc+68):(ax==='z'?gz1:gx1)*B+6);}c.v=6+Math.random()*2.5;c.cur=c.v;c.g.visible=true;return;}c.g.visible=false;c.p=-1e4;}
-  const NCAR=FREE?(S.level==='beginner'?24:28):S.level==='beginner'?11:15;const CARM=['sedan','taxi','suv','van','hatchback-sports','delivery','sedan-sports','suv-luxury','truck','sedan','taxi','suv'];for(let i=0;i<NCAR;i++){const g=USEM?fwMesh('car/'+CARM[i%CARM.length],0,false,1.35):build(()=>K.sedan(tcols[i%tcols.length],SEDP));scene.add(g);const c={g};
+  const NCAR=FREE?(S.level==='beginner'?40:46):S.level==='beginner'?11:15;const CARM=['sedan','taxi','suv','van','hatchback-sports','delivery','sedan-sports','suv-luxury','truck','sedan','taxi','suv'];for(let i=0;i<NCAR;i++){const g=USEM?fwMesh('car/'+CARM[i%CARM.length],0,false,1.35):build(()=>K.sedan(tcols[i%tcols.length],SEDP));scene.add(g);const c={g};
     if(NIGHT){const bb=new T.Box3().setFromObject(g);const HLm=new T.MeshBasicMaterial({color:lin('#fff6d8')}),TLm=new T.MeshBasicMaterial({color:lin('#ff2a1a')});
       [-1,1].forEach(k=>{const w=(bb.max.x-bb.min.x)*.32;add(g,new T.SphereGeometry(.13,8,6),HLm,k*w,.75,bb.max.z-.05,{ns:true});add(g,new T.BoxGeometry(.28,.12,.05),TLm,k*w,.85,bb.min.z+.02,{ns:true});});
       const cone=new T.Mesh(new T.ConeGeometry(1.1,6,12,1,true),new T.MeshBasicMaterial({color:lin('#fff1c4'),transparent:true,opacity:.1,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));cone.rotation.x=-Math.PI/2;cone.position.set(0,.6,bb.max.z+3);g.add(cone);
-      const pd=new T.Mesh(new T.PlaneGeometry(3.2,5),new T.MeshBasicMaterial({map:poolTex(),color:lin('#fff0c0'),transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false}));pd.rotation.x=-Math.PI/2;pd.position.set(0,.06,bb.max.z+3);g.add(pd);}if(FREE&&i>=NCAR-8)c.outer=true;respawn(c);if(c.outer){c.p=c.seg[0]+8+Math.random()*(c.seg[1]-c.seg[0]-16);}else{const span=(c.ax==='z'?(gz1-gz0):(gx1-gx0))*B;c.p+=(c.dir>0?1:-1)*(i/NCAR)*span;for(let k=0;k<6;k++){const [qx,qz]=carPos(c);if(Math.hypot(qx,qz+1.5*B)>18)break;c.p+=c.dir*12;}}traffic.push(c);}
+      const pd=new T.Mesh(new T.PlaneGeometry(3.2,5),new T.MeshBasicMaterial({map:poolTex(),color:lin('#fff0c0'),transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false}));pd.rotation.x=-Math.PI/2;pd.position.set(0,.06,bb.max.z+3);g.add(pd);}if(FREE&&i>=NCAR-12)c.outer=true;respawn(c);if(c.outer){c.p=c.seg[0]+8+Math.random()*(c.seg[1]-c.seg[0]-16);}else{const span=(c.ax==='z'?(gz1-gz0):(gx1-gx0))*B;c.p+=(c.dir>0?1:-1)*(i/NCAR)*span;for(let k=0;k<6;k++){const [qx,qz]=carPos(c);if(Math.hypot(qx,qz+1.5*B)>18)break;c.p+=c.dir*12;}}traffic.push(c);}
   function carPos(c){const o=(c.lane?LA:LI)+(c.off||0);return c.ax==='z'?[c.line*B-c.dir*o,c.p]:[c.p,c.line*B+c.dir*o];}
   /* ---- stoplichten op de kruispunten van de route ---- */
   const TL=new Map();{const POLE=STD('#3a3f47',{metalness:.5,roughness:.5}),HEAD=STD('#15171b',{roughness:.6}),LINE=STD('#f2f2f2',{roughness:.7});
@@ -7564,6 +7564,13 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       c.g.userData.wheels.forEach(w=>w.rotation.x+=c.cur*dt/.37);
       const lim=c.seg?c.seg.slice():c.ax==='z'?[gz0*B-8,gz1*B+8]:[gx0*B-8,gx1*B+8];{const XX=!c.seg&&XL[c.ax+':'+c.line];if(XX){if(XX.out<0)lim[0]=FREE?-EXT*B-8:XX.rc-72;else lim[1]=FREE?EXT*B+8:XX.rc+72;}}if(c.p<lim[0]||c.p>lim[1])respawn(c);});
     for(let i=traffic.length-1;i>=0;i--)if(traffic[i].dead){scene.remove(traffic[i].g);traffic.splice(i,1);}
+    // vrij rijden: auto's die ver weg zijn komen terug in de buurt, zodat er altijd verkeer om je heen rijdt
+    if(FREE&&!tkClosed){st.trT=(st.trT||0)-dt;const core=(gx1+.5)*B;if(st.trT<=0&&Math.abs(tx)<core&&Math.abs(tz)<core){st.trT=.6;
+      const far=traffic.filter(c=>!c.ev&&!c.outer&&c.g.visible&&(()=>{const [x,z]=carPos(c);return Math.hypot(x-tx,z-tz)>190;})());
+      if(far.length){const c=far[Math.floor(Math.random()*far.length)];for(let k=0;k<8;k++){const ax=Math.random()<.5?'z':'x',cl=(v,a,b)=>Math.max(a,Math.min(b,v)),line=ax==='z'?cl(Math.round(tx/B)+Math.floor(Math.random()*7)-3,gx0,gx1):cl(Math.round(tz/B)+Math.floor(Math.random()*7)-3,gz0,gz1);
+        if((ax==='z'&&badX.has(line))||(ax==='x'&&badZ.has(line)))continue;const along=ax==='z'?tz:tx,sg=Math.random()<.5?1:-1,p=cl(along+sg*(75+Math.random()*70),(ax==='z'?gz0:gx0)*B-4,(ax==='z'?gz1:gx1)*B+4),dir=Math.random()<.5?1:-1;
+        const nx=ax==='z'?line*B:p,nz=ax==='z'?p:line*B;{const dx=nx-tx,dz=nz-tz,dd=Math.hypot(dx,dz);if(dd<65)continue;if(dd<130&&(dx*st.hx+dz*st.hz)/dd>.45)continue;}if(traffic.some(o=>o!==c&&o.ax===ax&&o.line===line&&o.dir===dir&&Math.abs(o.p-p)<14))continue;
+        c.ax=ax;c.line=line;c.dir=dir;c.p=p;c.seg=null;c.lane=Math.random()<.6?1:0;c.off=0;c.v=6+Math.random()*2.5;c.cur=c.v;break;}}}}
     stepCross(dt,tx,tz);}
   const walkers=[];const shirts=['#e63b2e','#2f7bff','#ffd21f','#3fc36b','#9b5de5','#ff8a3d','#ffffff'],skins=['#f0c39b','#c98f63','#8d5a3b','#f5d2b3'],hairs=['#2b1d12','#6b4423','#d9b26a','#1d1d1d'];
   const rNodes=nodes.filter(n=>!n.end);for(let i=0;i<(NIGHT?12:48);i++){const rn=rNodes[Math.floor(Math.random()*rNodes.length)];const gx=Math.max(gx0,Math.min(gx1-1,rn.gx-(Math.random()<.5?1:0))),gz=Math.max(gz0,Math.min(gz1-1,rn.gz-(Math.random()<.5?1:0))),cx=(gx+.5)*B,cz=(gz+.5)*B;
