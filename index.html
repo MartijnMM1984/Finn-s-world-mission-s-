@@ -416,7 +416,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.3</div>
+    <div id="ver">v11.4</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5449,7 +5449,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.3</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.4</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6683,7 +6683,7 @@ function startCity(m){
     return {xW,xE,zS,zN,R,L,at,segs,sOn};})():null;
   const ZOO=TRN?(()=>{const q=TR_.segs[6];return {q,x:TR_.xW,zt:TR_.zN-TR_.R,tin:q.s0+4,tout:q.s0+40,bias:0};})():null;
   const inZoo=(x,z)=>!!ZOO&&x>ZOO.x-78&&x<ZOO.x+13&&z<ZOO.zt-4&&z>ZOO.zt-190;
-  const inAir=(x,z)=>TRN&&Math.abs(x-(gx0+gE)/2*B)<205&&z>TR_.zN+B*.62&&z<TR_.zN+B*4.2;
+  const inAir=(x,z)=>TRN&&Math.abs(x-((gE+.5)*B-70))<205&&z>TR_.zN+B*.4&&z<TR_.zN+B*3.4;
   const XS=[];{const RAILS0=!!(ASSETS&&ASSETS.ok&&FWA_HDR.m['train/track']);if(RAILS0){const cl=(v,a,b)=>Math.max(a+1,Math.min(b-1,v)),gxm=Math.round((gx0+gx1)/2),gzm=Math.round((gz0+gz1)/2);
     const xs=cl(gxm+2,gx0,gx1),xn=cl(gxm-2,gx0,gx1),zw=TRN?cl(gzm-2,gz0,gz1):cl(gzm+2,gz0,gz1),ze=cl(gzm-2,gz0,gz1);
     if(FREE)XS.push({ax:'z',line:-3,rc:(gz0-.5)*B,out:-1,cx:-3*B,cz:(gz0-.5)*B,seg:0},{ax:'z',line:3,rc:(gz1+.5)*B,out:1,cx:3*B,cz:(gz1+.5)*B,seg:4},{ax:'x',line:-3,rc:(gx0-.5)*B,out:-1,cx:(gx0-.5)*B,cz:-3*B,seg:6},{ax:'x',line:3,rc:(gE+.5)*B,out:1,cx:(gE+.5)*B,cz:3*B,seg:2});
@@ -6697,14 +6697,15 @@ function startCity(m){
   const nearStn=(x,z)=>STN.some(o=>{const p=TR_.at(o.sP);return Math.hypot(p.x-x,p.z-z)<30;});
   const outerInd=[],outerMills=[],trkInd=[],WPK=[],ROADSEG=new Set(),RAILTREES=[],RAILBENCH=[];const RAILS=!!(ASSETS&&ASSETS.ok&&FWA_HDR.m['train/track']);const railLines=[];
   {const RR=3,inJ=(x,z)=>x>=gx0&&x<=gx1&&z>=gz0&&z<=gz1,inBlk=(x,z)=>x>=gx0&&x<gx1&&z>=gz0&&z<gz1;
-    const rRoads=[],rJunc=[],rBlocks=[],rBld=[],rTrunk=[],rCrown=[],rPark=[],rPond=[];
+    const rRoads=[],rJunc=[],rBlocks=[],rBld=[],rTrunk=[],rCrown=[],rPark=[],rPond=[],rGrass=[];
+    const railGrass=(cx,cz,ax,az)=>{const h=(B-RW)/2,g=3.7,X=az?[[-h,-g],[g,h]]:[[-h,h]],Z=ax?[[-h,-g],[g,h]]:[[-h,h]];X.forEach(([a,b])=>Z.forEach(([c,d])=>rGrass.push({x:cx+(a+b)/2,z:cz+(c+d)/2,y:.13,sx:b-a,sy:1,sz:d-c})));};
     for(let gx=gx0-RR;gx<=gx1+RR;gx++)for(let gz=gz0-RR;gz<=gz1+RR;gz++){
       if(!inJ(gx,gz))rJunc.push({x:gx*B,z:gz*B,y:.02});
       if(gz<gz1+RR&&!(gx>=gx0&&gx<=gx1&&gz>=gz0&&gz<gz1)&&!(XS.length&&(gz===gz0-1||gz===gz1)&&!xRoad('x',(gz+.5)*B,gx)))rRoads.push({x:gx*B,z:(gz+.5)*B,y:.02});
       if(gx<gx1+RR&&!(gz>=gz0&&gz<=gz1&&gx>=gx0&&gx<gx1)&&!(XS.length&&(gx===gx0-1||gx===gE)&&!xRoad('z',(gx+.5)*B,gz)))rRoads.push({x:(gx+.5)*B,z:gz*B,y:.02,r:Math.PI/2});
       if(gx<gx1+RR&&gz<gz1+RR&&!inBlk(gx,gz)){const cx=(gx+.5)*B,cz=(gz+.5)*B;rBlocks.push({x:cx,z:cz,y:.13});if(TRN&&gx===gx1+1&&gz>=gz0&&gz<gz1){outerInd.push([cx,cz]);continue;}
-        if(RAILS&&(gz===gz0-1||gz===gz1||gx===gx0-1||gx===gE)){if(TRN&&gx===gE&&gz>=gz0&&gz<gz1){trkInd.push([cx,cz]);rBlocks.pop();rPark.push({x:cx,z:cz,y:.17});continue;}if(TRN&&nearStn(cx+B*.3,cz+B*.3))continue;rBlocks.pop();rPark.push({x:cx,z:cz,y:.17});{const ax=(gz===gz0-1||gz===gz1),az=(gx===gx0-1||gx===gE);
-          for(let k=0;k<8;k++){let tx,tz,ok=false;for(let q=0;q<10&&!ok;q++){tx=cx+(Math.random()-.5)*(B-RW-5);tz=cz+(Math.random()-.5)*(B-RW-5);ok=(!ax||Math.abs(tz-cz)>6)&&(!az||Math.abs(tx-cx)>6);}if(!ok)continue;const s=.85+Math.random()*.55;rTrunk.push({x:tx,z:tz,y:1.2*s,sx:s,sy:s,sz:s});const cr={x:tx,z:tz,y:3.4*s,sx:s*1.15,sy:s,sz:s*1.15,c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])};rCrown.push(cr);RAILTREES.push(cr);}
+        if(RAILS&&(gz===gz0-1||gz===gz1||gx===gx0-1||gx===gE)){if(TRN&&gx===gE&&gz>=gz0&&gz<gz1){trkInd.push([cx,cz]);rBlocks.pop();railGrass(cx,cz,false,true);continue;}if(TRN&&nearStn(cx+B*.3,cz+B*.3))continue;rBlocks.pop();{const ax=(gz===gz0-1||gz===gz1),az=(gx===gx0-1||gx===gE);railGrass(cx,cz,ax,az);
+          for(let k=0;k<8;k++){let tx,tz,ok=false;for(let q=0;q<10&&!ok;q++){tx=cx+(Math.random()-.5)*(B-RW-5);tz=cz+(Math.random()-.5)*(B-RW-5);ok=(!ax||Math.abs(tz-cz)>6)&&(!az||Math.abs(tx-cx)>6)&&!(TRN&&tz-TR_.zN>2&&Math.abs(tx-((gE+.5)*B-70))<200);}if(!ok)continue;const s=.85+Math.random()*.55;rTrunk.push({x:tx,z:tz,y:1.2*s,sx:s,sy:s,sz:s});const cr={x:tx,z:tz,y:3.4*s,sx:s*1.15,sy:s,sz:s*1.15,c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])};rCrown.push(cr);RAILTREES.push(cr);}
           if(TRN&&!(ax&&az)&&Math.random()<.55)RAILBENCH.push([cx,cz,ax,az]);}continue;}
         const ring=Math.max(gx<gx0?gx0-gx:gx>=gx1?gx-gx1+1:0,gz<gz0?gz0-gz:gz>=gz1?gz-gz1+1:0);
         if(RAILS&&ring>=2&&Math.random()<.3&&outerInd.length<10){outerInd.push([cx,cz]);continue;}
@@ -6723,6 +6724,7 @@ function startCity(m){
     inst(rg2,new T.MeshStandardMaterial({map:roadT,roughness:.85}),rRoads);inst(jg2,new T.MeshStandardMaterial({map:aspT,roughness:.85}),rJunc);
     inst(new T.BoxGeometry(B-RW,.26,B-RW),new T.MeshStandardMaterial({map:pavT,roughness:.9}),rBlocks);
     inst(new T.BoxGeometry(B-RW-4,.3,B-RW-4),new T.MeshStandardMaterial({map:gT,roughness:.95}),rPark);
+    inst(new T.BoxGeometry(1,.26,1),new T.MeshStandardMaterial({map:gT,roughness:.95}),rGrass);
     inst(new T.CylinderGeometry(.5,.5,.1,24),STD('#5fb3e6',{roughness:.1,metalness:.2}),rPond);
     const flatT=tex(128,256,(x,W,H)=>{x.fillStyle='#ffffff';x.fillRect(0,0,W,H);for(let r=0;r<8;r++)for(let c=0;c<4;c++){x.fillStyle='#e9eef3';x.fillRect(8+c*30,10+r*31,22,22);x.fillStyle=Math.random()<.25?'#ffe7a3':'#3d5874';x.fillRect(10+c*30,12+r*31,18,18);}});
     flatT.wrapT=T.RepeatWrapping;const fm=new T.MeshStandardMaterial({map:flatT,roughness:.8}),rm2=STD('#5b6068',{roughness:.9});
@@ -6829,7 +6831,7 @@ function startCity(m){
       [[-5.5,-4.5],[5.5,4.5]].forEach(([ox,oz],j)=>{const nm='ind/building-'+OB[(i*3+j*5)%OB.length];fwGeo(nm);const bx=ASSETS.box[nm];const S=Math.min(6,10/(bx.max.x-bx.min.x),9/(bx.max.z-bx.min.z));indAdd(nm,cx+ox,cz+oz,yaw,S,.27);});
       if(i%3===0){indAdd('ind/chimney-large',cx+6,cz-6,0,7,.27);}else if(i%3===1){indAdd('ind/chimney-medium',cx-6,cz+6,0,9,.27);chims.push([cx-6,1.925*9+.8,cz+6]);}else{indAdd('ind/water-tower',cx-6,cz+6,0,7,.27);}
       indAdd('ind/shipping-container-'+'abc'[i%3],cx+7,cz+2,0,7.4,.27);indAdd('ind/shipping-container-'+'bca'[i%3],cx+9.8,cz+2,0,7.4,.27);});
-    trkInd.forEach(([cx,cz],i)=>{if(nearStn(cx,cz))return;const C='abc';indAdd('ind/shipping-container-'+C[i%3],cx-8.2,cz-5,0,7.4,.27);indAdd('ind/shipping-container-'+C[(i+1)%3],cx-8.2,cz-2.2,0,7.4,.27);indAdd('ind/shipping-container-'+C[(i+2)%3],cx-8.2,cz-3.6,0,7.4,3.1);
+    trkInd.forEach(([cx,cz],i)=>{if(nearStn(cx,cz)||(TRN&&cz>TR_.zN-B*2.6))return;const C='abc';indAdd('ind/shipping-container-'+C[i%3],cx-8.2,cz-5,0,7.4,.27);indAdd('ind/shipping-container-'+C[(i+1)%3],cx-8.2,cz-2.2,0,7.4,.27);indAdd('ind/shipping-container-'+C[(i+2)%3],cx-8.2,cz-3.6,0,7.4,3.1);
       indAdd('ind/shipping-container-'+C[(i+1)%3],cx+8.2,cz+4,0,7.4,.27);if(i%2)indAdd('ind/water-tower',cx+8,cz-6,0,6,.27);else indAdd('ind/chimney-medium',cx+8,cz-6,0,7,.27);});
     outerMills.forEach(([cx,cz],i)=>{const g=fwMesh('ind/windmill',0,NIGHT,17);if(!g)return;g.position.set(cx+(i%2?5:-5),.3,cz+(i%2?-4:4));g.rotation.y=Math.atan2(-cx,-cz)+Math.PI/2;scene.add(g);g.userData.wheels.forEach(w=>w.rotation.x=Math.random()*6);mills.push(g);});
     Object.keys(IG).forEach(nm=>fwInst(scene,nm,0,IG[nm],NIGHT));}
@@ -7333,6 +7335,7 @@ function startCity(m){
           if(u>=1){const a=Z.a;Z.a=Z.b;Z.b=a;Z.st='wait';Z.t=14+Math.random()*26;if(Z.p.isChar)Z.p.play('idle');}}
         if(Z.p.isChar&&Z.p.g.visible)Z.p.upd(dt);else if(!Z.p.isChar&&Z.st==='go')hPose(Z.p,'walk',t*5.2);}};}
 
+  if(TRN&&!NIGHT&&!RAIN){scene.fog.near=140;scene.fog.far=380;cam.far=600;cam.updateProjectionMatrix();}
   /* trein-missie: bankjes met zwaaiende mensen, vogels in de bomen en een vliegveld in de verte */
   let stepTrack=()=>{};
   if(TRN){const pk=a=>a[Math.floor(Math.random()*a.length)];const WD=STD('#9a6a3c',{roughness:.85}),MT=STD('#3a3f48',{roughness:.6});
@@ -7346,24 +7349,25 @@ function startCity(m){
         const lx=(i-(nP-1)/2)*1.2+ (nP===1?(Math.random()-.5)*1.4:0);H.g.position.set(bx+t[0]*lx+n[0]*.75,.3,bz+t[1]*lx+n[1]*.75);H.g.rotation.y=yaw;scene.add(H.g);H.ph=Math.random()*6;H.mode='idle';fans.push(H);}});
     const birds=RAILTREES.length?skyLife(scene,RAILTREES.filter(c=>!inZoo(c.x,c.z)).map(c=>({x:c.x,y:c.y,z:c.z,r:1.8*(c.sx||1),sy:c.sy||1})),{perched:18,noHeli:true,flockY:10,scare:9}):null;
     // vliegveld ten noorden van het spoor
-    const AX=(gx0+gE)/2*B,AZ=TR_.zN+B*2.6,RL=330,RWD=34;
+    const AX=TR_.xE-70,AZ=TR_.zN+92,RL=340,RWD=30;
     {const flat=(w,d,col,x,z,y)=>{const ge=new T.PlaneGeometry(w,d);ge.rotateX(-Math.PI/2);const m=new T.Mesh(ge,STD(col,{roughness:1}));m.position.set(x,y,z);m.receiveShadow=true;scene.add(m);return m;};
-      flat(RL+80,B*2.5,NIGHT?'#3e6a33':'#86c95f',AX,AZ+B*.3,.05);flat(RL,RWD,'#4d525b',AX,AZ,.08);
-      for(let x=-RL/2+20;x<RL/2-20;x+=18)flat(9,1.1,'#f4f4f4',AX+x,AZ,.1);
-      [-1,1].forEach(k=>{for(let i=0;i<8;i++)flat(10,1.6,'#f4f4f4',AX+k*(RL/2-8),AZ-RWD/2+4+i*3.7,.1);});
-      flat(RL-40,1,'#f2c230',AX,AZ-RWD/2-9,.1);flat(170,40,'#7a7f88',AX,AZ-RWD/2-30,.09);flat(20,22,'#7a7f88',AX-60,AZ-RWD/2-10,.09);flat(20,22,'#7a7f88',AX+60,AZ-RWD/2-10,.09);
+      flat(RL+80,130,NIGHT?'#3e6a33':'#86c95f',AX,AZ-12,.05);flat(RL,RWD,'#4d525b',AX,AZ,.16);
+      for(let x=-RL/2+20;x<RL/2-20;x+=18)flat(9,1.1,'#f4f4f4',AX+x,AZ,.18);
+      [-1,1].forEach(k=>{for(let i=0;i<7;i++)flat(10,1.6,'#f4f4f4',AX+k*(RL/2-8),AZ-RWD/2+4+i*3.7,.18);});
+      flat(RL-40,1,'#f2c230',AX,AZ-RWD/2-7,.1);flat(170,26,'#7a7f88',AX,AZ-RWD/2-20,.09);
       const glass=STD('#8fd0ff',{roughness:.15,metalness:.3}),wall=STD('#eef1f5',{roughness:.6}),roofM=STD('#5b6270',{roughness:.8});
-      const term=new T.Group();term.position.set(AX,0,AZ-RWD/2-58);scene.add(term);box(term,120,10,22,wall,0,5,0,{});box(term,118,5,22.4,glass,0,5.5,0);box(term,124,1.2,26,roofM,0,10.6,0);
-      const tw=new T.Group();tw.position.set(AX+80,0,AZ-RWD/2-48);scene.add(tw);cyl(tw,2.2,2.8,26,wall,0,13,0,16);cyl(tw,5,4,4.2,glass,0,28,0,16);cyl(tw,5.6,5.6,.8,roofM,0,30.5,0,16);
-      const hg=new T.Group();hg.position.set(AX-95,0,AZ-RWD/2-52);scene.add(hg);box(hg,36,12,26,STD('#c9d1dc',{roughness:.7}),0,6,0);box(hg,30,10,.4,STD('#5a6270'),0,5,13.1);
+      const term=new T.Group();term.position.set(AX,0,AZ-RWD/2-44);scene.add(term);box(term,120,14,18,wall,0,7,0,{});box(term,118,7,18.4,glass,0,7.5,0);box(term,124,1.4,22,roofM,0,14.7,0);
+      {const sT=tex(512,96,(x,W,H)=>{x.fillStyle='#1f5fd6';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='900 64px Arial';x.textAlign='center';x.fillText('✈  LUCHTHAVEN',W/2,72);});const sg=new T.Mesh(new T.PlaneGeometry(40,7.5),new T.MeshStandardMaterial({map:sT,roughness:.5}));sg.position.set(0,19,-9.3);sg.rotation.y=Math.PI;term.add(sg);box(term,1,4,1,roofM,-15,16,-9);box(term,1,4,1,roofM,15,16,-9);}
+      const tw=new T.Group();tw.position.set(AX+82,0,AZ-RWD/2-40);scene.add(tw);cyl(tw,2.6,3.2,36,wall,0,18,0,16);cyl(tw,6,4.6,5,glass,0,38.5,0,16);cyl(tw,6.6,6.6,1,roofM,0,41.5,0,16);
+      const hg=new T.Group();hg.position.set(AX-100,0,AZ-RWD/2-40);scene.add(hg);box(hg,36,12,26,STD('#c9d1dc',{roughness:.7}),0,6,0);box(hg,30,10,.4,STD('#5a6270'),0,5,13.1);
       // windzak
       {const p=cyl(scene,.15,.15,8,STD('#cfd5dc'),AX-RL/2+30,4,AZ+RWD/2+8,8);const s2=new T.Mesh(new T.ConeGeometry(.9,4,10,1,true),STD('#ff7a1a',{side:T.DoubleSide}));s2.rotation.z=Math.PI/2;s2.position.set(AX-RL/2+32,7.6,AZ+RWD/2+8);scene.add(s2);}}
     const plane=(liv)=>{const g=new T.Group();const W=STD('#f4f6fa',{roughness:.45}),C=STD(liv,{roughness:.5}),G=STD('#24324a',{roughness:.3}),E=STD('#bcc4cf',{metalness:.4,roughness:.4});
       const f=cyl(g,1.9,1.9,30,W,0,3.2,0,16);f.rotation.x=Math.PI/2;const nose=add(g,new T.SphereGeometry(1.9,16,10),W,0,3.2,15);nose.scale.set(1,1,1.6);const tail=add(g,new T.ConeGeometry(1.9,7,16),W,0,3.7,-18.5);tail.rotation.x=-Math.PI/2;tail.scale.set(1,.7,1);
       box(g,3.9,.5,30.4,C,0,2.6,0);box(g,30,.45,5.5,W,0,2.4,1);box(g,10,.35,2.8,W,0,4.2,-19);const fin=box(g,.45,6.5,5,C,0,7.4,-19.5);fin.rotation.x=-.35;
       [-1,1].forEach(k=>{const e=cyl(g,1.1,1.1,4,E,k*7,1.5,2.4,12);e.rotation.x=Math.PI/2;for(let i=0;i<9;i++)box(g,.12,.8,.9,G,k*1.93,3.9,10-i*2.4);});box(g,.5,.9,1.6,G,0,4.1,13.6);
-      const gear=[];[[0,10],[-2.6,-1],[2.6,-1]].forEach(([x,z])=>{const w=cyl(g,.55,.55,.5,STD('#1d1f24'),x,.55,z,10);w.rotation.z=Math.PI/2;gear.push(w);});g.userData.gear=gear;g.scale.setScalar(.8);scene.add(g);return g;};
-    const PL2=[{g:plane('#1f5fd6'),ph:0},{g:plane('#e63b2e'),ph:.5}];const CY=56,zr=AZ;
+      const gear=[];[[0,10],[-2.6,-1],[2.6,-1]].forEach(([x,z])=>{const w=cyl(g,.55,.55,.5,STD('#1d1f24'),x,.55,z,10);w.rotation.z=Math.PI/2;gear.push(w);});g.userData.gear=gear;g.scale.setScalar(1.05);scene.add(g);return g;};
+    const PL2=[{g:plane('#1f5fd6'),ph:0},{g:plane('#e63b2e'),ph:.5}];const CY=48,zr=AZ;
     // één rondje: landen van west naar oost, uitrollen, keren en opstijgen naar het westen
     const posAt=u=>{const L=RL/2;if(u<.28){const k=u/.28;return {x:AX-L-260+k*(260+40),y:CY*(1-k)**1.5,z:zr-2,yaw:Math.PI/2,pitch:-.06*(1-k),gear:1};}
       if(u<.42){const k=(u-.28)/.14,e=1-(1-k)**2;return {x:AX-L+40+e*(L*1.55),y:0,z:zr-2,yaw:Math.PI/2,pitch:0,gear:1};}
@@ -7374,7 +7378,7 @@ function startCity(m){
     let jetSaid=-99;
     stepTrack=(dt,t,fx,fz)=>{fans.forEach(H=>{const d=Math.hypot(H.g.position.x-fx,H.g.position.z-fz);H.mode=d<38?'wave':'idle';H.ph+=dt*(H.mode==='wave'?6:2);hPose(H,H.mode,H.ph,dt);});
       if(birds)birds.upd(dt,t,fx,fz);
-      PL2.forEach(P=>{const u=((t/62+P.ph)%1+1)%1,q=posAt(u);P.g.position.set(q.x,q.y,q.z);P.g.rotation.set(0,0,0);P.g.rotateY(q.yaw);P.g.rotateX(-q.pitch);P.g.userData.gear.forEach(w=>w.visible=q.gear>0);P.g.visible=Math.hypot(q.x-AX,q.z-AZ)<700;});
+      PL2.forEach(P=>{const u=((t/62+P.ph)%1+1)%1,q=posAt(u);q.x=2*AX-q.x;q.yaw+=Math.PI;P.g.position.set(q.x,q.y,q.z);P.g.rotation.set(0,0,0);P.g.rotateY(q.yaw);P.g.rotateX(-q.pitch);P.g.userData.gear.forEach(w=>w.visible=q.gear>0);P.g.visible=true;});
       if(Math.hypot(fx-AX,fz-AZ)<190&&t-jetSaid>70){jetSaid=t;try{say(rnd(['Kijk, daar is het vliegveld! Zie je de vliegtuigen?','Wauw, een vliegtuig gaat opstijgen!']));}catch(e){}}};
   }
 
