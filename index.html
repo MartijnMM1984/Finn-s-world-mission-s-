@@ -413,7 +413,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v10.2</div>
+    <div id="ver">v11.0</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -4834,7 +4834,7 @@ function voiceScore(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let sc=0;if
   if(v.lang.toLowerCase().replace('_','-')==='nl-nl')sc+=2;return sc;}
 function bestVoice(){const vs=nlVoices();if(!vs.length)return null;if(S.voice){const f=vs.find(v=>(v.voiceURI||v.name)===S.voice)||vs.find(v=>v.name===S.voice);if(f)return f;}return vs.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0];}
 /* ---------- zelf ingesproken zinnen (opgeslagen op dit toestel) ---------- */
-const PHRASES=[["De monstertruck! Met hele grote wielen. Vroem vroem!", "Monstertruck"],["Hier is de monstertruck! Rij maar lekker rond door de stad en de buitenwijk. Bij een kruispunt kies je zelf de weg. Toeter maar als je wilt!", "Monstertruck"],["Kijk, herten! Ze rennen weg.", "Dieren"],["Wauw, herten! Zie je ze springen?", "Dieren"],["Kijk, daar staan herten!", "Dieren"],["Zie je de herten? Ze kijken naar jou!", "Dieren"],["Kijk, een haasje! Hup hup hup!", "Dieren"],["Een haas! Wat kan die snel springen!", "Dieren"],["Kijk, een eekhoorntje! Hij klimt in de boom.", "Dieren"],["Hup, de eekhoorn klimt omhoog!", "Dieren"],["Stop! Een egeltje steekt over. Even wachten!", "Dieren"],["Kijk uit, een egel! Laat hem eerst oversteken.", "Dieren"],["Hoor je de uil? Oehoe, oehoe!", "Dieren"],["Kijk omhoog, een uil vliegt rond!", "Dieren"],["Kijk, een vos! Die is nog laat op pad.", "Dieren"],["Psst, daar loopt een vos!", "Dieren"],["Kijk, een grote bruine beer!", "Trein"],["Wauw, een beer! Hij kijkt naar de trein.", "Trein"],["Hoor je de wolven huilen? Auuuu!", "Trein"],["Auuuu! De wolven zingen voor de trein.", "Trein"],["Kijk, wilde zwijnen in de modder! Knor knor!", "Trein"],["Zie je de biggetjes? Ze spelen in de modder!", "Trein"],["Stop! De slagbomen gaan dicht, er komt een trein aan. Even wachten!", "Brandweer"],["Melding! Een parachutist is in de windmolen blijven hangen! Rij snel naar buiten, over het spoor. Volg de gele pijl!", "Brandweer"],["Oh jee! Een parachutist is in de windmolen blijven hangen! Rij snel met de brandweerauto erheen, en volg de gele pijl!", "Brandweer"],["Oh jee, een parachutist hangt vast aan de windmolen! De molen staat stil. Tik op het scherm om de ladder omhoog te doen!", "Brandweer"],["Oh jee, een parachutist hangt vast aan de windmolen! De molen staat stil. Veeg om de ladder te draaien, en tik om hem omhoog te doen!", "Brandweer"],["Ik maak je los. Pak mijn hand maar, meneer!", "Brandweer"],["Je bent bij het politiebureau, agent Finn. Rij maar lekker rond door de stad! Bij een kruispunt kies je zelf de weg. Als er een melding komt, hoor je de portofoon.", "Politie"],["Melding! Er staat een koe midden op de weg, en alle auto's staan stil! Rij er snel naartoe, volg de gele pijl!", "Politie"],["Melding! Een boef is weggerend en heeft zich verstopt in het park! Rij er snel naartoe, volg de gele pijl!", "Politie"],["Oh, een koe op de weg! Je zwaailichten staan al aan. Tik nu op de emmer met lekker voer!", "Politie"],["Oh, een koe op de weg! Zet eerst je zwaailichten aan, dan stoppen alle auto's.", "Politie"],["Super! Alle auto's stoppen. Tik nu op de blauwe emmer met lekker voer!", "Politie"],["Tik op de knop met het zwaailicht, of tik op je politieauto!", "Politie"],["Tik op de blauwe emmer!", "Politie"],["Goed zo! De agent pakt de emmer. Kijk, de koe komt eraan!", "Politie"],["Kijk, de koe eet lekker uit de emmer. Nu gaat het hek dicht!", "Politie"],["Hek dicht! De koe staat weer veilig in de wei. De auto's mogen weer rijden!", "Politie"],["Goed gedaan! De koe is terug bij de boer, en het verkeer kan weer verder!", "Politie"],["De boef heeft zich verstopt in het park! Kijk goed naar de bosjes. Als je hem ziet, tik op hem!", "Politie"],["Gevonden! Daar is de boef! Pak hem, agent!", "Politie"],["Hebbes! De boef zat achter het bosje!", "Politie"],["Nee, daar zit hij niet.", "Politie"],["Hier is hij niet. Kijk goed, soms gluurt hij om een bosje!", "Politie"],["Hij gluurt af en toe om een bosje. Kijk goed!", "Politie"],["De boef gaat mee naar het politiebureau!", "Politie"],["Goed gedaan, agent Finn!", "Politie"],["Daar is een tunnel! We rijden erin. Tuut tuut!", "Trein"],["Kijk, een tunnel! Het wordt even donker.", "Trein"],["Kijk, de dierentuin! Zie je de giraf?", "Trein"],["Wauw, we rijden door de dierentuin!", "Trein"],["Kijk, de giraf komt kijken! Hoi giraf!", "Trein"],["De giraf zegt hallo! Zwaai maar!", "Trein"],["Toeteroe! Wat een grote olifant!", "Trein"],["Hoor je de olifant toeteren?", "Trein"],["Door de tunnel! Nu ben je aan de andere kant van de stad.", "Brandweer"],["Joepie, een tunnel!", "Brandweer"],["Oeps! Die blauwe auto rijdt netjes.", "Politie en boef"], ["Daar gaat de boef! Rij er snel achteraan!", "Politie en boef"], ["Snel! De politie zit achter je. Rij naar de schuilplaats en gooi dingen uit de auto!", "Politie en boef"], ["Oeps!", "Politie en boef"], ["Gepakt! Goed zo, Finn!", "Politie en boef"], ["Ontsnapt!", "Politie en boef"], ["Kies een missie!", "Garage en menu"], ["Alles is gewist. Veel plezier!", "Garage en menu"], ["De politie en de brandweer zijn er al. Nu ben jij aan de beurt!", "Ambulance"], ["Het komt goed, hoor!", "Ambulance"], ["Zo, een mooi verband!", "Ambulance"], ["Lekker warm!", "Ambulance"], ["Hup, naar het ziekenhuis! Druk maar op de sirene!", "Ambulance"], ["Eerst de boef vangen! Tik op de boef.", "Politie"], ["Oké, oké, ik geef me over!", "Politie"], ["Klik! Je bent aangehouden, meneer de boef.", "Politie"], ["Ja! Dat is de fiets van Tim!", "Politie"], ["Mijn fiets!", "Politie"], ["Ring ring! Dankjewel, agent Finn!", "Politie"], ["Ja! Je hebt Sanne gevonden!", "Politie"], ["Sanne! Daar ben je!", "Politie"], ["Dankjewel, agent Finn!", "Politie"], ["Oei! De auto is helemaal vies geworden. We gaan zo naar de wasstraat!", "Wasstraat"], ["Een andere weg! De gele pijl wijst je de nieuwe route.", "Onderweg"], ["Oeps, verkeerde weg! Volg de gele pijl.", "Onderweg"], ["Je bent er! Blus het vuur. Tik op de vlammen!", "Brandweer"], ["Je bent er! De vuilnisbak staat in brand. Tik op de vlammen!", "Brandweer"], ["Daar is de boef met de fiets! Tik op hem om hem te vangen!", "Politie"], ["Alle stations gehad! Goed gedaan, machinist Finn!", "Trein"], ["De deuren zijn dicht. Duw de hendel omhoog en rij naar het volgende station.", "Trein"], ["Let op, het sein is rood! Rem maar af en wacht.", "Trein"], ["Stop! Het sein is rood. We wachten even.", "Trein"], ["Groen! Rijden maar.", "Trein"], ["Daar komt het station! Trek de hendel naar beneden om te remmen bij de groene pijl.", "Trein"], ["Oeps, een beetje te ver! We rijden even terug.", "Trein"], ["Zo! Nu staan we goed. Druk op de deurknop.", "Trein"], ["Iedereen is ingestapt! Druk op de knop om de deuren dicht te doen.", "Trein"], ["Welkom in de wasstraat! Eerst de spons. Veeg over de auto en maak hem vol schuim!", "Wasstraat"], ["Goed zo! Nu spoelen we het schuim eraf met water. Veeg maar!", "Wasstraat"], ["Bijna klaar! Droog de auto met de doek.", "Wasstraat"], ["Wauw! Wat glimt hij mooi! Goed gedaan!", "Wasstraat"], ["De auto is weer schoon. Rij maar weer rond!", "Wasstraat"], ["Draai aan het stuur! Volg de gele pijl.", "Onderweg"], ["Hoor je dat? De ambulance komt eraan!", "Brandweer"], ["We zijn er! De brandweermannen stappen uit en pakken de slangen.", "Brandweer"], ["De slangen liggen klaar. Tik op de vlammen om ze te blussen met schuim!", "Brandweer"], ["De brandweerman klimt naar boven!", "Brandweer"], ["Pak mijn hand maar, mevrouw!", "Brandweer"], ["Rustig aan. Stapje voor stapje naar beneden.", "Brandweer"], ["Dankjewel, brandweer! Je hebt me gered!", "Brandweer"], ["De brandweerman klimt de ladder op!", "Brandweer"], ["Kom maar poesje, ik heb je!", "Brandweer"], ["Hebbes! Nu voorzichtig naar beneden.", "Brandweer"], ["Alsjeblieft, hier is je poes!", "Brandweer"], ["Dankjewel brandweer! Mijn poes is weer veilig!", "Brandweer"], ["Hoera! Kom maar, poesje!", "Brandweer"], ["Het vuur is uit en iedereen is veilig. Dankjewel, brandweer!", "Brandweer"], ["Goed gericht! Tik nu om de ladder omhoog te doen.", "Brandweer"], ["Daar is de ambulance ook. Die helpt de bestuurder van de auto.", "Brandweer"], ["Jij bent de machinist! Duw de rode hendel omhoog om te rijden. Bij het station trek je hem naar beneden om te remmen.", "Trein"], ["Je bent bij de kazerne. Rij maar lekker rond door de stad! Bij een kruispunt kies je zelf de weg. Als er een melding komt, hoor je de portofoon.", "Brandweer"], ["Tik op een auto, dan mag de hele rij rijden.", "Onderweg"], ["Wacht even! Er rijdt nog een auto over het kruispunt.", "Onderweg"], ["Goed zo! De hulpdienst kan door.", "Onderweg"], ["Welkom Finn! Kies een voertuig.", "Garage en menu"], ["Raak!", "Politie en boef"], ["Glibber glibber!", "Politie en boef"], ["Haha!", "Politie en boef"], ["Nee, dat is niet de fiets van Tim.", "Politie"], ["Die is het niet. Kijk nog eens goed!", "Politie"], ["Nee hoor, ik ben Sanne niet!", "Politie"], ["Ik ben Sanne niet. Zoek nog maar even!", "Politie"], ["Nee, ik heet geen Sanne!", "Politie"], ["Goed zo!", "Politie en boef"], ["Lekker rijden!", "Onderweg"], ["Kijk eens rond in de stad!", "Onderweg"], ["Super!", "Politie en boef"], ["Ja, die kant op!", "Onderweg"], ["De deuren zijn open. Iedereen stapt in!", "Trein"], ["Instappen maar!", "Trein"], ["Kijk, de mensen stappen in!", "Trein"], ["Nog een paar!", "Brandweer"], ["Melding! Er is brand in een huis. Zet de sirene aan en rij er snel naartoe. Volg de gele pijl!", "Brandweer"], ["Melding! Brand in de woonwijk, en er staat iemand op het balkon! Snel, rij erheen. Volg de gele pijl!", "Brandweer"], ["Melding! Een poesje zit vast in een hoge boom. Rij erheen en help het poesje!", "Brandweer"], ["Melding! Brand bij het tankstation! Een auto is tegen de pomp gereden. Snel erheen, volg de gele pijl!", "Brandweer"], ["Melding! Brand in een grote loods op het bedrijventerrein! Rij er snel naartoe, volg de gele pijl!", "Brandweer"], ["Melding! Er staat een vuilnisbak in brand! Rij er snel naartoe. Volg de gele pijl!", "Brandweer"], ["Tijd voor de wasstraat! Rij er naartoe, volg de gele pijl. Dan maken we de auto weer helemaal schoon!", "Brandweer"], ["De politieauto! Tatuu tatuu!", "Garage en menu"], ["De brandweerauto! Met een lange ladder.", "Garage en menu"], ["De auto van de boef! Kun jij ontsnappen?", "Garage en menu"], ["De ambulance! Die helpt mensen die gewond zijn.", "Garage en menu"], ["De trein! Tuut tuut, instappen!", "Garage en menu"]];
+const PHRASES=[["Stop! Daar steekt iemand over bij het zebrapad.", "Brandweer"],["Wacht even. Bij het zebrapad mogen de mensen eerst oversteken.", "Brandweer"],["De monstertruck! Met hele grote wielen. Vroem vroem!", "Monstertruck"],["Hier is de monstertruck! Rij maar lekker rond door de stad en de buitenwijk. Bij een kruispunt kies je zelf de weg. Toeter maar als je wilt!", "Monstertruck"],["Kijk, herten! Ze rennen weg.", "Dieren"],["Wauw, herten! Zie je ze springen?", "Dieren"],["Kijk, daar staan herten!", "Dieren"],["Zie je de herten? Ze kijken naar jou!", "Dieren"],["Kijk, een haasje! Hup hup hup!", "Dieren"],["Een haas! Wat kan die snel springen!", "Dieren"],["Kijk, een eekhoorntje! Hij klimt in de boom.", "Dieren"],["Hup, de eekhoorn klimt omhoog!", "Dieren"],["Stop! Een egeltje steekt over. Even wachten!", "Dieren"],["Kijk uit, een egel! Laat hem eerst oversteken.", "Dieren"],["Hoor je de uil? Oehoe, oehoe!", "Dieren"],["Kijk omhoog, een uil vliegt rond!", "Dieren"],["Kijk, een vos! Die is nog laat op pad.", "Dieren"],["Psst, daar loopt een vos!", "Dieren"],["Kijk, een grote bruine beer!", "Trein"],["Wauw, een beer! Hij kijkt naar de trein.", "Trein"],["Hoor je de wolven huilen? Auuuu!", "Trein"],["Auuuu! De wolven zingen voor de trein.", "Trein"],["Kijk, wilde zwijnen in de modder! Knor knor!", "Trein"],["Zie je de biggetjes? Ze spelen in de modder!", "Trein"],["Stop! De slagbomen gaan dicht, er komt een trein aan. Even wachten!", "Brandweer"],["Melding! Een parachutist is in de windmolen blijven hangen! Rij snel naar buiten, over het spoor. Volg de gele pijl!", "Brandweer"],["Oh jee! Een parachutist is in de windmolen blijven hangen! Rij snel met de brandweerauto erheen, en volg de gele pijl!", "Brandweer"],["Oh jee, een parachutist hangt vast aan de windmolen! De molen staat stil. Tik op het scherm om de ladder omhoog te doen!", "Brandweer"],["Oh jee, een parachutist hangt vast aan de windmolen! De molen staat stil. Veeg om de ladder te draaien, en tik om hem omhoog te doen!", "Brandweer"],["Ik maak je los. Pak mijn hand maar, meneer!", "Brandweer"],["Je bent bij het politiebureau, agent Finn. Rij maar lekker rond door de stad! Bij een kruispunt kies je zelf de weg. Als er een melding komt, hoor je de portofoon.", "Politie"],["Melding! Er staat een koe midden op de weg, en alle auto's staan stil! Rij er snel naartoe, volg de gele pijl!", "Politie"],["Melding! Een boef is weggerend en heeft zich verstopt in het park! Rij er snel naartoe, volg de gele pijl!", "Politie"],["Oh, een koe op de weg! Je zwaailichten staan al aan. Tik nu op de emmer met lekker voer!", "Politie"],["Oh, een koe op de weg! Zet eerst je zwaailichten aan, dan stoppen alle auto's.", "Politie"],["Super! Alle auto's stoppen. Tik nu op de blauwe emmer met lekker voer!", "Politie"],["Tik op de knop met het zwaailicht, of tik op je politieauto!", "Politie"],["Tik op de blauwe emmer!", "Politie"],["Goed zo! De agent pakt de emmer. Kijk, de koe komt eraan!", "Politie"],["Kijk, de koe eet lekker uit de emmer. Nu gaat het hek dicht!", "Politie"],["Hek dicht! De koe staat weer veilig in de wei. De auto's mogen weer rijden!", "Politie"],["Goed gedaan! De koe is terug bij de boer, en het verkeer kan weer verder!", "Politie"],["De boef heeft zich verstopt in het park! Kijk goed naar de bosjes. Als je hem ziet, tik op hem!", "Politie"],["Gevonden! Daar is de boef! Pak hem, agent!", "Politie"],["Hebbes! De boef zat achter het bosje!", "Politie"],["Nee, daar zit hij niet.", "Politie"],["Hier is hij niet. Kijk goed, soms gluurt hij om een bosje!", "Politie"],["Hij gluurt af en toe om een bosje. Kijk goed!", "Politie"],["De boef gaat mee naar het politiebureau!", "Politie"],["Goed gedaan, agent Finn!", "Politie"],["Daar is een tunnel! We rijden erin. Tuut tuut!", "Trein"],["Kijk, een tunnel! Het wordt even donker.", "Trein"],["Kijk, de dierentuin! Zie je de giraf?", "Trein"],["Wauw, we rijden door de dierentuin!", "Trein"],["Kijk, de giraf komt kijken! Hoi giraf!", "Trein"],["De giraf zegt hallo! Zwaai maar!", "Trein"],["Toeteroe! Wat een grote olifant!", "Trein"],["Hoor je de olifant toeteren?", "Trein"],["Door de tunnel! Nu ben je aan de andere kant van de stad.", "Brandweer"],["Joepie, een tunnel!", "Brandweer"],["Oeps! Die blauwe auto rijdt netjes.", "Politie en boef"], ["Daar gaat de boef! Rij er snel achteraan!", "Politie en boef"], ["Snel! De politie zit achter je. Rij naar de schuilplaats en gooi dingen uit de auto!", "Politie en boef"], ["Oeps!", "Politie en boef"], ["Gepakt! Goed zo, Finn!", "Politie en boef"], ["Ontsnapt!", "Politie en boef"], ["Kies een missie!", "Garage en menu"], ["Alles is gewist. Veel plezier!", "Garage en menu"], ["De politie en de brandweer zijn er al. Nu ben jij aan de beurt!", "Ambulance"], ["Het komt goed, hoor!", "Ambulance"], ["Zo, een mooi verband!", "Ambulance"], ["Lekker warm!", "Ambulance"], ["Hup, naar het ziekenhuis! Druk maar op de sirene!", "Ambulance"], ["Eerst de boef vangen! Tik op de boef.", "Politie"], ["Oké, oké, ik geef me over!", "Politie"], ["Klik! Je bent aangehouden, meneer de boef.", "Politie"], ["Ja! Dat is de fiets van Tim!", "Politie"], ["Mijn fiets!", "Politie"], ["Ring ring! Dankjewel, agent Finn!", "Politie"], ["Ja! Je hebt Sanne gevonden!", "Politie"], ["Sanne! Daar ben je!", "Politie"], ["Dankjewel, agent Finn!", "Politie"], ["Oei! De auto is helemaal vies geworden. We gaan zo naar de wasstraat!", "Wasstraat"], ["Een andere weg! De gele pijl wijst je de nieuwe route.", "Onderweg"], ["Oeps, verkeerde weg! Volg de gele pijl.", "Onderweg"], ["Je bent er! Blus het vuur. Tik op de vlammen!", "Brandweer"], ["Je bent er! De vuilnisbak staat in brand. Tik op de vlammen!", "Brandweer"], ["Daar is de boef met de fiets! Tik op hem om hem te vangen!", "Politie"], ["Alle stations gehad! Goed gedaan, machinist Finn!", "Trein"], ["De deuren zijn dicht. Duw de hendel omhoog en rij naar het volgende station.", "Trein"], ["Let op, het sein is rood! Rem maar af en wacht.", "Trein"], ["Stop! Het sein is rood. We wachten even.", "Trein"], ["Groen! Rijden maar.", "Trein"], ["Daar komt het station! Trek de hendel naar beneden om te remmen bij de groene pijl.", "Trein"], ["Oeps, een beetje te ver! We rijden even terug.", "Trein"], ["Zo! Nu staan we goed. Druk op de deurknop.", "Trein"], ["Iedereen is ingestapt! Druk op de knop om de deuren dicht te doen.", "Trein"], ["Welkom in de wasstraat! Eerst de spons. Veeg over de auto en maak hem vol schuim!", "Wasstraat"], ["Goed zo! Nu spoelen we het schuim eraf met water. Veeg maar!", "Wasstraat"], ["Bijna klaar! Droog de auto met de doek.", "Wasstraat"], ["Wauw! Wat glimt hij mooi! Goed gedaan!", "Wasstraat"], ["De auto is weer schoon. Rij maar weer rond!", "Wasstraat"], ["Draai aan het stuur! Volg de gele pijl.", "Onderweg"], ["Hoor je dat? De ambulance komt eraan!", "Brandweer"], ["We zijn er! De brandweermannen stappen uit en pakken de slangen.", "Brandweer"], ["De slangen liggen klaar. Tik op de vlammen om ze te blussen met schuim!", "Brandweer"], ["De brandweerman klimt naar boven!", "Brandweer"], ["Pak mijn hand maar, mevrouw!", "Brandweer"], ["Rustig aan. Stapje voor stapje naar beneden.", "Brandweer"], ["Dankjewel, brandweer! Je hebt me gered!", "Brandweer"], ["De brandweerman klimt de ladder op!", "Brandweer"], ["Kom maar poesje, ik heb je!", "Brandweer"], ["Hebbes! Nu voorzichtig naar beneden.", "Brandweer"], ["Alsjeblieft, hier is je poes!", "Brandweer"], ["Dankjewel brandweer! Mijn poes is weer veilig!", "Brandweer"], ["Hoera! Kom maar, poesje!", "Brandweer"], ["Het vuur is uit en iedereen is veilig. Dankjewel, brandweer!", "Brandweer"], ["Goed gericht! Tik nu om de ladder omhoog te doen.", "Brandweer"], ["Daar is de ambulance ook. Die helpt de bestuurder van de auto.", "Brandweer"], ["Jij bent de machinist! Duw de rode hendel omhoog om te rijden. Bij het station trek je hem naar beneden om te remmen.", "Trein"], ["Je bent bij de kazerne. Rij maar lekker rond door de stad! Bij een kruispunt kies je zelf de weg. Als er een melding komt, hoor je de portofoon.", "Brandweer"], ["Tik op een auto, dan mag de hele rij rijden.", "Onderweg"], ["Wacht even! Er rijdt nog een auto over het kruispunt.", "Onderweg"], ["Goed zo! De hulpdienst kan door.", "Onderweg"], ["Welkom Finn! Kies een voertuig.", "Garage en menu"], ["Raak!", "Politie en boef"], ["Glibber glibber!", "Politie en boef"], ["Haha!", "Politie en boef"], ["Nee, dat is niet de fiets van Tim.", "Politie"], ["Die is het niet. Kijk nog eens goed!", "Politie"], ["Nee hoor, ik ben Sanne niet!", "Politie"], ["Ik ben Sanne niet. Zoek nog maar even!", "Politie"], ["Nee, ik heet geen Sanne!", "Politie"], ["Goed zo!", "Politie en boef"], ["Lekker rijden!", "Onderweg"], ["Kijk eens rond in de stad!", "Onderweg"], ["Super!", "Politie en boef"], ["Ja, die kant op!", "Onderweg"], ["De deuren zijn open. Iedereen stapt in!", "Trein"], ["Instappen maar!", "Trein"], ["Kijk, de mensen stappen in!", "Trein"], ["Nog een paar!", "Brandweer"], ["Melding! Er is brand in een huis. Zet de sirene aan en rij er snel naartoe. Volg de gele pijl!", "Brandweer"], ["Melding! Brand in de woonwijk, en er staat iemand op het balkon! Snel, rij erheen. Volg de gele pijl!", "Brandweer"], ["Melding! Een poesje zit vast in een hoge boom. Rij erheen en help het poesje!", "Brandweer"], ["Melding! Brand bij het tankstation! Een auto is tegen de pomp gereden. Snel erheen, volg de gele pijl!", "Brandweer"], ["Melding! Brand in een grote loods op het bedrijventerrein! Rij er snel naartoe, volg de gele pijl!", "Brandweer"], ["Melding! Er staat een vuilnisbak in brand! Rij er snel naartoe. Volg de gele pijl!", "Brandweer"], ["Tijd voor de wasstraat! Rij er naartoe, volg de gele pijl. Dan maken we de auto weer helemaal schoon!", "Brandweer"], ["De politieauto! Tatuu tatuu!", "Garage en menu"], ["De brandweerauto! Met een lange ladder.", "Garage en menu"], ["De auto van de boef! Kun jij ontsnappen?", "Garage en menu"], ["De ambulance! Die helpt mensen die gewond zijn.", "Garage en menu"], ["De trein! Tuut tuut, instappen!", "Garage en menu"]];
 const VKEY=t=>String(t).toLowerCase().replace(/\s+/g,' ').trim();
 const VREC={db:null,keys:new Set(),urls:{},audio:null,list:[],rec:null,stream:null,idx:-1,timer:null,filt:'all',msg:''};
 function vdb(){return new Promise((res,rej)=>{if(VREC.db)return res(VREC.db);if(!window.indexedDB)return rej('geen opslag');const r=indexedDB.open('finnStem',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>{VREC.db=r.result;res(VREC.db);};r.onerror=()=>rej(r.error);});}
@@ -5445,7 +5445,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v10.2</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.0</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6587,7 +6587,7 @@ function startCity(m){
   const T=THREE,K=kit(),rd=G.rd,cvs=$('gcan');
   const {lin,STD,PAINT,PL,BLACK,TRIM,GLASS,CHROME,box,cyl,sph,rb,add,tex,build,blinkers}=K;
   const LV={beginner:{J:3,open:1,v:10,arrow:999,flames:4,steps:3,aim:false},gevorderd:{J:4,open:2,v:12,arrow:999,flames:6,steps:4,aim:false},expert:{J:6,open:3,v:13,arrow:36,flames:8,steps:5,aim:true}}[S.level];
-  const FREE=m.city==='free',POLF=FREE&&!!m.pol,MONF=FREE&&!!m.mon,TRN=m.city==='train',B=32,RW=10,LO=2.3,TR=7,IN=(B-RW)/2;let kind,LD,TK,FK,WK,BK,LK,CR,AMBK,ML;
+  const FREE=m.city==='free',POLF=FREE&&!!m.pol,MONF=FREE&&!!m.mon,TRN=m.city==='train',B=46,RW=15,LO=2.3,TR=9.5,IN=(B-RW)/2,KB=(B-RW)/22,NH=4,RWo=10,SH=(RW-RWo)/2,LI=RW/8,LA=RW*3/8,wm=w=>w< -RWo/2?w-2*SH:w;let kind,LD,TK,FK,WK,BK,LK,CR,AMBK,ML;
   const setFlags=k=>{kind=k;ML=k==='molen';LD=k==='loods';TK=k==='tank'||LD;FK=k==='fire'||k==='bin'||TK;WK=k==='raam';BK=k==='bike';LK=k==='lost'||BK;CR=k==='crash';AMBK=k==='amb'||CR;};setFlags(FREE?'free':TRN?'train':m.city);
   const DV=[[0,1],[1,0],[0,-1],[-1,0]],LEFT=d=>(d+1)%4,RIGHT=d=>(d+3)%4;
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -6607,8 +6607,8 @@ function startCity(m){
     if(fail)continue;
     ns.push({gx,gz,decide:false});
     if(vis.has((gx+DV[d][0])+','+(gz+DV[d][1])))continue;
-    ns.push({end:true});endP={x:(gx+DV[d][0]*.5)*B,z:(gz+DV[d][1]*.5)*B,d};nodes=ns;}
-  if(!nodes){nodes=[{gx:0,gz:0,decide:false},{end:true}];endP={x:0,z:.5*B,d:0};}
+    ns.push({end:true});endP={x:(gx+DV[d][0]*.5)*B+DV[RIGHT(d)][0]*SH,z:(gz+DV[d][1]*.5)*B+DV[RIGHT(d)][1]*SH,d};nodes=ns;}
+  if(!nodes){nodes=[{gx:0,gz:0,decide:false},{end:true}];endP={x:DV[RIGHT(0)][0]*SH,z:.5*B,d:0};}
   // welke zijwegen zijn dicht
   nodes.forEach(n=>{if(n.decide)n.blocked=[];});
   let gx0=0,gx1=0,gz0=-2,gz1=0;nodes.forEach(n=>{if(n.end)return;gx0=Math.min(gx0,n.gx);gx1=Math.max(gx1,n.gx);gz0=Math.min(gz0,n.gz);gz1=Math.max(gz1,n.gz);});
@@ -6618,11 +6618,11 @@ function startCity(m){
   const inC=(x,z)=>x>=gx0&&x<=gx1&&z>=gz0&&z<=gz1,EXT=FREE?7:0,inB=(x,z)=>FREE?(x>=-EXT&&x<=EXT&&z>=-EXT&&z<=EXT):inC(x,z);
   const rv=d=>DV[RIGHT(d)];
   let destRight=rv(endP.d);
-  let destBlock=[endP.x+destRight[0]*B/2,endP.z+destRight[1]*B/2];
-  const siteSpot=(k,eP)=>{const r=rv(eP.d),h=DV[eP.d],o=k==='raam'?14.4:k==='bin'?RW/2+1.4:RW/2+2.5+3.5,a=k==='bin'?7.5:0;return [eP.x+r[0]*o+h[0]*a,eP.z+r[1]*o+h[1]*a];};
+  let destBlock=[endP.x+destRight[0]*(B/2-SH),endP.z+destRight[1]*(B/2-SH)];
+  const siteSpot=(k,eP)=>{const r=rv(eP.d),h=DV[eP.d],o=k==='raam'?14.4:k==='bin'?RWo/2+1.4:RWo/2+2.5+3.5,a=k==='bin'?7.5:0;return [eP.x+r[0]*o+h[0]*a,eP.z+r[1]*o+h[1]*a];};
   /* vrij rijden: vaste plekken in de stad, voor elke soort melding een eigen plek */
-  const SITES=(POLF?[['koe',2,1,0],['boef',-2,-1,3],['boef',1,-3,2],['wash',0,1,0]]:FREE?[['fire',2,1,0],['raam',-2,2,2],['cat',2,-2,1],['tank',-2,-1,3],['loods',-2,3,3],['bin',1,0,2],['wash',0,1,0],['molen',6,1,2]]:[]).map(([k,gx,gz,d])=>{const eP={x:(gx+DV[d][0]*.5)*B,z:(gz+DV[d][1]*.5)*B,d},r=rv(d),sp=siteSpot(k,eP);sp.r=k==='raam'||k==='wash'?7.5:k==='fire'?4.5:k==='molen'?9:0;
-    return {kind:k,gx,gz,endP:eP,destRight:r,destBlock:[eP.x+r[0]*B/2,eP.z+r[1]*B/2],sp,park:k==='cat'||k==='tank'||k==='loods'||k==='koe'||k==='boef'||k==='molen',built:null,vis:false,done:false,dirty:false};});
+  const SITES=(POLF?[['koe',2,1,0],['boef',-2,-1,3],['boef',1,-3,2],['wash',0,1,0]]:FREE?[['fire',2,1,0],['raam',-2,2,2],['cat',2,-2,1],['tank',-2,-1,3],['loods',-2,3,3],['bin',1,0,2],['wash',0,1,0],['molen',6,1,2]]:[]).map(([k,gx,gz,d])=>{const r=rv(d),eP={x:(gx+DV[d][0]*.5)*B+r[0]*SH,z:(gz+DV[d][1]*.5)*B+r[1]*SH,d},sp=siteSpot(k,eP);sp.r=k==='raam'||k==='wash'?7.5:k==='fire'?4.5:k==='molen'?9:0;
+    return {kind:k,gx,gz,endP:eP,destRight:r,destBlock:[eP.x+r[0]*(B/2-SH),eP.z+r[1]*(B/2-SH)],sp,park:k==='cat'||k==='tank'||k==='loods'||k==='koe'||k==='boef'||k==='molen',built:null,vis:false,done:false,dirty:false};});
   const startBlock=[-B/2,-B/2];
 
   /* ---- scène ---- */
@@ -6652,8 +6652,8 @@ function startCity(m){
     scene.add(im);return im;}
   // wegen
   const roadT=tex(256,512,(x,W,H)=>{x.fillStyle='#4f545c';x.fillRect(0,0,W,H);for(let i=0;i<3000;i++){const g=70+Math.random()*40|0;x.fillStyle=`rgb(${g},${g+3},${g+9})`;x.fillRect(Math.random()*W,Math.random()*H,2,2);}
-    x.fillStyle='#f2f2f2';for(let k=0;k<5;k++)x.fillRect(W/2-4,40+k*96,8,48);
-    for(let i=0;i<6;i++){x.fillRect(14+i*40,6,24,26);x.fillRect(14+i*40,H-32,24,26);}});
+    x.fillStyle='#f2f2f2';x.fillRect(W/2-9,44,5,H-88);x.fillRect(W/2+4,44,5,H-88);for(let k=0;k<6;k++){x.fillRect(W/4-3,52+k*72,6,36);x.fillRect(W*3/4-3,52+k*72,6,36);}
+    for(let i=0;i<8;i++){x.fillRect(8+i*31,6,18,30);x.fillRect(8+i*31,H-36,18,30);}});
   roadT.anisotropy=8;
   const aspT=tex(64,64,(x,W,H)=>{x.fillStyle='#4f545c';x.fillRect(0,0,W,H);for(let i=0;i<300;i++){const g=70+Math.random()*40|0;x.fillStyle=`rgb(${g},${g+3},${g+9})`;x.fillRect(Math.random()*W,Math.random()*H,2,2);}});
   const rg=new T.PlaneGeometry(RW,B-RW);rg.rotateX(-Math.PI/2);const jg=new T.PlaneGeometry(RW,RW);jg.rotateX(-Math.PI/2);
@@ -6690,7 +6690,7 @@ function startCity(m){
   const NST=S.level==='beginner'?2:S.level==='expert'?4:3;
   const STN=TRN?(NST===2?[[0,.3],[4,.3]]:NST===3?[[0,.3],[2,.62],[4,.3]]:[[0,.3],[2,.62],[4,.3],[6,.88]]).map(([si,f])=>{const q=TR_.segs[si];return {si,sP:q.s0+q.len*f};}):[];
   const nearStn=(x,z)=>STN.some(o=>{const p=TR_.at(o.sP);return Math.hypot(p.x-x,p.z-z)<30;});
-  const outerInd=[],outerMills=[],trkInd=[],WPK=[];const RAILS=!!(ASSETS&&ASSETS.ok&&FWA_HDR.m['train/track']);const railLines=[];
+  const outerInd=[],outerMills=[],trkInd=[],WPK=[],ROADSEG=new Set();const RAILS=!!(ASSETS&&ASSETS.ok&&FWA_HDR.m['train/track']);const railLines=[];
   {const RR=3,inJ=(x,z)=>x>=gx0&&x<=gx1&&z>=gz0&&z<=gz1,inBlk=(x,z)=>x>=gx0&&x<gx1&&z>=gz0&&z<gz1;
     const rRoads=[],rJunc=[],rBlocks=[],rBld=[],rTrunk=[],rCrown=[],rPark=[],rPond=[];
     for(let gx=gx0-RR;gx<=gx1+RR;gx++)for(let gz=gz0-RR;gz<=gz1+RR;gz++){
@@ -6702,14 +6702,15 @@ function startCity(m){
         const ring=Math.max(gx<gx0?gx0-gx:gx>=gx1?gx-gx1+1:0,gz<gz0?gz0-gz:gz>=gz1?gz-gz1+1:0);
         if(RAILS&&ring>=2&&Math.random()<.3&&outerInd.length<10){outerInd.push([cx,cz]);continue;}
         if(Math.random()<.28){const pkE={x:cx,z:cz,y:.17};rPark.push(pkE);const pkW={e:pkE,tr:[]};WPK.push(pkW);if(RAILS&&ring>=2&&outerMills.length<7)outerMills.push([cx,cz]);if(Math.random()<.5)rPond.push({x:cx+(Math.random()-.5)*6,z:cz+(Math.random()-.5)*6,y:.3,sx:4+Math.random()*3,sz:3+Math.random()*3});
-          for(let k=0;k<9;k++){const tx=cx+(Math.random()-.5)*16,tz=cz+(Math.random()-.5)*16,s=.8+Math.random()*.6;rTrunk.push({x:tx,z:tz,y:1.2*s,sx:s,sy:s,sz:s});pkW.tr.push({x:tx,z:tz,s});rCrown.push({x:tx,z:tz,y:3.4*s,sx:s*(1+Math.random()*.3),sy:s,sz:s*(1+Math.random()*.3),c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])});}}
+          for(let k=0;k<Math.round(9*KB*KB);k++){const tx=cx+(Math.random()-.5)*16*KB,tz=cz+(Math.random()-.5)*16*KB,s=.8+Math.random()*.6;rTrunk.push({x:tx,z:tz,y:1.2*s,sx:s,sy:s,sz:s});pkW.tr.push({x:tx,z:tz,s});rCrown.push({x:tx,z:tz,y:3.4*s,sx:s*(1+Math.random()*.3),sy:s,sz:s*(1+Math.random()*.3),c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])});}}
         else{const tall=Math.random()<.5;const cols2=CANDY?['#ff9ac6','#b7ef8a','#ffd27a','#b9a6ff','#8fe0ff','#ffb19a','#fff08a']:['#e8e2d0','#d9c7a8','#c98a5a','#b4553c','#9fb7c9','#d0d4da','#e6c99a'];
-          if(tall)[[-4.2,-4.2],[4.2,-4.2],[-4.2,4.2],[4.2,4.2]].forEach(([ox,oz])=>{const hh=10+Math.random()*16;rBld.push({x:cx+ox,z:cz+oz,y:hh/2,sx:7.6,sy:hh,sz:7.6,c:rnd(cols2)});});
-          else{const hh=8+Math.random()*8,c=rnd(cols2);[-1,1].forEach(k=>rBld.push({x:cx,z:cz+k*4.6,y:hh/2,sx:16.5,sy:hh,sz:6.8,c,r:0}));}}}}
+          if(tall)[[-4.2,-4.2],[4.2,-4.2],[-4.2,4.2],[4.2,4.2]].forEach(([ox,oz])=>{const hh=10+Math.random()*16;rBld.push({x:cx+ox*KB,z:cz+oz*KB,y:hh/2,sx:7.6*KB,sy:hh,sz:7.6*KB,c:rnd(cols2)});});
+          else{const hh=8+Math.random()*8,c=rnd(cols2);[-1,1].forEach(k=>rBld.push({x:cx,z:cz+k*4.6*KB,y:hh/2,sx:16.5*KB,sy:hh,sz:6.8*KB,c,r:0}));}}}}
     if(FREE){const OB=SITES.filter(q=>Math.abs(q.destBlock[0])>(gx1+.5)*B||Math.abs(q.destBlock[1])>(gz1+.5)*B).map(q=>q.destBlock),inOB=(x,z)=>OB.some(b=>Math.abs(x-b[0])<B/2-4&&Math.abs(z-b[1])<B/2-4);
       [rBld,rTrunk,rCrown,rPark,rPond].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inOB(a[i].x,a[i].z))a.splice(i,1);});[outerInd,outerMills].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inOB(a[i][0],a[i][1]))a.splice(i,1);});}
     if(ZOO){[rRoads,rJunc,rBlocks,rBld,rTrunk,rCrown,rPark,rPond].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inZoo(a[i].x,a[i].z))a.splice(i,1);});[outerInd,outerMills].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inZoo(a[i][0],a[i][1]))a.splice(i,1);});}
     for(let i=WPK.length-1;i>=0;i--)if(!rPark.includes(WPK[i].e))WPK.splice(i,1);
+    [...rRoads,...roads].forEach(q=>ROADSEG.add(Math.round(q.x)+','+Math.round(q.z)));
     const rg2=new T.PlaneGeometry(RW,B-RW);rg2.rotateX(-Math.PI/2);const jg2=new T.PlaneGeometry(RW,RW);jg2.rotateX(-Math.PI/2);
     inst(rg2,new T.MeshStandardMaterial({map:roadT,roughness:.85}),rRoads);inst(jg2,new T.MeshStandardMaterial({map:aspT,roughness:.85}),rJunc);
     inst(new T.BoxGeometry(B-RW,.26,B-RW),new T.MeshStandardMaterial({map:pavT,roughness:.9}),rBlocks);
@@ -6755,10 +6756,10 @@ function startCity(m){
   const specials=FREE?[...SITES.map(s=>s.sp),[-(RW/2+2.5+4.5),-1.5*B]]:[siteSpot(kind,endP),[-(RW/2+2.5+4.5),-1.5*B]];
   const indBlocks=[];
   for(let gx=gx0;gx<gx1;gx++)for(let gz=gz0;gz<gz1;gz++){const cx=(gx+.5)*B,cz=(gz+.5)*B;{const ls=LD?{endP,destRight,destBlock}:FREE?SITES.find(q=>q.kind==='loods'):null;if(ls&&USEM&&near([cx,cz],ls.destBlock,B*1.1)&&!near([cx,cz],ls.destBlock,1)){indBlocks.push([cx,cz,ls]);continue;}}if(((kind==='cat'||LK||TK)&&near([cx,cz],destBlock,1)||parkAt(cx,cz)))continue;
-    const off=IN-2.5-3.5;
-    [[0,1,0],[0,-1,Math.PI],[1,0,Math.PI/2],[-1,0,-Math.PI/2]].forEach(([nx,nz,r])=>{for(let i=0;i<4;i++){const t=-6.375+i*4.25;const hx=cx+nx*off+(nz?t:0),hz=cz+nz*off+(nx?t:0);
+    const off=IN-2.5-3.5+Math.max(0,(KB-1)*3.6);
+    [[0,1,0],[0,-1,Math.PI],[1,0,Math.PI/2],[-1,0,-Math.PI/2]].forEach(([nx,nz,r])=>{for(let i=0;i<NH;i++){const t=-(NH-1)/2*4.25+i*4.25;const hx=cx+nx*off+(nz?t:0),hz=cz+nz*off+(nx?t:0);
       if(specials.some(s=>near(WK?[hx-nx*1.7,hz-nz*1.7]:[hx,hz],s,s.r!=null?s.r:s===specials[0]?(WK?7.2:kind==='fire'?4.5:kind==='molen'?10:0):6.5)))continue;
-      if(USEM&&WK){if(i%2===0){const t2=-4.25+(i/2)*8.5,px=cx+nx*off+(nz?t2:0),pz=cz+nz*off+(nx?t2:0);if(!specials.some(sp=>near([px-nx*1.7,pz-nz*1.7],sp,sp===specials[0]?9.5:6.5)))subSlots.push({x:px,z:pz,cx,cz,nx,nz,r,tx:nz?1:0,tz:nx?1:0});}continue;}
+      if(USEM&&WK){if(i%2===0){const t2=-((NH>>1)-1)/2*8.5+(i>>1)*8.5,px=cx+nx*off+(nz?t2:0),pz=cz+nz*off+(nx?t2:0);if(!specials.some(sp=>near([px-nx*1.7,pz-nz*1.7],sp,sp===specials[0]?9.5:6.5)))subSlots.push({x:px,z:pz,cx,cz,nx,nz,r,tx:nz?1:0,tz:nx?1:0});}continue;}
       if(USEM&&!CANDY){comSlots.push({x:hx,z:hz,cx,cz,nx,nz,r});continue;}
       if(WK){const bk=1.7,wx=hx-nx*bk,wz=hz-nz*bk,c=['#b4553c','#a65b3a','#c98a5a','#9e3f2c'][(((gx+gz+i)%4)+4)%4];houses.push({x:wx,y:2.9,z:wz,r,sx:4.15,sy:5.8,sz:6.6,c});gables.push({x:wx,y:5.8,z:wz,r,sx:4.25,sy:2.6,sz:7,c:'#4a3b38'});
         const ex=hx+nx*(3.5+.35),ez=hz+nz*(3.5+.35),side=(i%2?1:-1)*.8;hedges.push({x:ex+(nz?side:0),y:.68,z:ez+(nx?side:0),r,sx:2.5,sy:.85,sz:.5});continue;}
@@ -6883,7 +6884,7 @@ function startCity(m){
   /* bouwt een plek (huis, tankstation, boom...). Alles wat bij de melding hoort is gemarkeerd met MIS() */
   function buildSite(kind,endP){
   const LD=kind==='loods',TK=kind==='tank'||LD,FK=kind==='fire'||kind==='bin'||TK,WK=kind==='raam',BK=kind==='bike',LK=kind==='lost'||BK,CR=kind==='crash',AMBK=kind==='amb'||CR;
-  const destRight=rv(endP.d),destBlock=[endP.x+destRight[0]*B/2,endP.z+destRight[1]*B/2],specials=[siteSpot(kind,endP)];
+  const destRight=rv(endP.d),destBlock=[endP.x+destRight[0]*(B/2-SH),endP.z+destRight[1]*(B/2-SH)],specials=[siteSpot(kind,endP)];
   const c0=new Set(scene.children);let binG=null,washG=null;
   const flames=[],smoke=[];let fireLight=null,cat=null,tree=null,bew=null,catOwner=null;const roofFl=[];const buren=[],tankHaz=[],tankPpl=[];let dest2=null,tAmb=null,tkP=null;
   let acc=null,rider=null,bandage=null,bystander=null,stretcher=null,pol=null,molG=null;
@@ -6904,7 +6905,7 @@ function startCity(m){
     smoke.base=[dest[0],H+2,dest[1]];
   }else if(TK){
     // tankstation in het lege blok naast de weg
-    const h=DV[endP.d],r=destRight,P=(u,w)=>[endP.x+h[0]*u+r[0]*w,endP.z+h[1]*u+r[1]*w],fy=Math.atan2(h[0],h[1]),face2=Math.atan2(-r[0],-r[1]);
+    const h=DV[endP.d],r=destRight,P=(u,w)=>(w=wm(w),[endP.x+h[0]*u+r[0]*w,endP.z+h[1]*u+r[1]*w]),fy=Math.atan2(h[0],h[1]),face2=Math.atan2(-r[0],-r[1]);
     if(LD){const LG=new T.Group();{const [x,z]=P(0,0);LG.position.set(x,0,z);LG.rotation.y=Math.atan2(r[0],r[1]);scene.add(LG);}
       const lm=(nm,u,w,yaw,S,y)=>{const g=fwMesh(nm,0,NIGHT,S);if(!g)return null;g.position.set(u,y==null?.27:y,w);g.rotation.y=yaw||0;LG.add(g);return g;};
       {const fc=add(LG,new T.PlaneGeometry(28,20),STD('#5d636b',{roughness:.85}),0,.34,16,{ns:true});fc.rotation.x=-Math.PI/2;}
@@ -7029,7 +7030,7 @@ function startCity(m){
     [[-3,8.2,'#3fc36b'],[-4.4,8.6,'#ffd21f'],[4.4,8.3,'#2f7bff']].forEach(([u,w,c],i)=>{const n=human({top:c,pants:rnd(['#3b4252','#5a4632']),hair:rnd(['#2b1d12','#6b4423','#d9b26a']),hairStyle:rnd(['short','long','bun']),skin:rnd(['#f0c39b','#c98f63','#8d5a3b']),shoes:'#22252b',child:i===1});
       if(i===1)n.g.scale.setScalar(.65);n.g.position.set(endP.x+hd[0]*u+r[0]*w,.26,endP.z+hd[1]*u+r[1]*w);n.g.rotation.y=Math.atan2(mp[0]-n.g.position.x,mp[1]-n.g.position.z);n.mode=i===0?'point':'idle';scene.add(n.g);MIS(n.g);buren.push(n);});
   }else if(kind==='koe'||kind==='boef'){
-    const h=DV[endP.d],r=destRight,P2=(u,w)=>[endP.x+h[0]*u+r[0]*w,endP.z+h[1]*u+r[1]*w],yaw=(dx,dz)=>Math.atan2(dx,dz);
+    const h=DV[endP.d],r=destRight,P2=(u,w)=>(w=wm(w),[endP.x+h[0]*u+r[0]*w,endP.z+h[1]*u+r[1]*w]),yaw=(dx,dz)=>Math.atan2(dx,dz);
     const flat=(w,d,col,x,z,y)=>{const g2=new T.PlaneGeometry(w,d);g2.rotateX(-Math.PI/2);const me=new T.Mesh(g2,STD(col,{roughness:1}));me.position.set(x,y||.33,z);me.receiveShadow=true;scene.add(me);return me;};
     const bc=destBlock;
     pol={kind,h,r,P2,step:0,t:0,said:{},taps:0};
@@ -7103,7 +7104,7 @@ function startCity(m){
     [[-4.2,-4.4],[4.2,-4.4]].forEach(([x,z])=>{box(hs,.16,1,.16,YE,x,.6,z);});box(hs,8.6,.12,.12,YE,0,1.05,-4.4);
     [[-1.5,-3.6,1.4],[1.8,-3.9,1]].forEach(([x,z,rr])=>{const pd=add(hs,new T.CircleGeometry(rr,20),new T.MeshStandardMaterial({color:lin('#8fd3ff'),roughness:.15,transparent:true,opacity:.55}),x,.03,z,{ns:true});pd.rotation.x=-Math.PI/2;pd.scale.y=.6;});
   }else if(kind==='cat'){
-    const tp=[endP.x+destRight[0]*(RW/2+3.2),endP.z+destRight[1]*(RW/2+3.2)];tree=new T.Group();tree.position.set(tp[0],0,tp[1]);tree.rotation.y=face;scene.add(tree);
+    const tp=[endP.x+destRight[0]*(RWo/2+3.2),endP.z+destRight[1]*(RWo/2+3.2)];tree=new T.Group();tree.position.set(tp[0],0,tp[1]);tree.rotation.y=face;scene.add(tree);
     cyl(tree,.55,.8,7,PL('#6e4a2a'),0,3.5,0,12);const br=cyl(tree,.22,.32,3.2,PL('#6e4a2a'),0,6.1,1.4,8);br.rotation.x=1.15;
     [[0,8.2,0,2.8],[1.8,7.4,.4,2],[-1.8,7.6,-.3,2.1],[0,7.2,-1.6,2]].forEach(([x,y,z,r])=>sph(tree,r,PL(['#4fae45','#5cbc4e','#46a03c'][Math.floor(Math.random()*3)]),x,y,z));
     for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const px=destBlock[0]+Math.cos(a)*7,pz=destBlock[1]+Math.sin(a)*7;cyl(scene,.2,.25,2.4,PL('#7a5230'),px,1.3,pz,8);sph(scene,1.6,PL('#4fae45'),px,3.4,pz);}
@@ -7124,7 +7125,7 @@ function startCity(m){
     const tc=new T.CatmullRomCurve3([new T.Vector3(0,.62,-.5),new T.Vector3(0,.7,-.72),new T.Vector3(0,.98,-.84),new T.Vector3(0,1.18,-.72),new T.Vector3(.04,1.24,-.6)]);
     add(cat,new T.TubeGeometry(tc,20,.042,8,false),fur,0,0,0);
     cat.userData.home=new T.Vector3();tree.updateMatrixWorld(true);cat.userData.home.set(0,6.95,2.6).applyMatrix4(tree.matrixWorld);cat.position.copy(cat.userData.home);cat.rotation.y=face;cat.scale.setScalar(.62);
-    {const hdO=DV[endP.d],og=new T.Vector3(endP.x+destRight[0]*(RW/2+1.7)+hdO[0]*3.5,.26,endP.z+destRight[1]*(RW/2+1.7)+hdO[1]*3.5);
+    {const hdO=DV[endP.d],og=new T.Vector3(endP.x+destRight[0]*(RWo/2+1.7)+hdO[0]*3.5,.26,endP.z+destRight[1]*(RWo/2+1.7)+hdO[1]*3.5);
       const ow=human({child:true,top:'#ff7eb6',pants:'#3b5bdb',shoes:'#ffffff',hair:'#e8c26a',brow:'#a8823a',hairStyle:'long'});ow.g.position.copy(og);ow.g.rotation.y=Math.atan2(cat.userData.home.x-og.x,cat.userData.home.z-og.z);ow.mode='sad';ow.g.scale.setScalar(.72);scene.add(ow.g);MIS(ow.g);catOwner=ow;
       const mom=human({top:'#4dabf7',pants:'#343a40',shoes:'#222',hair:'#5a3b22',brow:'#3a2614',hairStyle:'long'});mom.g.position.copy(og).add(new T.Vector3(hdO[0]*1.4+destRight[0]*.9,0,hdO[1]*1.4+destRight[1]*.9));mom.g.rotation.y=ow.g.rotation.y;mom.mode='point';scene.add(mom.g);MIS(mom.g);buren.push(mom);}
   }
@@ -7134,7 +7135,7 @@ function startCity(m){
     H.g.position.y=0;H.g.updateMatrixWorld(true);const v=new T.Vector3();(L||H.g).getWorldPosition(v);const g0=new T.Vector3();H.g.getWorldPosition(g0);const dy=-(v.y-g0.y)+.12;H.g.position.y=dy;H.g.userData.dy=-dy;H.isSit=true;}
   let crashInd=[],crew=[],dekenM=null;
   if(AMBK){
-    const r=destRight,h=DV[endP.d];const base=[endP.x+r[0]*(RW/2+1.7)-h[0]*1.6,endP.z+r[1]*(RW/2+1.7)-h[1]*1.6];
+    const r=destRight,h=DV[endP.d];const base=[endP.x+r[0]*(RWo/2+1.7)-h[0]*1.6,endP.z+r[1]*(RWo/2+1.7)-h[1]*1.6];
     acc=new T.Group();acc.position.set(base[0],.26,base[1]);acc.rotation.y=face;scene.add(acc);
     // gevallen fiets
     const bk=new T.Group();bk.visible=!CR;bk.position.set(1.3,.06,.2);bk.rotation.set(0,.5,Math.PI/2);acc.add(bk);const BM=PAINT('#2f7bff'),TY=STD('#16171a',{roughness:.9});
@@ -7160,7 +7161,7 @@ function startCity(m){
     else{by=person('#2fbf71','#3b4252','#c98f63','#1d1d1d');by.g.position.set(-1.6,0,-.8);by.g.rotation.y=.6;acc.add(by.g);by.arms[1].rotation.x=-2.4;}bystander=by;
     acc.updateMatrixWorld(true);
     if(CR){// de botsing op de weg
-      const P=(fw,rt)=>[endP.x+h[0]*fw+r[0]*rt,endP.z+h[1]*fw+r[1]*rt],hy=Math.atan2(h[0],h[1]);
+      const P=(fw,rt)=>(rt=wm(rt),[endP.x+h[0]*fw+r[0]*rt,endP.z+h[1]*fw+r[1]*rt]),hy=Math.atan2(h[0],h[1]);
       const place=(g,fw,rt,yaw,y)=>{const [x,z]=P(fw,rt);g.position.set(x,y||0,z);g.rotation.y=hy+yaw;scene.add(g);g.updateMatrixWorld(true);return g;};
       const hazard=g=>{if(g.userData.ind)crashInd.push(...g.userData.ind.L,...g.userData.ind.R);};
       const SP={L:1.62,wb:1.02,R:.48,hood:.9,belt:.98,ws:.55,roof:1.42,rr:-.75,rb:-1.18,bp:-.2,cp:null};
@@ -7188,8 +7189,8 @@ function startCity(m){
       // politielint
       const tapeT=tex(256,32,(x,W,H)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#ffffff':'#e02a20';x.fillRect(i*32,0,32,H);}});
       const TM=new T.MeshStandardMaterial({map:tapeT,side:T.DoubleSide,roughness:.6});
-      const posts=[[5.8,RW/2+.3],[12.5,RW/2+.3]];posts.forEach(([fw,rt])=>{const [x,z]=P(fw,rt);cyl(scene,.04,.04,1.1,STD('#f2f2f2'),x,.55+.25,z,8);});
-      {const [x1,z1]=P(5.8,RW/2+.3),[x2,z2]=P(12.5,RW/2+.3),l=Math.hypot(x2-x1,z2-z1);const t=add(scene,new T.PlaneGeometry(l,.12),TM,(x1+x2)/2,1.25,(z1+z2)/2,{ns:true});t.rotation.y=Math.atan2(z1-z2,x2-x1);}
+      const posts=[[5.8,RWo/2+.3],[12.5,RWo/2+.3]];posts.forEach(([fw,rt])=>{const [x,z]=P(fw,rt);cyl(scene,.04,.04,1.1,STD('#f2f2f2'),x,.55+.25,z,8);});
+      {const [x1,z1]=P(5.8,RWo/2+.3),[x2,z2]=P(12.5,RWo/2+.3),l=Math.hypot(x2-x1,z2-z1);const t=add(scene,new T.PlaneGeometry(l,.12),TM,(x1+x2)/2,1.25,(z1+z2)/2,{ns:true});t.rotation.y=Math.atan2(z1-z2,x2-x1);}
     }
     // brancard
     stretcher=new T.Group();scene.add(stretcher);stretcher.visible=false;
@@ -7250,8 +7251,8 @@ function startCity(m){
     [[0,1],[0,-1],[1,0],[-1,0]].forEach(([dx,dz],si)=>{const n=2;for(let k=0;k<n;k++){const kk=-EXT*B-20+14*Math.floor(rr(3,30))+7,rd=offH-5,y=hillY(5);
       for(let j=0;j<(k===0?3:2);j++){const along=kk+j*2.6-2,x=dz?along:dx*rd,z=dz?dz*rd:along;mkA(j===0&&k%2===0?'deer1':'deer2',1.6,x,y,z,{kind:'deer',ridge:{dx,dz,rd,y}});}}});
     // parken in de buitenwijk
-    const pk=WPK.filter(q=>Math.abs(q.e.x)>(gx1+.5)*B||Math.abs(q.e.z)>(gz1+.5)*B).filter(q=>Math.abs(Math.abs(q.e.x)-144)>20&&Math.abs(Math.abs(q.e.z)-144)>20).sort(()=>Math.random()-.5);
-    const PR=11.5,PY=.18;
+    const pk=WPK.filter(q=>Math.abs(q.e.x)>(gx1+.5)*B||Math.abs(q.e.z)>(gz1+.5)*B).filter(q=>Math.abs(Math.abs(q.e.x)-(gx1+.5)*B)>20&&Math.abs(Math.abs(q.e.z)-(gz1+.5)*B)>20).sort(()=>Math.random()-.5);
+    const PR=11.5*KB,PY=.18;
     pk.slice(0,12).forEach((q,i)=>{const cx=q.e.x,cz=q.e.z,P={x:cx,z:cz};
       if(i<2){for(let j=0;j<2;j++)mkA(j?'deer2':'deer1',1.6,cx+rr(-5,5),PY,cz+rr(-5,5),{kind:'deer',park:P});}
       else if(i<8){for(let j=0;j<(i%2?2:1);j++)mkA('rabbit',1.3,cx+rr(-6,6),PY,cz+rr(-6,6),{kind:'hare',park:P});}
@@ -7267,7 +7268,7 @@ function startCity(m){
     const inPark=(w,x,z)=>{const P=w.park;const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz);return d<=PR?[x,z]:[P.x+dx/d*PR,P.z+dz/d*PR];};
     const ridgeTo=(w,along)=>{const r=w.ridge,lim=EXT*B+10;along=Math.max(-lim,Math.min(lim,along));return r.dz?[along,r.dz*r.rd]:[r.dx*r.rd,along];};
     const alongOf=(w)=>w.ridge.dz?w.A.g.position.x:w.A.g.position.z;
-    stepWild=(dt,t)=>{const tx=st.x,tz=st.z,moving=st.v>1;WBLK.length=0;
+    stepWild=(dt,t)=>{const tx=st.x,tz=st.z,moving=st.v>1;
       for(const w of WILD){const p=w.A.g.position,d=Math.hypot(p.x-tx,p.z-tz);w.A.g.visible=d<175;if(d>140&&w.kind!=='hog')continue;w.t+=dt;
         if(w.kind==='deer'||w.kind==='hare'){const fleeR=w.kind==='deer'?19:14,lookR=w.kind==='deer'?36:24;
           if(w.st!=='flee'&&d<fleeR&&(moving||d<9)){w.st='flee';w.t=0;const ax=p.x-tx,az=p.z-tz,al=Math.hypot(ax,az)||1;
@@ -7293,6 +7294,36 @@ function startCity(m){
         else if(w.kind==='fox'){if(!w.tgt||go(w,w.tgt[0],w.tgt[1],d<20?6:2.2,dt,d<20?'run':'walk')){w.dir=-w.dir;w.tgt=ridgeTo(w,alongOf(w)+w.dir*rr(30,60));}w.A.g.position.y=w.ridge.y;
           if(d<35)sayW('fox',rnd(['Kijk, een vos! Die is nog laat op pad.','Psst, daar loopt een vos!']));}
         aniPose(w.A,w.mode,dt,w.mode==='walk'||w.mode==='run'?Math.max(.5,w.sp/(w.mode==='run'?7:1.4)):w.mode==='hop'?Math.max(.8,w.sp/3):1);}};}
+
+  /* zebrapaden bij de parken: voetgangers steken over, iedereen stopt */
+  const ZEB=[];let stepZebra=()=>{};
+  {const cand=[];WPK.forEach(q=>{const cx=q.e.x,cz=q.e.z;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([nx,nz])=>{const rx=cx+nx*B/2,rz=cz+nz*B/2;if(!ROADSEG.has(Math.round(rx)+','+Math.round(rz)))return;
+      if(XS.some(X=>Math.hypot(X.cx-rx,X.cz-rz)<B))return;cand.push({cx,cz,nx,nz,rx,rz});});});
+    cand.sort(()=>Math.random()-.5);const MAXZ=FREE?10:6;
+    const zT=tex(256,64,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#f4f4f4';for(let i=0;i<9;i++)x.fillRect(6+i*28,4,16,H-8);});
+    const zM=new T.MeshStandardMaterial({map:zT,transparent:true,roughness:.7,depthWrite:false});
+    const sT=tex(64,64,(x,W,H)=>{x.fillStyle='#1f5fd6';x.fillRect(0,0,W,H);x.fillStyle='#ffffff';x.beginPath();x.moveTo(32,8);x.lineTo(58,54);x.lineTo(6,54);x.closePath();x.fill();x.fillStyle='#1d2a4a';x.beginPath();x.arc(33,24,4,0,7);x.fill();x.lineWidth=4;x.strokeStyle='#1d2a4a';x.lineCap='round';x.beginPath();x.moveTo(32,29);x.lineTo(30,40);x.moveTo(30,40);x.lineTo(25,49);x.moveTo(30,40);x.lineTo(36,48);x.moveTo(26,34);x.lineTo(38,33);x.stroke();x.fillStyle='#1d2a4a';x.fillRect(12,51,40,3);});
+    const sM=new T.MeshStandardMaterial({map:sT,roughness:.6}),poleM=STD('#cfd5dc',{metalness:.4,roughness:.4});
+    for(const c of cand){if(ZEB.length>=MAXZ)break;if(ZEB.some(z=>Math.hypot(z.x-c.rx,z.z-c.rz)<B*1.5))continue;
+      const alongZ=!!c.nx;// weg loopt langs z als de park-kant een x-kant is
+      const g=new T.Mesh(new T.PlaneGeometry(RW-.6,3.4),zM);g.rotation.x=-Math.PI/2;if(!alongZ)g.rotation.z=Math.PI/2;g.position.set(c.rx,.04,c.rz);g.renderOrder=2;scene.add(g);
+      [-1,1].forEach(k=>{const px=c.rx+(alongZ?k*(RW/2+.9):-2.3),pz=c.rz+(alongZ?-2.3:k*(RW/2+.9));const pole=new T.Mesh(new T.CylinderGeometry(.07,.07,2.6,8),poleM);pole.position.set(px,1.3+.26,pz);scene.add(pole);
+        const sg=new T.Mesh(new T.BoxGeometry(.75,.75,.06),sM);sg.position.set(px,2.6+.26,pz);sg.rotation.y=alongZ?0:Math.PI/2;sg.castShadow=true;scene.add(sg);});
+      const A=[c.rx-c.nx*(RW/2+1.3),c.rz-c.nz*(RW/2+1.3)],Bp=[c.rx+c.nx*(RW/2+1.3),c.rz+c.nz*(RW/2+1.3)];
+      const p=(USEM&&fwChar(rnd(FW_CHARS),1.75))||person(rnd(['#e63b2e','#2f7bff','#ffd21f','#3fc36b']),rnd(['#1d4fb8','#3b4252','#5a4632']),rnd(['#f0c39b','#c98f63','#8d5a3b']),rnd(['#2b1d12','#6b4423','#d9b26a']));if(p.isChar)p.play('idle',0);p.g.position.set(A[0],.26,A[1]);scene.add(p.g);
+      ZEB.push({x:c.rx,z:c.rz,alongZ,a:A,b:Bp,p,st:'wait',t:6+Math.random()*20,u:0});}
+    let zsay=-99;
+    stepZebra=(dt,t)=>{if(!ZEB.length)return;const [qx,qz]=truckPose();
+      for(const Z of ZEB){const d=Math.hypot(Z.x-qx,Z.z-qz);Z.p.g.visible=d<190;Z.t-=dt;
+        if(Z.st==='wait'){const rx=Z.x-qx,rz=Z.z-qz,ah=rx*st.hx+rz*st.hz,lt=Math.abs(rx*st.hz-rz*st.hx),onRoad=lt<RW/2+1,app=onRoad&&ah>24&&ah<70&&st.v>2;
+            const clear=traffic.every(c=>{if(!c.g.visible)return true;const [x,z]=carPos(c);return Math.hypot(x-Z.x,z-Z.z)>13;})&&Math.hypot(qx-Z.x,qz-Z.z)>14;
+            if(clear&&(app||(Z.t<=0&&d<140))){Z.st='go';Z.u=0;Z.cnt=0;if(Z.p.isChar)Z.p.play('walk');}
+            else if(Z.t<=0)Z.t=4+Math.random()*8;}
+        if(Z.st==='go'){Z.u+=dt*1.6/Math.hypot(Z.b[0]-Z.a[0],Z.b[1]-Z.a[1]);const u=Math.min(1,Z.u);Z.p.g.position.set(Z.a[0]+(Z.b[0]-Z.a[0])*u,.26,Z.a[1]+(Z.b[1]-Z.a[1])*u);Z.p.g.rotation.y=Math.atan2(Z.b[0]-Z.a[0],Z.b[1]-Z.a[1]);
+          WBLK.push([Z.p.g.position.x,Z.p.g.position.z,1]);
+          const rx=Z.x-qx,rz=Z.z-qz,ah=rx*st.hx+rz*st.hz,lt=Math.abs(rx*st.hz-rz*st.hx);if(lt<RW/2+1&&ah>4&&ah<55&&st.t-zsay>45&&st.phase==='drive'){zsay=st.t;say(rnd(['Stop! Daar steekt iemand over bij het zebrapad.','Wacht even. Bij het zebrapad mogen de mensen eerst oversteken.']));}
+          if(u>=1){const a=Z.a;Z.a=Z.b;Z.b=a;Z.st='wait';Z.t=14+Math.random()*26;if(Z.p.isChar)Z.p.play('idle');}}
+        if(Z.p.isChar&&Z.p.g.visible)Z.p.upd(dt);else if(!Z.p.isChar&&Z.st==='go')hPose(Z.p,'walk',t*5.2);}};}
 
   if(tunL.length){const arch=(s,w,h,y0)=>{s.moveTo(-w,y0);s.lineTo(w,y0);s.lineTo(w,h-w);s.absarc(0,h-w,w,0,Math.PI,false);s.lineTo(-w,y0);return s;};
     const hs=new T.Shape();hs.moveTo(-12,-.5);hs.lineTo(12,-.5);hs.lineTo(12,0);hs.absellipse(0,0,12,10.5,0,Math.PI,false);hs.lineTo(-12,-.5);hs.holes.push(arch(new T.Path(),3.6,8.2,-.4));
@@ -7359,7 +7390,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   const badX=new Set(),badZ=new Set();if(CR){const hd=DV[endP.d];if(hd[0]===0){badX.add(Math.round(endP.x/B));badZ.add(Math.round((endP.z+hd[1]*B/2)/B));}else{badZ.add(Math.round(endP.z/B));badX.add(Math.round((endP.x+hd[0]*B/2)/B));}}nodes.forEach(n=>{if(!n.decide)return;n.blocked.forEach(o=>{if(DV[o][0]===0)badX.add(n.gx);else badZ.add(n.gz);});});
   const traffic=[];let tkClosed=false;
   const OUTL=[];if(FREE){for(let l=gx1+1;l<=EXT;l++)[1,-1].forEach(sg=>{OUTL.push(['z',sg*l,[gz0*B-6,gz1*B+6]],['x',sg*l,[gx0*B-6,gx1*B+6]]);});for(let l=gz0;l<=gz1;l++)[1,-1].forEach(sg=>{OUTL.push(['x',l,sg>0?[(gx1+1)*B-6,EXT*B+6]:[-EXT*B-6,(gx0-1)*B+6]],['z',l,sg>0?[(gz1+1)*B-6,EXT*B+6]:[-EXT*B-6,(gz0-1)*B+6]]);});}
-  function respawn(c){if(c.ev){c.dead=true;c.g.visible=false;return;}if(c.outer){const [ax,line,sgm]=OUTL[Math.floor(Math.random()*OUTL.length)];c.ax=ax;c.line=line;c.seg=sgm;c.dir=Math.random()<.5?1:-1;c.p=c.dir>0?sgm[0]+2:sgm[1]-2;c.v=6+Math.random()*2.5;c.cur=c.v;c.g.visible=true;return;}for(let k=0;k<20;k++){const xs0=XS.length&&Math.random()<.3?XS[Math.floor(Math.random()*XS.length)]:null,ax=xs0?xs0.ax:Math.random()<.5?'z':'x',dir=Math.random()<.5?1:-1;const rnL=nodes.filter(n=>n.gx!==undefined),rn=Math.random()<.65&&rnL.length?rnL[Math.floor(Math.random()*rnL.length)]:null;const nearD=!rn&&(LK||kind==='cat')&&Math.random()<.6;
+  function respawn(c){c.lane=Math.random()<.6?1:0;c.off=0;if(c.ev){c.dead=true;c.g.visible=false;return;}if(c.outer){const [ax,line,sgm]=OUTL[Math.floor(Math.random()*OUTL.length)];c.ax=ax;c.line=line;c.seg=sgm;c.dir=Math.random()<.5?1:-1;c.p=c.dir>0?sgm[0]+2:sgm[1]-2;c.v=6+Math.random()*2.5;c.cur=c.v;c.g.visible=true;return;}for(let k=0;k<20;k++){const xs0=XS.length&&Math.random()<.3?XS[Math.floor(Math.random()*XS.length)]:null,ax=xs0?xs0.ax:Math.random()<.5?'z':'x',dir=Math.random()<.5?1:-1;const rnL=nodes.filter(n=>n.gx!==undefined),rn=Math.random()<.65&&rnL.length?rnL[Math.floor(Math.random()*rnL.length)]:null;const nearD=!rn&&(LK||kind==='cat')&&Math.random()<.6;
       const line=xs0?xs0.line:nearD?(ax==='z'?Math.floor(destBlock[0]/B)+(Math.random()<.5?0:1):Math.floor(destBlock[1]/B)+(Math.random()<.5?0:1)):rn?(ax==='z'?rn.gx:rn.gz):ax==='z'?gx0+Math.floor(Math.random()*(gx1-gx0+1)):gz0+Math.floor(Math.random()*(gz1-gz0+1));if(ax==='z'?(line<gx0||line>gx1):(line<gz0||line>gz1))continue;
       if((ax==='z'&&badX.has(line))||(ax==='x'&&badZ.has(line)))continue;
       if(tkClosed&&(ax==='z'?Math.abs(line*B-endP.x)<40:Math.abs(line*B-endP.z)<40))continue;
@@ -7369,7 +7400,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       [-1,1].forEach(k=>{const w=(bb.max.x-bb.min.x)*.32;add(g,new T.SphereGeometry(.13,8,6),HLm,k*w,.75,bb.max.z-.05,{ns:true});add(g,new T.BoxGeometry(.28,.12,.05),TLm,k*w,.85,bb.min.z+.02,{ns:true});});
       const cone=new T.Mesh(new T.ConeGeometry(1.1,6,12,1,true),new T.MeshBasicMaterial({color:lin('#fff1c4'),transparent:true,opacity:.1,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));cone.rotation.x=-Math.PI/2;cone.position.set(0,.6,bb.max.z+3);g.add(cone);
       const pd=new T.Mesh(new T.PlaneGeometry(3.2,5),new T.MeshBasicMaterial({map:poolTex(),color:lin('#fff0c0'),transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false}));pd.rotation.x=-Math.PI/2;pd.position.set(0,.06,bb.max.z+3);g.add(pd);}if(FREE&&i>=NCAR-8)c.outer=true;respawn(c);if(c.outer){c.p=c.seg[0]+8+Math.random()*(c.seg[1]-c.seg[0]-16);}else{const span=(c.ax==='z'?(gz1-gz0):(gx1-gx0))*B;c.p+=(c.dir>0?1:-1)*(i/NCAR)*span;for(let k=0;k<6;k++){const [qx,qz]=carPos(c);if(Math.hypot(qx,qz+1.5*B)>18)break;c.p+=c.dir*12;}}traffic.push(c);}
-  function carPos(c){const o=LO+(c.off||0);return c.ax==='z'?[c.line*B-c.dir*o,c.p]:[c.p,c.line*B+c.dir*o];}
+  function carPos(c){const o=(c.lane?LA:LI)+(c.off||0);return c.ax==='z'?[c.line*B-c.dir*o,c.p]:[c.p,c.line*B+c.dir*o];}
   /* ---- stoplichten op de kruispunten van de route ---- */
   const TL=new Map();{const POLE=STD('#3a3f47',{metalness:.5,roughness:.5}),HEAD=STD('#15171b',{roughness:.6}),LINE=STD('#f2f2f2',{roughness:.7});
     const lampM=(c)=>new T.MeshStandardMaterial({color:lin('#1b1d21'),emissive:lin(c),emissiveIntensity:0,roughness:.3});
@@ -7396,16 +7427,16 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     traffic.forEach(c=>{if(tkClosed){const [qx,qz]=carPos(c);if(Math.hypot(qx-endP.x,qz-endP.z)<55||!c.g.visible){respawn(c);return;}}let want=c.v;const [x,z]=carPos(c),hx=c.ax==='x'?c.dir:0,hz=c.ax==='z'?c.dir:0;
       const near=(ox,oz,r)=>{const dx=ox-x,dz=oz-z,f=dx*hx+dz*hz,s=Math.abs(dx*hz-dz*hx);return f>0&&f<r&&s<2.6;};
       {const rx=x-tx,rz=z-tz,ahead=rx*st.hx+rz*st.hz,lat=Math.abs(rx*st.hz-rz*st.hx),same=hx*st.hx+hz*st.hz;let offT=0;const HR=st.honk>0?24:0,EMG=lstate.S||lstate.Z||st.sirT>0;
-        if(EMG&&same>.7&&ahead>-5&&ahead<32+HR&&lat<4.2){offT=2.35;want=Math.min(want,ahead>8?Math.max(0,(ahead-10)*.4):0);}
-        else if(EMG&&same<-.7&&ahead>-4&&ahead<34&&lat<7.5){offT=1.5;want=Math.min(want,2);}
+        if(EMG&&same>.7&&ahead>-5&&ahead<34+HR&&lat<RW/2+2&&!c.lane){offT=LA-LI;if(ahead<14)want=Math.min(want,c.v*.6);}
+        else if(EMG&&same<-.7&&ahead>-4&&ahead<36&&lat<RW+2&&!c.lane){offT=LA-LI;want=Math.min(want,4);}
         else if(Math.abs(same)<.3){const d=rx*st.hz-rz*st.hx,toward=d*(hx*st.hz-hz*st.hx)<0,ad=Math.abs(d);
-          const TLh=truck.userData.kenney?3.6:2.6;if(toward&&ahead>-TLh-3&&ahead<45){if(ad>5&&ad<30)want=Math.min(want,Math.max(0,(ad-6.5)*.9));else if(ad<=5)want=Math.max(want,c.v*1.3);}}
-        c.off=(c.off||0)+(offT-(c.off||0))*Math.min(1,dt*2.2);}
+          const TLh=truck.userData.kenney?3.6:2.6;if(toward&&ahead>-TLh-3&&ahead<45){if(ad>RW/2+.5&&ad<34)want=Math.min(want,Math.max(0,(ad-RW/2-2)*.9));else if(ad<=RW/2+.5)want=Math.max(want,c.v*1.3);}}
+        c.off=(c.off||0)+(offT-(c.off||0))*Math.min(1,dt*1.8);if(!c.lane&&c.off>LA-LI-.15){c.lane=1;c.off=0;}}
       {const TLh=truck.userData.kenney?3.6:2.6,fx2=hx,fz2=hz,fpx=x+fx2*3.2,fpz=z+fz2*3.2,rx2=fpx-tx,rz2=fpz-tz,al=Math.max(-TLh,Math.min(TLh,rx2*st.hx+rz2*st.hz)),qx=tx+st.hx*al,qz=tz+st.hz*al;if(Math.hypot(fpx-qx,fpz-qz)<2.4&&((tx-x)*fx2+(tz-z)*fz2)>0)want=0;}if(!c.ev){const ld=carLight(c);if(ld!=null)want=Math.min(want,ld<.4?0:Math.sqrt(ld*2*6));}
-      if(WBLK.length)WBLK.forEach(([bx,bz])=>{if(near(bx,bz,16))want=0;});
+      if(WBLK.length)WBLK.forEach(([bx,bz,zz])=>{if(zz){const dx=bx-x,dz=bz-z,f=dx*hx+dz*hz,sd=Math.abs(dx*hz-dz*hx);if(f>0&&f<22&&sd<RW)want=Math.min(want,f>5.5?(f-5.5)*.7:0);}else if(near(bx,bz,16))want=0;});
       {const X=XL[c.ax+':'+c.line];if(X&&(X.closed||X.ang<1.3)){const cu=X.ax==='z'?X.cz:X.cx,dd=(cu-c.dir*4.9-(c.p+c.dir*2.4))*c.dir;if(dd>-1.2&&dd<38)want=Math.min(want,dd<.3?0:Math.sqrt(dd*2*6));}}
       if(c.ev&&!c.sirP&&Math.hypot(x-tx,z-tz)<90){c.sirP=true;try{sfx.siren(c.evk===1?'brand':c.evk===6?'amb':'politie',4.5);}catch(e){}}traffic.forEach(o=>{if(o!==c){const [ox,oz]=carPos(o);if(near(ox,oz,7))want=Math.min(want,o.cur*.8);}});
-      c.cur+=(want-c.cur)*Math.min(1,dt*3);c.p+=c.dir*c.cur*dt;const [nx,nz]=carPos(c);c.g.position.set(nx,Math.max(0,Math.min(.16,((c.off||0)-1.6)*.25)),nz);c.g.rotation.y=c.ax==='z'?(c.dir>0?0:Math.PI):(c.dir>0?Math.PI/2:-Math.PI/2);
+      c.cur+=(want-c.cur)*Math.min(1,dt*3);c.p+=c.dir*c.cur*dt;const [nx,nz]=carPos(c);c.g.position.set(nx,0,nz);c.g.rotation.y=c.ax==='z'?(c.dir>0?0:Math.PI):(c.dir>0?Math.PI/2:-Math.PI/2);
       c.g.userData.wheels.forEach(w=>w.rotation.x+=c.cur*dt/.37);
       const lim=c.seg?c.seg.slice():c.ax==='z'?[gz0*B-8,gz1*B+8]:[gx0*B-8,gx1*B+8];{const XX=!c.seg&&XL[c.ax+':'+c.line];if(XX){if(XX.out<0)lim[0]=FREE?-EXT*B-8:XX.rc-72;else lim[1]=FREE?EXT*B+8:XX.rc+72;}}if(c.p<lim[0]||c.p>lim[1])respawn(c);});
     for(let i=traffic.length-1;i>=0;i--)if(traffic[i].dead){scene.remove(traffic[i].g);traffic.splice(i,1);}
@@ -7421,7 +7452,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   const gapers=[];if(AMBK&&USEM){const h=DV[endP.d],r=destRight,ctr=CR?[endP.x+h[0]*8,endP.z+h[1]*8]:[acc.position.x,acc.position.z];
     const spots=CR?[[6.6,7.4],[8.1,7.7],[9.6,7.3],[11.2,7.6],[7.2,-7.4],[9,-7.7],[10.8,-7.3],[3.6,-7.5]]:[[2.8,7.7],[4.3,7.4],[5.8,7.8],[-5.4,7.6],[-6.9,7.3],[3,-7.5],[4.6,-7.7]];
     const poses=['mouth','both','look','mouth','both','mouth','look','both'];const nG=NIGHT?4:spots.length;
-    spots.slice(0,nG).forEach(([fw,rt],i)=>{const C=fwChar(FW_CHARS[(i*5+3)%FW_CHARS.length],1.75);if(!C)return;const x=endP.x+h[0]*fw+r[0]*rt,z=endP.z+h[1]*fw+r[1]*rt;
+    spots.slice(0,nG).forEach(([fw,rt],i)=>{const C=fwChar(FW_CHARS[(i*5+3)%FW_CHARS.length],1.75);if(!C)return;rt=wm(rt);const x=endP.x+h[0]*fw+r[0]*rt,z=endP.z+h[1]*fw+r[1]*rt;
       C.g.position.set(x,.26,z);C.g.rotation.y=Math.atan2(ctr[0]-x,ctr[1]-z)+(Math.random()-.5)*.3;scene.add(C.g);sideObs.push([x,z,.45]);
       const bn={};C.g.traverse(o=>{if(o.name==='arm-left'||o.name==='arm-right'||o.name==='head')bn[o.name]=o;});C.play('idle',0);C.mixer.update(Math.random()*2);
       gapers.push({C,bn,pose:poses[i%poses.length],ph:Math.random()*6,y0:C.g.rotation.y});});}
@@ -7527,7 +7558,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       add(bg,new T.ConeGeometry(.08,.12,6),STD(o.bal),0,3.08,0,{ns:true}).rotation.x=Math.PI;H.bal=bg;}
     H.hit=add(H.g,new T.SphereGeometry(1.5,8,6),HIT,0,1.3,0,{ns:true});scene.add(H.g);H.g.position.y=.26;return H;}
   const parkCr=[];let parkSky=null;
-  if(LK){const h=DV[endP.d],r=destRight,P=(u,w)=>[endP.x+h[0]*u+r[0]*w,endP.z+h[1]*u+r[1]*w],face2=Math.atan2(-r[0],-r[1]);
+  if(LK){const h=DV[endP.d],r=destRight,P=(u,w)=>(w=wm(w),[endP.x+h[0]*u+r[0]*w,endP.z+h[1]*u+r[1]*w]),face2=Math.atan2(-r[0],-r[1]);
     if(!BK){
     // speeltuin: zand, glijbaan, schommel, zandbak, bankje, bord
     {const [x,z]=P(2,14);const sd=add(scene,new T.CircleGeometry(7,32),STD('#e9d29a',{roughness:1}),x,.27,z,{ns:true});sd.rotation.x=-Math.PI/2;sd.scale.set(1,.75,1);}
@@ -7653,7 +7684,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
         hearts(meet);setTimeout(()=>hearts(meet),500);setTimeout(()=>hearts(meet),1000);sfx.win();
         setTimeout(()=>{if(CT===ctl)say('Dankjewel, agent Finn!');},800);setTimeout(()=>{if(CT===ctl){dmsg('Sanne is terug bij mama!',1800);ctl.finish();}},3800);},tt);},1600);}
   /* ---- toestand ---- */
-  const st={hold:LK?4.2:2.2,phase:'drive',x:0,z:-1.5*B,d:0,hx:0,hz:1,ni:0,choice:null,v:0,turn:null,wrong:0,wrongNode:null,waitSaid:false,t:0,done:0,step:0,yaw:0,catT:-1,run:true,last:performance.now(),camP:new T.Vector3(0,8,-B/2-14),camL:new T.Vector3(0,1,0)};
+  const st={lo:LI,hold:LK?4.2:2.2,phase:'drive',x:0,z:-1.5*B,d:0,hx:0,hz:1,ni:0,choice:null,v:0,turn:null,wrong:0,wrongNode:null,waitSaid:false,t:0,done:0,step:0,yaw:0,catT:-1,run:true,last:performance.now(),camP:new T.Vector3(0,8,-B/2-14),camL:new T.Vector3(0,1,0)};
   let N=FK?LV.flames:LV.steps;
   const nodePos=n=>n.end?[endP.x,endP.z]:[n.gx*B,n.gz*B];
   const nextDecide=()=>{for(let k=st.ni;k<nodes.length;k++)if(nodes[k].decide)return nodes[k];return null;};
@@ -8148,6 +8179,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       st.hx=Math.sin(a)*o[0]+Math.cos(a)*i[0];st.hz=Math.sin(a)*o[1]+Math.cos(a)*i[1];st.v+=(target*.75-st.v)*Math.min(1,dt*2);
       if(a>=Math.PI/2){st.d=tr.o;st.turn=null;st.hx=o[0];st.hz=o[1];afterNode(tr.node,tr.o,tr.i);}return;}
     const fx=DV[st.d][0],fz=DV[st.d][1];let stopAt=null;
+    {const n0=nodes[st.ni],tg=(n0&&n0.end&&!ROAM.on)?SH+LO:LI;st.lo+=(tg-st.lo)*Math.min(1,dt*2.4);}
     if(st.wrong>0){st.wrong-=dt;if(st.wrong<=0){resetToNode();return;}}
     else if(n){const [jx,jz]=nodePos(n),dist=(jx-st.x)*fx+(jz-st.z)*fz;
       if(n.end){stopAt=dist;if(dist<.2){st.x=jx;st.z=jz;arrive();return;}}
@@ -8158,16 +8190,16 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       else if(st.choice===st.d){if(dist<=0)afterNode(n,st.d,st.d);}
       else if(dist<=TR+.05){const o=st.choice;st.x=jx-fx*TR;st.z=jz-fz*TR;st.turn={i:st.d,o,phi:0,node:n,c:[jx-fx*TR+DV[o][0]*TR,jz-fz*TR+DV[o][1]*TR]};return;}}
     let tv=target;if(stopAt!=null)tv=Math.min(target,Math.sqrt(Math.max(0,stopAt)*2*14));
-    {const TL=truck.userData.kenney?3.6:2.6;traffic.forEach(c=>{if(!c.g.visible||(c.off||0)>1.9)return;const [cx,cz]=carPos(c);const rx=cx-st.x,rz=cz-st.z,ah=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);const cw=c.ax==='z'?Math.abs(fx)*2.2+Math.abs(fz)*1.1:Math.abs(fz)*2.2+Math.abs(fx)*1.1;
+    {const TL=truck.userData.kenney?3.6:2.6;traffic.forEach(c=>{if(!c.g.visible)return;const [cx,cz]=carPos(c),[qx0,qz0]=truckPose();const rx=cx-qx0,rz=cz-qz0,ah=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);const cw=c.ax==='z'?Math.abs(fx)*2.2+Math.abs(fz)*1.1:Math.abs(fz)*2.2+Math.abs(fx)*1.1;
       if(ah>0&&lt<1.4+cw){const gap=ah-TL-(c.ax==='z'?Math.abs(fz):Math.abs(fx))*2.2-Math.abs(c.ax==='z'?fx:fz)*1.1-.8;tv=Math.min(tv,gap<=0?0:Math.sqrt(gap*2*10));}});}
     let xGap=null;if(XS.length){let xw=false;XS.forEach(X=>{if(!(X.closed||X.ang<1.3))return;const rdX=X.ax==='x';if(rdX?Math.abs(fx)<.5:Math.abs(fz)<.5)return;if((rdX?Math.abs(st.z-X.cz):Math.abs(st.x-X.cx))>6)return;const ah=rdX?(X.cx-st.x)*fx:(X.cz-st.z)*fz,gap=ah-9.5;if(ah<0||gap<-3||gap>45)return;xw=true;xGap=xGap==null?gap:Math.min(xGap,gap);tv=Math.min(tv,gap<=0?0:Math.sqrt(gap*2*10));});
       if(xw&&!st.xsSaid){st.xsSaid=true;say('Stop! De slagbomen gaan dicht, er komt een trein aan. Even wachten!');dmsg('Trein!',1400);}else if(!xw)st.xsSaid=false;}
-    WBLK.forEach(([bx,bz])=>{const rx=bx-st.x,rz=bz-st.z,ah=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);if(ah>0&&ah<45&&lt<RW/2+1){const gap=ah-(truck.userData.kenney?3.6:2.6)-2.2;xGap=xGap==null?gap:Math.min(xGap,gap);tv=Math.min(tv,gap<=0?0:Math.sqrt(gap*2*10));}});
+    WBLK.forEach(([bx,bz,zz])=>{const rx=bx-st.x,rz=bz-st.z,ah=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);if(ah>0&&ah<45&&lt<RW/2+1){const gap=ah-(truck.userData.kenney?3.6:2.6)-(zz?3.4:2.2);xGap=xGap==null?gap:Math.min(xGap,gap);tv=Math.min(tv,gap<=0?0:Math.sqrt(gap*2*10));}});
     st.v+=(tv-st.v)*Math.min(1,dt*(RAIN?2.3:4));if(stopAt!=null&&stopAt<=.05)st.v=0;
     if(xGap!=null){st.v=Math.min(st.v,tv);if(xGap<=0)st.v=0;else st.v=Math.min(st.v,xGap/Math.max(dt,1e-3));}
     st.x+=fx*st.v*dt;st.z+=fz*st.v*dt;st.hx=fx;st.hz=fz;}
 
-  function truckPose(){const rx=-st.hz,rz=st.hx;return [st.x+rx*LO,st.z+rz*LO];}
+  function truckPose(){const rx=-st.hz,rz=st.hx,o=st.lo==null?LI:st.lo;return [st.x+rx*o,st.z+rz*o];}
   function snapCam(){const [px,pz]=truckPose();st.camP.set(px-st.hx*13,7,pz-st.hz*13);st.camL.set(px+st.hx*10,1,pz+st.hz*10);}
   snapCam();
 
@@ -8307,7 +8339,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     if(TRN&&TRAIN)trainStep(dt,t);
     if(ROAM.on&&st.phase==='drive'&&!MONF){ROAM.t+=dt;if(ROAM.t>ROAM.wait&&!st.turn&&st.hold<=0){const n=nodes[st.ni];if(n){const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];if(dist>TR+5&&!startCall())ROAM.t=ROAM.wait-1.5;}}}
     const [px,pz]=truckPose();truck.position.set(px,0,pz);truck.rotation.y=Math.atan2(st.hx,st.hz);
-    truck.userData.wheels.forEach(w=>w.rotation.x+=st.v*dt/(truck.userData.monster?1.15:.45));stepTraffic(dt);stepWild(dt,t);stepWalkers(dt,t);stepGapers(dt,t);stepInd(dt,t);stepRainC(dt);if(AMBK)ambUpdate(dt,t);kidsUpdate(dt,t);
+    truck.userData.wheels.forEach(w=>w.rotation.x+=st.v*dt/(truck.userData.monster?1.15:.45));stepTraffic(dt);WBLK.length=0;stepWild(dt,t);stepZebra(dt,t);stepWalkers(dt,t);stepGapers(dt,t);stepInd(dt,t);stepRainC(dt);if(AMBK)ambUpdate(dt,t);kidsUpdate(dt,t);
     if(LK&&mom&&!st.momIn&&st.t>1.1){st.momIn=true;const a=mom.g.position.clone(),b=new T.Vector3(px-1.5,.26,pz+.4);mom.mode='walk';mom.g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
       tween(a.distanceTo(b)/1.4,u=>{mom.g.position.lerpVectors(a,b,u);},()=>{mom.g.visible=false;mom.mode='idle';sfx.swish();});}
     {let sb=null;if(st.turn)sb=st.turn.o===LEFT(st.turn.i)?'L':'R';else if(st.phase==='drive'&&st.wrong<=0&&st.choice!=null&&st.choice!==st.d)sb=st.choice===LEFT(st.d)?'L':'R';
@@ -8331,7 +8363,7 @@ if(TRN){engSet(0);}else if(st.phase==='drive'){engStart('truck');engSet(st.v/LV.
     // camera
     let cp,cl;
     if(TRN&&TRAIN){[cp,cl]=trainCam();}
-    else if(st.phase==='drive'){const cb=truck.userData.kenney?(AMBK||LK||POLF||MONF?14.5:16):13,ch=truck.userData.kenney?(LK||POLF||MONF?7.6:8.6):7;cp=new T.Vector3(px-st.hx*cb,ch,pz-st.hz*cb);cl=new T.Vector3(px+st.hx*10,1,pz+st.hz*10);if(FREE){const cL=(a,b,v)=>Math.max(a*B-5.4,Math.min(b*B+5.4,v));cp.x=cL(-EXT,EXT,cp.x);cp.z=cL(-EXT,EXT,cp.z);}}
+    else if(st.phase==='drive'){const cb=truck.userData.kenney?(AMBK||LK||POLF||MONF?14.5:16):13,ch=truck.userData.kenney?(LK||POLF||MONF?7.6:8.6):7;cp=new T.Vector3(px-st.hx*cb,ch,pz-st.hz*cb);cl=new T.Vector3(px+st.hx*10,1,pz+st.hz*10);if(FREE){const cL=(a,b,v)=>Math.max(a*B-RW/2-.4,Math.min(b*B+RW/2+.4,v));cp.x=cL(-EXT,EXT,cp.x);cp.z=cL(-EXT,EXT,cp.z);}}
     else{const n=[-destRight[0],-destRight[1]],side=[st.hx,st.hz];
       if(TK&&!crewReady&&crew2.length){const a=tkP(17,11.5),b=tkP(-.5,5.2);cp=new T.Vector3(a[0],11.5,a[1]);cl=new T.Vector3(b[0],-.6,b[1]);}
       else if(LD){const q=[-6,-18,19,1,13,2],a=tkP(q[0],q[1]),b=tkP(q[3],q[4]);cp=new T.Vector3(a[0],q[2],a[1]);cl=new T.Vector3(b[0],q[5],b[1]);}
