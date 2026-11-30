@@ -282,7 +282,8 @@ body.shopping #menu .title,body.shopping #menu .levels,body.shopping #menu .pick
 #shopUI .sbal.shake{animation:shk .5s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 #shopUI .sheet2{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:16px 12px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
 #shopUI .sw{display:flex;gap:14px;justify-content:center;margin-bottom:16px}
-#shopUI .dot{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #d6dbe3;position:relative;padding:0}
+#shopUI .sw{flex-wrap:wrap;row-gap:12px}
+#shopUI .dot{flex:none;width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #d6dbe3;position:relative;padding:0}
 #shopUI .dot.on{box-shadow:0 0 0 4px #2fbf71}#shopUI .dot.sel{box-shadow:0 0 0 4px #ffc21a}
 #shopUI .dot .p,#shopUI .it .pr{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;font-weight:900;white-space:nowrap}
 #shopUI .dot .p{bottom:-11px;background:#1f2a44;color:#fff;font-size:12px;border-radius:10px;padding:1px 6px 1px 2px}
@@ -381,13 +382,16 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
 #tProg b{position:absolute;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#ffc21a;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center}#tProg b svg{width:16px;height:14px}
 @keyframes tdBlink{50%{background:#d6dbe3}}
 #washHud{position:absolute;inset:0;pointer-events:none;z-index:8}
+#drive.washing #cgas{display:none!important}
 #washHud .wbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(78px + env(safe-area-inset-top));width:58%;height:28px;border-radius:14px;background:#1f2a44;border:4px solid #fff;box-shadow:0 6px 16px rgba(10,20,50,.35);overflow:hidden}
 #washHud .wfill{height:100%;width:0;background:#4fc3ff;border-radius:10px;transition:width .25s}
-#washHud .wtools{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:20px}
-#washHud .wt{width:78px;height:78px;border-radius:50%;background:#fff;border:5px solid #d6dbe3;display:grid;place-items:center;opacity:.5;transform:scale(.82);transition:transform .35s,opacity .35s,border-color .35s;box-shadow:0 8px 18px rgba(10,20,50,.3)}
+#washHud .wtools{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:min(12px,2vw);padding:0 8px;pointer-events:auto}
+#washHud .wt{cursor:pointer;width:min(66px,14vw);height:min(66px,14vw);border-radius:50%;background:#fff;border:5px solid #d6dbe3;display:grid;place-items:center;opacity:.5;transform:scale(.82);transition:transform .35s,opacity .35s,border-color .35s;box-shadow:0 8px 18px rgba(10,20,50,.3)}
 #washHud .wt.on{opacity:1;transform:scale(1.12);border-color:#ffc21a;animation:wtPulse 1s infinite}
 #washHud .wt.ok{opacity:1;border-color:#3ec46d}
-#washHud .wt svg{width:50px;height:50px}
+#washHud .wt svg{width:72%;height:72%}
+#washHud .wt.fin{opacity:1;border-color:#3ec46d}
+#washHud .wt.fin.go{animation:wtPulse .8s infinite;transform:scale(1.1)}
 @keyframes wtPulse{0%{box-shadow:0 0 0 0 rgba(255,194,26,.75)}100%{box-shadow:0 0 0 20px rgba(255,194,26,0)}}
 #washHud .whand{position:absolute;width:74px;height:74px;left:50%;top:50%;margin:-37px 0 0 -37px;animation:wHand 1.7s ease-in-out infinite;transition:opacity .3s}
 @keyframes wHand{0%,100%{transform:translate(-90px,10px) rotate(-12deg)}50%{transform:translate(90px,-10px) rotate(12deg)}}
@@ -423,7 +427,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.11</div>
+    <div id="ver">v11.12</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -4705,8 +4709,8 @@ if(!LVL[S.level])S.level='beginner';
 if(typeof S.veh!=='number')S.veh=0;
 function save(){try{localStorage.setItem('finn-avontuur',JSON.stringify(S));}catch(e){}}
 /* ---- winkel: auto inrichten ---- */
-const SHOP={monster:{mk:8,cols:[[47,168,240],[230,52,40],[60,190,80],[255,196,0],[150,80,220],[25,25,30]]},police:{mk:0,cols:[[248,249,252],[6,6,8],[34,86,214],[255,130,190]]},firetruck:{mk:1,cols:[[214,28,28],[255,196,0],[34,86,214],[60,170,70]]},ambulance:{mk:6,cols:[[255,204,0],[248,249,252],[255,120,20],[34,86,214]]}};
-const SHOP_ITEMS=[{id:'lights',p:10},{id:'ladder',p:10,only:'firetruck'},{id:'gold',p:15}],COL_PRICE=5;
+const SHOP={monster:{mk:8,cols:[[47,168,240],[230,52,40],[60,190,80],[255,196,0],[150,80,220],[25,25,30]]},police:{mk:0,cols:[[248,249,252],[6,6,8],[34,86,214],[255,130,190]]},firetruck:{mk:1,cols:[[214,28,28],[255,196,0],[34,86,214],[60,170,70]]},ambulance:{mk:6,cols:[[255,204,0],[248,249,252],[255,120,20],[34,86,214]]},boef:{mk:5,cols:[[214,224,240],[25,25,30],[220,40,40],[255,130,20],[255,206,0],[50,180,80],[40,100,230],[140,70,210],[255,110,180],[0,185,190]],stripes:[null,'#f4f4f4','#f4f4f4','#16181d','#16181d','#f4f4f4','#f4f4f4','#ffd21f','#f4f4f4','#f4f4f4']}};
+const SHOP_ITEMS=[{id:'lights',p:10,not:'boef'},{id:'ladder',p:10,only:'firetruck'},{id:'gold',p:15}],COL_PRICE=5;
 if(!S.cust||typeof S.cust!=='object')S.cust={};
 function realCust(n){const c=S.cust[n]=S.cust[n]||{};c.col=c.col||0;c.own=c.own||{c0:1};return c;}
 function cust(n){if(typeof SHOP_PREV!=='undefined'&&SHOP_PREV&&SHOP_PREV.n===n)return SHOP_PREV.cu;return realCust(n);}
@@ -5467,7 +5471,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.11</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.12</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -5852,7 +5856,7 @@ function kit(){if(KIT)return KIT;const T=THREE;const lin=c=>new T.Color(c).conve
     D[key].forEach((p,pi)=>{const isW=/wheel/i.test(p.n);const wg=new T.Group();wg.position.set(p.t[0],p.t[1],p.t[2]);const pg=new T.Group();pg.rotation.set(p.r[0]*D2R,p.r[1]*D2R,p.r[2]*D2R);pg.scale.set(p.s[0],p.s[1],p.s[2]);wg.add(pg);
       p.g.forEach((q,gi)=>{if(!q._geo){const b=atob(q.p),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);const I=new Int16Array(u.buffer),F=new Float32Array(I.length);for(let k=0;k<I.length;k++)F[k]=p.mn[k%3]+I[k]/32767*p.sc;
           const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(F,3));ge.computeVertexNormals();q._geo=ge;}
-        const nm=q.m,c=(opt.paint&&nm===opt.paintKey)?lin(opt.paint):new T.Color(q.c[0],q.c[1],q.c[2]);let mat;
+        const nm=q.m,c=(opt.paint&&nm===opt.paintKey)?lin(opt.paint):(opt.paint2&&nm===opt.paintKey2)?lin(opt.paint2):new T.Color(q.c[0],q.c[1],q.c[2]);let mat;
         if(nm==='windows')mat=new T.MeshStandardMaterial({color:c,roughness:.08,metalness:.4,transparent:!!opt.glass,opacity:opt.glass?.6:1,flatShading:true});
         else if(nm==='headlights')mat=new T.MeshStandardMaterial({color:c,emissive:new T.Color(1,.95,.8),emissiveIntensity:.35,roughness:.3,flatShading:true});
         else if(nm==='rear lights')mat=new T.MeshStandardMaterial({color:c,emissive:new T.Color(.8,0,0),emissiveIntensity:.3,roughness:.3,flatShading:true});
@@ -5864,7 +5868,7 @@ function kit(){if(KIT)return KIT;const T=THREE;const lin=c=>new T.Color(c).conve
       inner.add(wg);if(isW&&WL)WL.push(wg);});
     g.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(inner),k=len/(bb.max.z-bb.min.z);inner.scale.setScalar(k);inner.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);
     g.userData.size=[(bb.max.x-bb.min.x)*k,(bb.max.y-bb.min.y)*k,len];return g;};
-  const boefNieuw=()=>{const g=rgs('muscle2',3.7,{glass:true});if(!g)return boef();const H=g.userData.size[1];
+  const boefNieuw=()=>{const CU=cust('boef'),ci=CU.col||0,hx=a=>'#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');const g=rgs('muscle2',3.7,{glass:true,paint:ci?hx(SHOP.boef.cols[ci]):null,paintKey:'body grey',paint2:ci?SHOP.boef.stripes[ci]:null,paintKey2:'body dark blue',rim:CU.own.gold?'#ffc21a':null});if(!g)return boef();const H=g.userData.size[1];
     const skin=STD('#f2c9a0'),stripe=tex(64,64,(x)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#111':'#f4f4f4';x.fillRect(0,i*8,64,8);}});const shirt=new T.MeshStandardMaterial({map:stripe,roughness:.8});
     const y0=H-.62;cyl(g,.14,.16,.3,shirt,.3,y0,-.2,16);sph(g,.13,skin,.3,y0+.22,-.2);const hat=add(g,new T.SphereGeometry(.135,16,10,0,Math.PI*2,0,Math.PI/2),BLACK,.3,y0+.25,-.2);hat.scale.y=.8;
     box(g,.28,.055,.06,BLACK,.3,y0+.23,-.09,{ns:true});[-1,1].forEach(q=>sph(g,.024,STD('#ffffff'),.3+q*.05,y0+.23,-.06));return g;};
@@ -6598,7 +6602,7 @@ function bikeM(col,o){const T=THREE,{PAINT,STD,add,cyl,box,rb,sph,BLACK,LAMP}=ki
 let FREE_LAST=null,FREE_N=0;const WSH=()=>(S.wash=S.wash||{n:0,d:false});
 function freePick(){const pool=['fire','raam','cat','tank','loods'].filter(k=>k!==FREE_LAST);const k=pool[Math.floor(Math.random()*pool.length)];FREE_LAST=k;FREE_N++;return k;}
 const FREE_THUMB={amb:'ongeluk',crash:'botsing',fire:'rij-brand',raam:'raam',cat:'kat',tank:'tank',loods:'loods',bin:null,wash:null,koe:null,boef:null,molen:'molen'};
-const WASH_SVG={spons:'<svg viewBox="0 0 60 60"><circle cx="18" cy="14" r="7" fill="#cfefff" stroke="#7fc8f0" stroke-width="2"/><circle cx="32" cy="10" r="5" fill="#cfefff" stroke="#7fc8f0" stroke-width="2"/><circle cx="44" cy="16" r="6" fill="#cfefff" stroke="#7fc8f0" stroke-width="2"/><rect x="8" y="22" width="44" height="28" rx="9" fill="#ffd23a" stroke="#e0a400" stroke-width="3"/><g fill="#f0b400"><circle cx="19" cy="32" r="3"/><circle cx="31" cy="39" r="3.5"/><circle cx="42" cy="31" r="2.6"/><circle cx="22" cy="43" r="2.2"/></g></svg>',spuit:'<svg viewBox="0 0 60 60"><path d="M6 44h14l6-8h12" fill="none" stroke="#1d5fd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="28" width="16" height="14" rx="4" fill="#2f7bff"/><rect x="44" y="31" width="8" height="8" rx="2" fill="#1d5fd6"/><g fill="#4fc3ff"><path d="M54 14c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/><path d="M44 8c2.4 3.2 3.2 4.8 3.2 6.4a3.2 3.2 0 0 1-6.4 0c0-1.6.8-3.2 3.2-6.4z"/><path d="M55 2c2 2.6 2.6 4 2.6 5.2a2.6 2.6 0 0 1-5.2 0c0-1.2.6-2.6 2.6-5.2z"/></g></svg>',doek:'<svg viewBox="0 0 60 60"><path d="M10 14q10-6 20 0t20 0v32q-10 6-20 0t-20 0z" fill="#3ec46d" stroke="#22914a" stroke-width="3"/><path d="M10 24q10-6 20 0t20 0M10 34q10-6 20 0t20 0" fill="none" stroke="#bff0cf" stroke-width="3"/><g fill="#ffd23a"><path d="M50 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>',hand:'<svg viewBox="0 0 60 60"><path d="M22 54c-6-4-12-12-14-18-1-3 2-5 5-3l5 5V12a4 4 0 0 1 8 0v14a4 4 0 0 1 8 0v2a4 4 0 0 1 8 0v3a4 4 0 0 1 8 0v10c0 6-3 11-6 13z" fill="#fff" stroke="#1f2a44" stroke-width="3.5" stroke-linejoin="round"/></svg>'};
+const WASH_SVG={spons:'<svg viewBox="0 0 60 60"><circle cx="18" cy="14" r="7" fill="#cfefff" stroke="#7fc8f0" stroke-width="2"/><circle cx="32" cy="10" r="5" fill="#cfefff" stroke="#7fc8f0" stroke-width="2"/><circle cx="44" cy="16" r="6" fill="#cfefff" stroke="#7fc8f0" stroke-width="2"/><rect x="8" y="22" width="44" height="28" rx="9" fill="#ffd23a" stroke="#e0a400" stroke-width="3"/><g fill="#f0b400"><circle cx="19" cy="32" r="3"/><circle cx="31" cy="39" r="3.5"/><circle cx="42" cy="31" r="2.6"/><circle cx="22" cy="43" r="2.2"/></g></svg>',spuit:'<svg viewBox="0 0 60 60"><path d="M6 44h14l6-8h12" fill="none" stroke="#1d5fd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="28" width="16" height="14" rx="4" fill="#2f7bff"/><rect x="44" y="31" width="8" height="8" rx="2" fill="#1d5fd6"/><g fill="#4fc3ff"><path d="M54 14c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/><path d="M44 8c2.4 3.2 3.2 4.8 3.2 6.4a3.2 3.2 0 0 1-6.4 0c0-1.6.8-3.2 3.2-6.4z"/><path d="M55 2c2 2.6 2.6 4 2.6 5.2a2.6 2.6 0 0 1-5.2 0c0-1.2.6-2.6 2.6-5.2z"/></g></svg>',doek:'<svg viewBox="0 0 60 60"><path d="M10 14q10-6 20 0t20 0v32q-10 6-20 0t-20 0z" fill="#3ec46d" stroke="#22914a" stroke-width="3"/><path d="M10 24q10-6 20 0t20 0M10 34q10-6 20 0t20 0" fill="none" stroke="#bff0cf" stroke-width="3"/><g fill="#ffd23a"><path d="M50 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>',hand:'<svg viewBox="0 0 60 60"><path d="M22 54c-6-4-12-12-14-18-1-3 2-5 5-3l5 5V12a4 4 0 0 1 8 0v14a4 4 0 0 1 8 0v2a4 4 0 0 1 8 0v3a4 4 0 0 1 8 0v10c0 6-3 11-6 13z" fill="#fff" stroke="#1f2a44" stroke-width="3.5" stroke-linejoin="round"/></svg>',borstel:'<svg viewBox="0 0 60 60"><rect x="27" y="4" width="6" height="52" rx="3" fill="#9aa3ad"/><rect x="12" y="12" width="36" height="38" rx="10" fill="#ff4d8d"/><g fill="#fff" opacity=".6"><rect x="16" y="12" width="4" height="38"/><rect x="25" y="12" width="4" height="38"/><rect x="34" y="12" width="4" height="38"/><rect x="43" y="12" width="3" height="38"/></g><path d="M6 22 q-4 9 0 18 M54 22 q4 9 0 18" stroke="#2f7bff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',glans:'<svg viewBox="0 0 60 60"><path d="M30 6 L35 24 L54 30 L35 36 L30 54 L25 36 L6 30 L25 24Z" fill="#ffd23a" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><path d="M48 8 L50 14 L56 16 L50 18 L48 24 L46 18 L40 16 L46 14Z" fill="#fff3a0"/><circle cx="14" cy="48" r="4" fill="#fff3a0"/></svg>',klaar:'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#3ec46d"/><path d="M17 31 L26 40 L44 21" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const FREE_CALL={fire:'Melding! Er is brand in een huis. Zet de sirene aan en rij er snel naartoe. Volg de gele pijl!',
   raam:'Melding! Brand in de woonwijk, en er staat iemand op het balkon! Snel, rij erheen. Volg de gele pijl!',
   cat:'Melding! Een poesje zit vast in een hoge boom. Rij erheen en help het poesje!',
@@ -6652,7 +6656,7 @@ function startCity(m){
   /* vrij rijden: vaste plekken in de stad, voor elke soort melding een eigen plek */
   const SITES=(BOEFF?[['wash',0,1,0]]:AMBF?[['amb',2,1,0],['crash',2,-2,1],['amb',-2,2,2],['crash',-2,-1,3],['amb',1,-3,2],['wash',0,1,0]]:POLF?[['koe',2,1,0],['boef',-2,-1,3],['boef',1,-3,2],['wash',0,1,0]]:FREE?[['fire',2,1,0],['raam',-2,2,2],['cat',2,-2,1],['tank',-2,-1,3],['loods',-2,3,3],['bin',1,0,2],['wash',0,1,0],['molen',6,1,2]]:[]).map(([k,gx,gz,d])=>{const r=rv(d),eP={x:(gx+DV[d][0]*.5)*B+r[0]*SH,z:(gz+DV[d][1]*.5)*B+r[1]*SH,d},sp=siteSpot(k,eP);sp.r=k==='raam'||k==='wash'?7.5:k==='fire'?4.5:k==='molen'?9:0;
     return {kind:k,gx,gz,endP:eP,destRight:r,destBlock:[eP.x+r[0]*(B/2-SH),eP.z+r[1]*(B/2-SH)],sp,park:k==='cat'||k==='tank'||k==='loods'||k==='koe'||k==='boef'||k==='molen',built:null,vis:false,done:false,dirty:false};});
-  const ROBS=BOEFF?[['bank',2,1,0,'💰','#f2c230'],['juwel',-2,2,2,'💎','#9b5de5'],['bakker',1,-3,2,'🎂','#ff6fae']].map(([k,gx,gz,d,ic,col])=>{const r=rv(d),m=[(gx+DV[d][0]*.5)*B,(gz+DV[d][1]*.5)*B],sp=[m[0]+r[0]*13.5,m[1]+r[1]*13.5];sp.r=8;return {k,gx,gz,d,ic,col,r,m,sp};}):[];
+  const ROBS=(BOEFF?[['bank',2,1,0,'💰','#f2c230'],['juwel',-2,2,2,'💎','#9b5de5'],['bakker',1,-3,2,'🎂','#ff6fae']]:POLF?[['bank',2,1,0,'💰','#f2c230']]:[]).map(([k,gx,gz,d,ic,col])=>{const r=rv(d),m=[(gx+DV[d][0]*.5)*B,(gz+DV[d][1]*.5)*B],sp=[m[0]+r[0]*13.5,m[1]+r[1]*13.5];sp.r=8;return {k,gx,gz,d,ic,col,r,m,sp};});
   const startBlock=[-B/2,-B/2];
 
   /* ---- scène ---- */
@@ -7837,6 +7841,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     return window.__washPic=c.toDataURL('image/png');}
   function binPic(){if(!SITE.binPic&&SITE.binG)SITE.binPic=cardPic(SITE.binG,-.7);return SITE.binPic;}
   function startCall(fq){const n=nodes[st.ni];if(!n||n.end)return false;if(SITES.some(q=>q.vis))return false;
+    if(POLF&&!fq&&FREE_LAST!=='heist'&&Math.random()<.4&&heistStart())return true;
     const cand=WSH().d?SITES.filter(q=>q.kind==='wash'):SITES.filter(q=>q.kind!==FREE_LAST&&q.kind!=='wash'),far=cand.filter(q=>Math.hypot(q.sp[0]-st.x,q.sp[1]-st.z)>55),pool=far.length?far:cand,q=fq||pool[Math.floor(Math.random()*pool.length)];
     tgtN={gx:q.gx,gz:q.gz};endP=q.endP;let best=null;
     for(const o of [st.d,LEFT(st.d),RIGHT(st.d)]){const p=planPath(n,o);if(p&&(!best||p.length<best.p.length))best={o,p};}
@@ -8223,7 +8228,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   let WS=null;
   function washOpen(){st.phase='washIn';const dv=$('drive');let fd=$('wfade');if(!fd){fd=document.createElement('div');fd.id='wfade';dv.appendChild(fd);}void fd.offsetWidth;fd.style.opacity='1';tone(880,.12,'sine',.08);tone(1320,.14,'sine',.07,.12);
     setTimeout(()=>{if(CT!==ctl)return;washBuild();dv.classList.add('washing');st.phase='wash';fd.style.opacity='0';
-      say('Welkom in de wasstraat! Eerst de spons. Veeg over de auto en maak hem vol schuim!');},520);}
+      say('Welkom in de wasstraat! Kies zelf wat je wilt doen. Tik op een plaatje onderaan: de spons, het water, de borstels, de doek of de glans. Ben je klaar? Tik dan op het groene vinkje!');},520);}
   function washBuild(){const sc=new T.Scene();sc.background=new T.Color('#bfe3ff');
     sc.add(new T.HemisphereLight(0xffffff,0x7d8a99,.95));const L=new T.DirectionalLight(0xffffff,.95);L.position.set(5,9,9);sc.add(L);const L2=new T.DirectionalLight(0xcfe6ff,.35);L2.position.set(-6,4,-3);sc.add(L2);
     const fT=tex(256,256,(q,w,hh)=>{q.fillStyle='#bcc6d0';q.fillRect(0,0,w,hh);q.strokeStyle='#a6b1bc';q.lineWidth=5;for(let i=0;i<=4;i++){q.beginPath();q.moveTo(i*64,0);q.lineTo(i*64,hh);q.stroke();q.beginPath();q.moveTo(0,i*64);q.lineTo(w,i*64);q.stroke();}});fT.wrapS=fT.wrapT=T.RepeatWrapping;fT.repeat.set(12,8);
@@ -8244,41 +8249,52 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const wc=new T.PerspectiveCamera(36,1,.1,200);
     const spots=mudPlace(tr,sc,[new T.Vector3(.28,.2,1),new T.Vector3(.05,.25,1),new T.Vector3(.45,.3,1)],LV.flames>5?16:LV.flames>3?14:12,.95).map(m=>{const s2=m.scale.x*1.35;m.scale.set(s2,s2,1);return {m,k:1,foam:false,clean:false};});
     const starT=tex(64,64,(q,w,hh)=>{q.fillStyle='#fff';q.beginPath();for(let i=0;i<8;i++){const a=i/8*Math.PI*2,rr=i%2?7:30;q.lineTo(32+Math.cos(a)*rr,32+Math.sin(a)*rr);}q.fill();q.fillStyle='rgba(255,240,150,.9)';q.beginPath();q.arc(32,32,7,0,7);q.fill();});
-    const hud=document.createElement('div');hud.id='washHud';hud.innerHTML='<div class="wbar"><div class="wfill"></div></div><div class="wtools"><div class="wt on" data-s="0">'+WASH_SVG.spons+'</div><div class="wt" data-s="1">'+WASH_SVG.spuit+'</div><div class="wt" data-s="2">'+WASH_SVG.doek+'</div></div><div class="whand">'+WASH_SVG.hand+'</div><div class="wcur"></div>';$('drive').appendChild(hud);
-    WS={sc,cam:wc,tr,sz,brs,spots,foam:[],drops:[],sparks:[],stage:0,t:0,st0:0,last:null,down:false,dist:0,foam0:0,hud,starT,done:0,FOAM:STD('#ffffff',{roughness:.95}),DROP:new T.MeshBasicMaterial({color:0x6fd0ff,transparent:true,opacity:.85}),rc:new T.Raycaster()};washTool();}
-  function washTool(){const w=WS;w.hud.querySelectorAll('.wt').forEach(b=>{const i=+b.dataset.s;b.classList.toggle('on',i===w.stage);b.classList.toggle('ok',i<w.stage);});
-    const c=w.hud.querySelector('.wcur');c.innerHTML=[WASH_SVG.spons,WASH_SVG.spuit,WASH_SVG.doek][Math.min(2,w.stage)]||'';const hd=w.hud.querySelector('.whand');hd.style.opacity=w.stage<3?'1':'0';w.st0=w.t;w.moved=false;}
-  function washProg(){const w=WS;let p=0;if(w.stage===0)p=w.spots.filter(s=>s.foam).length/w.spots.length;
-    else if(w.stage===1){const tot=w.spots.length+Math.max(1,w.foam0);p=(w.spots.filter(s=>s.clean).length+(w.foam0-w.foam.filter(f=>!f.gone).length))/tot;}
-    else if(w.stage===2)p=Math.min(1,w.dist/1500);else p=1;
-    w.hud.querySelector('.wfill').style.width=Math.round(Math.min(1,(Math.min(3,w.stage)+p)/3)*100)+'%';return p;}
+    const hud=document.createElement('div');hud.id='washHud';hud.innerHTML='<div class="wbar"><div class="wfill"></div></div><div class="wtools"><div class="wt on" data-s="0">'+WASH_SVG.spons+'</div><div class="wt" data-s="1">'+WASH_SVG.spuit+'</div><div class="wt" data-s="3">'+WASH_SVG.borstel+'</div><div class="wt" data-s="2">'+WASH_SVG.doek+'</div><div class="wt" data-s="4">'+WASH_SVG.glans+'</div><div class="wt fin" data-s="9">'+WASH_SVG.klaar+'</div></div><div class="whand">'+WASH_SVG.hand+'</div><div class="wcur"></div>';$('drive').appendChild(hud);
+    WS={sc,cam:wc,tr,sz,brs,spots,foam:[],drops:[],sparks:[],stage:0,t:0,st0:0,last:null,down:false,dist:0,foam0:0,hud,starT,done:0,FOAM:STD('#ffffff',{roughness:.95}),DROP:new T.MeshBasicMaterial({color:0x6fd0ff,transparent:true,opacity:.85}),rc:new T.Raycaster(),FOAMS:['#ffffff','#ffd1e8','#cfeeff','#fff3b0','#d9ffd6','#e6d6ff'].map(c=>STD(c,{roughness:.95})),brT:0,fin:false,said:{}};
+    hud.querySelectorAll('.wt').forEach(b=>{const k=+b.dataset.s;b.addEventListener('pointerdown',ev=>{ev.stopPropagation();ev.preventDefault();washPick(k);});});washTool();}
+  function washPick(k){const w=WS;if(!w||w.fin)return;sfx.swish();
+    if(k===9){w.fin=true;w.done=w.t;w.stage=-1;washTool();const clean=w.spots.every(s=>s.clean);sfx.win();say(clean?'Wauw! Wat glimt hij mooi! Goed gedaan!':'Klaar! Zo kan hij weer de weg op.');if(clean){S.coins+=3;save();coinUI();st.done+=3;$('dcoins').textContent=st.done;}
+      const b=w.bb||new T.Box3().setFromObject(w.tr);w.bb=b;for(let i=0;i<26;i++)washSpark(new T.Vector3(b.min.x+Math.random()*(b.max.x-b.min.x),b.min.y+Math.random()*(b.max.y-b.min.y)+.3,b.max.z*.6+Math.random()*.8),Math.random()*1.2);return;}
+    if(k===3){w.brT=3.2;w.stage=3;washTool();tone(140,.6,'sawtooth',.04);if(!w.said.b){w.said.b=1;say('Brrrr! De grote borstels!');}return;}
+    w.stage=k;washTool();const T2={0:'De spons! Maak de auto vol schuim.',1:'Water! Spuit het vuil eraf.',2:'De doek! Wrijf de auto droog.',4:'Glans! Laat de auto glimmen.'};if(!w.said[k]){w.said[k]=1;say(T2[k]);}}
+  function washTool(){const w=WS;w.hud.querySelectorAll('.wt').forEach(b=>{const i=+b.dataset.s;b.classList.toggle('on',i===w.stage);b.classList.remove('ok');});
+    const c=w.hud.querySelector('.wcur');c.innerHTML=({0:WASH_SVG.spons,1:WASH_SVG.spuit,2:WASH_SVG.doek,4:WASH_SVG.glans})[w.stage]||'';const hd=w.hud.querySelector('.whand');hd.style.opacity=(!w.fin&&w.stage!==3)?'1':'0';w.st0=w.t;w.moved=false;}
+  function washProg(){const w=WS;const n=w.spots.length||1,c=w.spots.filter(s=>s.clean).length,f=w.spots.filter(s=>s.foam||s.clean).length,p=(c*.75+f*.25)/n;
+    w.hud.querySelector('.wfill').style.width=Math.round(Math.min(1,p)*100)+'%';
+    if(c>=n&&!w.said.clean){w.said.clean=1;w.hud.querySelector('.wt.fin').classList.add('go');setTimeout(()=>{if(WS===w&&!w.fin)say('Helemaal schoon! Wil je hem nog droog wrijven of laten glimmen? Tik op het groene vinkje als je klaar bent.');},600);}return p;}
   function washNext(){const w=WS;w.stage++;washTool();washProg();sfx.win&&tone(1046,.12,'sine',.09);tone(1568,.16,'sine',.08,.12);
     if(w.stage===1){w.foam0=w.foam.length;say('Goed zo! Nu spoelen we het schuim eraf met water. Veeg maar!');}
     else if(w.stage===2){say('Bijna klaar! Droog de auto met de doek.');}
     else if(w.stage===3){w.done=w.t;sfx.win();say('Wauw! Wat glimt hij mooi! Goed gedaan!');S.coins+=3;save();coinUI();st.done+=3;$('dcoins').textContent=st.done;
       for(let i=0;i<26;i++){const b=w.bb||new T.Box3().setFromObject(w.tr);w.bb=b;washSpark(new T.Vector3(b.min.x+Math.random()*(b.max.x-b.min.x),b.min.y+Math.random()*(b.max.y-b.min.y)+.3,b.max.z*.6+Math.random()*.8),Math.random()*1.2);}}}
   function washSpark(p,delay){const w=WS;const s2=new T.Sprite(new T.SpriteMaterial({map:w.starT,transparent:true,depthTest:false,blending:T.AdditiveBlending,color:0xfff4c0}));s2.position.copy(p);s2.scale.setScalar(.01);s2.renderOrder=20;w.sc.add(s2);w.sparks.push({s:s2,t:-(delay||0),life:.9+Math.random()*.4});}
-  function washAt(cx,cy){const w=WS;if(!w||w.stage>2)return;const r=cvs.getBoundingClientRect();const v=new T.Vector2((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);
+  function washAt(cx,cy){const w=WS;if(!w||w.fin||w.stage===3||w.stage<0)return;const r=cvs.getBoundingClientRect();const v=new T.Vector2((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);
     const cur=w.hud.querySelector('.wcur');cur.style.display='block';cur.style.left=(cx-r.left)+'px';cur.style.top=(cy-r.top)+'px';
     if(w.last){w.dist+=Math.hypot(cx-w.last[0],cy-w.last[1]);}w.last=[cx,cy];w.moved=true;
     w.rc.setFromCamera(v,w.cam);const h=w.rc.intersectObject(w.tr,true).find(q=>q.face);if(!h)return;const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);
-    if(w.stage===0){if(w.foam.some(f=>f.m.position.distanceTo(h.point)<.32)||w.foam.length>150)return;const m=new T.Mesh(sphG,w.FOAM);m.position.copy(h.point).addScaledVector(n,.12);m.scale.setScalar(.01);w.sc.add(m);
+    if(w.stage===0){if(w.foam.some(f=>f.m.position.distanceTo(h.point)<.32)||w.foam.length>150)return;const m=new T.Mesh(sphG,w.FOAMS[Math.floor(Math.random()*w.FOAMS.length)]);m.position.copy(h.point).addScaledVector(n,.12);m.scale.setScalar(.01);w.sc.add(m);
       w.foam.push({m,r:.22+Math.random()*.2,gone:false,k:0});if(Math.random()<.5)tone(900+Math.random()*700,.05,'sine',.05);
-      w.spots.forEach(s=>{if(!s.foam&&s.m.position.distanceTo(h.point)<1.05){s.foam=true;s.m.material.opacity=.6;}});if(washProg()>=1&&!w.nx){w.nx=1;setTimeout(()=>{if(WS===w){w.nx=0;washNext();}},700);}}
+      w.spots.forEach(s=>{if(!s.foam&&!s.clean&&s.m.position.distanceTo(h.point)<1.05){s.foam=true;s.m.material.opacity=.6;}});washProg();}
     else if(w.stage===1){const from=h.point.clone().add(new T.Vector3(.6,2.6,2.4));for(let i=0;i<3;i++){const d=new T.Mesh(sphG,w.DROP);d.scale.setScalar(.08+Math.random()*.05);d.position.copy(from);w.sc.add(d);w.drops.push({m:d,a:from.clone(),b:h.point.clone().add(new T.Vector3((Math.random()-.5)*.5,(Math.random()-.5)*.5,.1)),t:-i*.04,hit:h.point.clone()});}
       if(Math.random()<.35)noise(.12,.05);}
-    else if(w.stage===2){if(Math.random()<.45)washSpark(h.point.clone().addScaledVector(n,.25));if(washProg()>=1&&!w.nx){w.nx=1;setTimeout(()=>{if(WS===w){w.nx=0;washNext();}},400);}}}
+    else if(w.stage===2){if(Math.random()<.45)washSpark(h.point.clone().addScaledVector(n,.25));w.foam.forEach(f=>{if(!f.gone&&f.m.position.distanceTo(h.point)<.7)f.gone=true;});}
+    else if(w.stage===4){for(let i=0;i<2;i++)washSpark(h.point.clone().addScaledVector(n,.2+Math.random()*.3).add(new T.Vector3((Math.random()-.5)*.6,(Math.random()-.5)*.6,0)));if(Math.random()<.3)tone(1400+Math.random()*900,.06,'sine',.04);
+      if(!w.shiny){w.shiny=1;w.tr.traverse(o=>{if(o.isMesh&&o.material&&!o.material.transparent&&o.material.metalness!=null){o.material=o.material.clone();o.material.metalness=Math.min(1,o.material.metalness+.35);o.material.roughness=Math.max(.05,o.material.roughness*.4);}});}}}
   function washStep(dt){const w=WS;w.t+=dt;const r=cvs.getBoundingClientRect();const asp=r.width/Math.max(1,r.height);w.cam.aspect=asp;
     const half=Math.tan(18*Math.PI/180),need=(w.sz.x/2+.85)/(half*Math.min(1.7,asp)),dz=Math.max(9,need);w.cam.position.set(dz*.2,1.9+dz*.14,dz);w.cam.lookAt(0,1.25,0);w.cam.updateProjectionMatrix();
-    w.brs.forEach((g,i)=>{g.rotation.y+=dt*(w.stage===1?7:2.5)*(i?1:-1);});
+    {const on=w.brT>0;if(on)w.brT-=dt;const fz=w.sz.z/2+1.15,hl=w.sz.x/2;w.brs.forEach((g,i)=>{g.rotation.y+=dt*(on?14:w.stage===1?7:2.5)*(i?1:-1);
+      const ph=(3.2-w.brT)*1.6,wx=on?(i?1:-1)*(hl*.5)+Math.sin(ph+(i?Math.PI:0))*hl*.45:(i?6.2:-6.2),wz=on?fz:.4;g.position.x+=(wx-g.position.x)*Math.min(1,dt*4);g.position.z+=(wz-g.position.z)*Math.min(1,dt*4);
+      if(on&&Math.abs(g.position.z-fz)<.4){const px=g.position.x;w.foam.forEach(f=>{if(!f.gone&&Math.abs(f.m.position.x-px)<1.4&&Math.random()<dt*6)f.gone=true;});w.spots.forEach(s=>{if(!s.clean&&s.m.position.z>-.2&&Math.abs(s.m.position.x-px)<1.4&&Math.random()<dt*2.5)s.clean=true;});
+        if(Math.random()<dt*10)washSpark(new T.Vector3(px+(Math.random()-.5),.6+Math.random()*2.4,fz-.9));}});
+      if(on&&w.brT<=0){w.brT=0;w.stage=-1;washTool();washProg();}}
     w.foam.forEach(f=>{if(f.gone){f.k=Math.max(0,f.k-dt*4);}else f.k=Math.min(1,f.k+dt*6);const s2=f.r*(f.k<1&&!f.gone?1.25-.25*f.k:1)*f.k;f.m.scale.setScalar(Math.max(.001,s2));if(f.gone&&f.k<=0&&f.m.parent)w.sc.remove(f.m);});
     for(let i=w.drops.length-1;i>=0;i--){const d=w.drops[i];d.t+=dt;if(d.t<0)continue;const u=Math.min(1,d.t/.22);d.m.position.lerpVectors(d.a,d.b,u);d.m.position.y+=Math.sin(u*Math.PI)*.4;
       if(u>=1){w.sc.remove(d.m);w.drops.splice(i,1);w.foam.forEach(f=>{if(!f.gone&&f.m.position.distanceTo(d.hit)<1.15)f.gone=true;});w.spots.forEach(s=>{if(!s.clean&&s.m.position.distanceTo(d.hit)<1.15){s.clean=true;}});
-        if(w.stage===1&&washProg()>=.93&&!w.nx){w.nx=1;w.foam.forEach(f=>f.gone=true);w.spots.forEach(s=>s.clean=true);setTimeout(()=>{if(WS===w){w.nx=0;washNext();}},700);}}}
+        washProg();}}
     w.spots.forEach(s=>{if(s.clean){s.m.material.opacity=Math.max(0,s.m.material.opacity-dt*2.5);if(s.m.material.opacity<=0)s.m.visible=false;}});
     for(let i=w.sparks.length-1;i>=0;i--){const p=w.sparks[i];p.t+=dt;if(p.t<0)continue;const u=p.t/p.life;p.s.scale.setScalar(Math.sin(Math.min(1,u)*Math.PI)*.75+.001);p.s.material.rotation+=dt*3;if(u>=1){w.sc.remove(p.s);w.sparks.splice(i,1);}}
     const hd=w.hud.querySelector('.whand');if(hd)hd.style.opacity=(!w.moved&&w.t-w.st0<6&&w.stage<3)?'1':'0';
-    if(w.stage===3){if(Math.random()<dt*14){const b=w.bb;washSpark(new T.Vector3(b.min.x+Math.random()*(b.max.x-b.min.x),b.min.y+Math.random()*(b.max.y-b.min.y)+.2,b.max.z*.6+Math.random()*.6));}
+    if(w.fin){if(Math.random()<dt*14){const b=w.bb;washSpark(new T.Vector3(b.min.x+Math.random()*(b.max.x-b.min.x),b.min.y+Math.random()*(b.max.y-b.min.y)+.2,b.max.z*.6+Math.random()*.6));}
       w.tr.position.y=Math.abs(Math.sin((w.t-w.done)*5))*Math.max(0,.18-(w.t-w.done)*.06);if(w.t-w.done>3.6&&!w.out){w.out=1;washClose();}}}
   function washClose(){const fd=$('wfade');if(fd)fd.style.opacity='1';
     setTimeout(()=>{if(CT!==ctl)return;washDrop();const w=WSH();w.n=0;w.d=false;save();mudOn(false);resumeRoam();if(fd)fd.style.opacity='0';setTimeout(()=>{if(CT===ctl)say('De auto is weer schoon. Rij maar weer rond!');},700);},520);}
@@ -8476,7 +8492,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     addP('zoo','🦁','#e0a020',ZOO.x-32,ZOO.zt-95,'Hier is de dierentuin! Kijk, de dieren!',[ZOO.x-32+48,ZOO.zt-95]);
     STN.forEach((o,i)=>{const p=TR_.at(o.sP);addP('stn'+i,'🚉','#2f7bff',p.x,p.z,'Hier is het station! Daar stopt de trein.',[p.x-Math.sign(p.x)*Math.abs(p.hz)*23,p.z-Math.sign(p.z)*Math.abs(p.hx)*23]);});
     addP('home',BOEFF?'🏚️':AMBF?'🚑':POLF?'🚓':'🚒',AMBF?'#1f8a44':POLF?'#2f6bff':'#e8312a',-(RW/2+2.5+4.5),-1.5*B,BOEFF?'Hier is je garage!':AMBF?'Hier is de ambulancepost!':POLF?'Hier is het politiebureau!':'Hier is de kazerne!');
-    ROBS.forEach(R=>L.push({k:R.k,ic:R.ic,col:R.col,x:R.sp[0],z:R.sp[1],gx:R.gx,gz:R.gz,d:R.d,rob:R,arr:''}));
+    ROBS.forEach(R=>L.push({k:R.k,ic:R.ic,col:R.col,x:R.sp[0],z:R.sp[1],gx:R.gx,gz:R.gz,d:R.d,rob:BOEFF?R:null,arr:'Hier is de bank!'}));
     SITES.forEach(q=>{const ic=q.kind==='wash'?'🧽':q.kind==='tank'?'⛽':null;if(!ic)return;L.push({k:q.kind,ic,col:q.kind==='wash'?'#2f7bff':'#e8312a',x:q.sp[0],z:q.sp[1],gx:q.gx,gz:q.gz,d:q.endP.d,site:q,arr:q.kind==='wash'?'Hier is de wasstraat!':'Hier is het tankstation!'});});
     return L;})();
   function navStart(D){const n=nodes[st.ni];if(!n||n.end)return false;let best=null;
@@ -8484,7 +8500,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       for(const o of [st.d,LEFT(st.d),RIGHT(st.d)]){const p=planPath(n,o);if(p&&(!best||p.length<best.p.length))best={o,p,gx,gz,d};}});
     if(!best)return false;tgtN={gx:best.gx,gz:best.gz};endP={x:D.x,z:D.z,d:best.d};n.decide=best.o!==st.d;n.correct=best.o;n.inDir=st.d;n.nav=true;best.p.forEach(q=>{q.nav=true;});
     nodes.splice(st.ni+1,nodes.length-st.ni-1,...best.p);NAV.on=true;NAV.D=D;ROAM.t=0;return true;}
-  function navArrive(){const D=NAV.D;NAV.on=false;NAV.D=null;ROAM.t=0;if(BOEFF&&boefArrive(D))return;S.coins++;save();coinUI();$('dcoins').textContent=++st.done;sfx.pop();
+  function navArrive(){const D=NAV.D;NAV.on=false;NAV.D=null;ROAM.t=0;if(BOEFF&&boefArrive(D))return;if(HE.on){heistAim();return;}S.coins++;save();coinUI();$('dcoins').textContent=++st.done;sfx.pop();
     [0,.15,.3].forEach((d,i)=>tone([880,1100,1320][i],.12,'triangle',.08,d));say(D.arr);}
   function navGo(D){NAV.pend=null;
     if(D.site&&D.k==='wash'&&!MONF&&!SITES.some(q=>q.vis)){NAV.on=false;NAV.pend={wash:D};return;}
@@ -8523,11 +8539,12 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const me=document.createElement('div');me.style.cssText=`position:absolute;left:${a}px;top:${b}px;width:0;height:0;z-index:3;pointer-events:none`;me.innerHTML=`<div style="position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:rgba(255,194,26,.4);animation:bmPulse 1s ease-in-out infinite"></div><svg width="48" height="48" viewBox="-24 -24 48 48" style="position:absolute;left:-24px;top:-24px;transform:rotate(${Math.atan2(hz,hx)*180/Math.PI+90}deg)"><path d="M0 -20 L15 15 L0 7 L-15 15Z" fill="#ffc21a" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;meEl=me;}
     // plaatjes om op te tikken
     const canGo=FREE&&ROAM.on&&st.phase==='drive';
-    DEST.forEach(D=>{if(D.site&&POLF&&D.k!=='wash')return;const [a,b]=M(D.x,D.z);const canD=canGo&&!(CH.on&&!(D.k==='home'||D.k==='air'||D.k.startsWith('stn')))&&!CH.rob;const e=document.createElement('button');e.className='bmd';e.textContent=D.ic;e.style.left=a+'px';e.style.top=b+'px';e.style.borderColor=D.col;e.style.width=e.style.height=BS+'px';e.style.margin=(-BS/2)+'px 0 0 '+(-BS/2)+'px';e.style.fontSize=Math.round(BS*.56)+'px';e.style.lineHeight=(BS-10)+'px';
+    DEST.forEach(D=>{if(D.site&&POLF&&D.k!=='wash')return;const [a,b]=M(D.x,D.z);const canD=canGo&&!HE.on&&!(CH.on&&!(D.k==='home'||D.k==='air'||D.k.startsWith('stn')))&&!CH.rob;const e=document.createElement('button');e.className='bmd';e.textContent=D.ic;e.style.left=a+'px';e.style.top=b+'px';e.style.borderColor=D.col;e.style.width=e.style.height=BS+'px';e.style.margin=(-BS/2)+'px 0 0 '+(-BS/2)+'px';e.style.fontSize=Math.round(BS*.56)+'px';e.style.lineHeight=(BS-10)+'px';
       if(!canD){e.style.animation='none';e.style.opacity='.8';e.style.pointerEvents='none';e.style.transform='scale(.7)';}
       if(NAV.on&&NAV.D&&NAV.D.k===D.k)e.style.boxShadow='0 0 0 8px rgba(255,194,26,.85),0 6px 14px rgba(0,0,0,.35)';
       e.onclick=ev=>{ev.stopPropagation();mapClose();navGo(D);};bw.appendChild(e);});
     CH.cars.forEach(c=>{const p=c.s>0?trailAt(c.s):CH.trail[0];if(!p)return;const [a,b]=M(p.x,p.z);const e=document.createElement('div');e.textContent='🚓';e.style.cssText=`position:absolute;left:${a}px;top:${b}px;transform:translate(-50%,-50%);font-size:${Math.round(BS*.5)}px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 6px #ff2a2a)`;bw.appendChild(e);});
+    if(HE.on&&HE.car){const [a,b]=M(HE.car.position.x,HE.car.position.z);const e=document.createElement('div');e.textContent='💰';e.style.cssText=`position:absolute;left:${a}px;top:${b}px;transform:translate(-50%,-50%);font-size:${Math.round(BS*.6)}px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 8px #ff2a2a)`;bw.appendChild(e);}
     if(meEl)bw.appendChild(meEl);
     const x=document.createElement('button');x.className='bmx';x.textContent='✕';x.onclick=ev=>{ev.stopPropagation();mapClose();sfx.swish();};wrap.appendChild(x);
     wrap.addEventListener('pointerdown',ev=>{ev.stopPropagation();});wrap.addEventListener('touchstart',ev=>{ev.stopPropagation();},{passive:true});
@@ -8537,6 +8554,27 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   /* ---- boef: overval, politie achter je aan, ontsnappen ---- */
   const CL={beginner:{vp:.78,lead:115,max:1,rb:0},gevorderd:{vp:.9,lead:90,max:2,rb:38},expert:{vp:1,lead:70,max:3,rb:26}}[S.level]||{vp:.85,lead:100,max:1,rb:0};
   const CH={on:false,rob:null,robD:null,caught:false,trail:[],fs:0,cars:[],t:0,sirT:0,rbT:0,rbObj:[],hid:false,lx:null,lz:null,robber:null,rt:0};
+  /* politie: overval bij de bank, de boef rijdt weg en jij gaat erachteraan */
+  const HE={on:false,car:null,gx:0,gz:0,d:0,s:0,nd:0,yaw:0,t:0,caught:false,vb:LV.v*(({beginner:.55,gevorderd:.7,expert:.82})[S.level]||.6)};
+  function heChoose(gx,gz,d){const [px,pz]=truckPose();const o=[d,LEFT(d),RIGHT(d)].filter(q=>okMv(gx,gz,q));if(!o.length)return (d+2)%4;
+    o.sort((a,b)=>{const da=Math.hypot((gx+DV[a][0])*B-px,(gz+DV[a][1])*B-pz),db=Math.hypot((gx+DV[b][0])*B-px,(gz+DV[b][1])*B-pz);return db-da;});return Math.random()<.65?o[0]:o[Math.floor(Math.random()*o.length)];}
+  function heistStart(){const R=ROBS[0];if(!R||HE.on)return false;HE.on=true;HE.caught=false;HE.t=0;HE.gx=R.gx;HE.gz=R.gz;HE.d=R.d;HE.s=B*.5;HE.nd=heChoose(R.gx+DV[R.d][0],R.gz+DV[R.d][1],R.d);
+    const g=build(K.MK[5]);scene.add(g);HE.car=g;HE.yaw=Math.atan2(DV[R.d][0],DV[R.d][1]);FREE_LAST='heist';FREE_N++;
+    [0,.17,.34,.62,.79].forEach((d,i)=>tone(i<3?1450:1150,.1,'square',.07,d));for(let i=0;i<10;i++)tone(i%2?1500:1150,.11,'square',.04,1.2+i*.13);
+    setTimeout(()=>{if(CT===ctl)say('Melding! Overval bij de bank! De boef rijdt weg in een snelle auto met een zak geld. Zet de sirene aan en volg de gele pijl!');},850);
+    heistAim();return true;}
+  function heistAim(){if(!HE.on||HE.caught)return;const gx=HE.gx+DV[HE.d][0],gz=HE.gz+DV[HE.d][1];NAV.pend={k:'boef',ic:'💰',col:'#e8312a',x:HE.car.position.x,z:HE.car.position.z,gx,gz,d:HE.nd,arr:''};NAV.on=true;NAV.D=NAV.pend;}
+  function heistTick(dt,t){const c=HE.car;if(!c)return;HE.t+=dt;
+    if(!HE.caught){const [px,pz]=truckPose(),dd=Math.hypot(c.position.x-px,c.position.z-pz),v=HE.vb*(dd<40?1.15:1);HE.s+=v*dt;
+      if(HE.s>=B){HE.s-=B;HE.gx+=DV[HE.d][0];HE.gz+=DV[HE.d][1];HE.d=HE.nd;HE.nd=heChoose(HE.gx+DV[HE.d][0],HE.gz+DV[HE.d][1],HE.d);heistAim();}
+      const r=DV[RIGHT(HE.d)],x=HE.gx*B+DV[HE.d][0]*HE.s+r[0]*LI,z=HE.gz*B+DV[HE.d][1]*HE.s+r[1]*LI;c.position.set(x,0,z);
+      const want=Math.atan2(DV[HE.d][0],DV[HE.d][1]);let dy=((want-HE.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;HE.yaw+=dy*Math.min(1,dt*6);c.rotation.y=HE.yaw;
+      if(NAV.D&&NAV.D.k==='boef'){NAV.D.x=x;NAV.D.z=z;}
+      if(!NAV.on&&!NAV.pend)heistAim();
+      if(dd<11&&st.phase==='drive'){HE.caught=true;HE.t=0;NAV.on=false;NAV.D=null;NAV.pend=null;nodes.length=Math.min(nodes.length,st.ni+1);if(!nodes[st.ni+1]&&nodes[st.ni]&&!st.turn){const n0=nodes[st.ni];n0.decide=!okMv(n0.gx,n0.gz,st.d);if(n0.decide){const o=[LEFT(st.d),RIGHT(st.d)].filter(o=>okMv(n0.gx,n0.gz,o));n0.correct=o.length?o[0]:LEFT(st.d);}}st.hold=3.2;st.v=0;sfx.siren('politie',2.4);S.coins+=5;save();coinUI();st.done+=5;$('dcoins').textContent=st.done;sfx.win();
+        say(rnd(['Stop! Politie! Je hebt de boef gepakt! Goed gedaan, agent Finn!','Gepakt! De boef moet mee naar het bureau. Wat ben jij een goede agent!']));}
+      else if(dd<45&&!HE.close){HE.close=1;say('Je bent er bijna! Rij achter de boef aan!');}}
+    else{c.position.y=Math.abs(Math.sin(HE.t*8))*.06;if(HE.t>3.4){scene.remove(c);HE.car=null;HE.on=false;HE.close=0;ROAM.t=0;say('De boef is opgehaald. Rij maar weer rond!');}}}
   function trailAt(sv){const T2=CH.trail;if(!T2.length)return null;const i=Math.max(0,Math.min(T2.length-1,Math.floor(sv)));return T2[i];}
   function starUI(){let e=$('starHud');if(!CH.on){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='starHud';e.style.cssText='position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:8;background:rgba(15,25,50,.7);border:3px solid #ffc21a;border-radius:22px;padding:4px 14px;font-size:30px;letter-spacing:2px;pointer-events:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';$('drive').appendChild(e);}
     const n=CH.cars.length;e.textContent='⭐'.repeat(n)+'☆'.repeat(Math.max(0,CL.max-n));}
@@ -8614,7 +8652,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     try{
     if(st.phase==='drive')stepDrive(dt);
     if(TRN&&TRAIN)trainStep(dt,t);
-    navTick();if(BOEFF)boefTick(dt,t);
+    navTick();if(BOEFF)boefTick(dt,t);if(HE.on)heistTick(dt,t);
     if(NAV.on&&ROAM.on&&st.phase==='drive'){const n=nodes[st.ni];if(n&&n.nav&&n.decide&&!n.navSaid&&!st.turn){const [jx,jz]=nodePos(n),dd=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];if(dd<52&&dd>TR){n.navSaid=true;say(n.correct===LEFT(st.d)?rnd(['Bij het kruispunt naar links!','Hier straks naar links!']):rnd(['Bij het kruispunt naar rechts!','Hier straks naar rechts!']));}}}
     if(ROAM.on&&st.phase==='drive'&&!MONF&&!BOEFF&&!NAV.on){ROAM.t+=dt;if(ROAM.t>ROAM.wait&&!st.turn&&st.hold<=0){const n=nodes[st.ni];if(n){const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];if(dist>TR+5&&!startCall())ROAM.t=ROAM.wait-1.5;}}}
     const [px,pz]=truckPose();truck.position.set(px,0,pz);truck.rotation.y=Math.atan2(st.hx,st.hz)-Math.atan2(st.loV||0,Math.max(3,st.v));
@@ -9042,7 +9080,7 @@ th.addEventListener('pointerup',e=>dragEnd(e,true));
 th.addEventListener('pointercancel',e=>dragEnd(e,false));
 $('vGo').onclick=()=>{A();openVeh(S.veh);};
 /* ---------- winkel ---------- */
-let SHOP_PREV=null;const SHOP_MK={0:'police',1:'firetruck',6:'ambulance',8:'monster'};
+let SHOP_PREV=null;const SHOP_MK={0:'police',1:'firetruck',5:'boef',6:'ambulance',8:'monster'};
 const STAR_SVG='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffc21a" stroke="#e09a00" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const SHOP_ICON={lights:'<svg viewBox="0 0 64 64" width="62" height="62"><rect x="14" y="30" width="36" height="12" rx="4" fill="#2b2f37"/><rect x="18" y="22" width="12" height="10" rx="3" fill="#2f7bff"/><rect x="34" y="22" width="12" height="10" rx="3" fill="#2f7bff"/><g stroke="#7fb6ff" stroke-width="3" stroke-linecap="round"><path d="M10 18l4 4M24 10v6M40 10v6M54 18l-4 4"/></g></svg>',
  ladder:'<svg viewBox="0 0 64 64" width="66" height="62"><g transform="rotate(-28 32 32)"><rect x="6" y="26" width="52" height="4" rx="2" fill="#9aa3b0"/><rect x="6" y="38" width="52" height="4" rx="2" fill="#9aa3b0"/><g fill="#c3cad4"><rect x="10" y="28" width="3" height="12"/><rect x="18" y="28" width="3" height="12"/><rect x="26" y="28" width="3" height="12"/><rect x="34" y="28" width="3" height="12"/><rect x="42" y="28" width="3" height="12"/><rect x="50" y="28" width="3" height="12"/></g><rect x="54" y="24" width="6" height="20" rx="2" fill="#e8312a"/></g></svg>',
@@ -9053,7 +9091,7 @@ function shopRebuild(){if(G3rebuild)G3rebuild(mod(S.veh));}
 let shopSel=null;
 function shopRender(){const n=shopN();if(!n)return;const c=realCust(n),own=c.own;$('shopBal').innerHTML='<i>'+STAR_SVG.replace('#ffc21a','#fff7d1')+'</i>'+S.coins;
   $('shopCols').innerHTML=SHOP[n].cols.map((rgb,i)=>{const o=!!own['c'+i],on=c.col===i&&!(shopSel&&shopSel.t==='c'),sel=shopSel&&shopSel.t==='c'&&shopSel.i===i;return `<button class="dot ${on?'on':''} ${sel?'sel':''} ${o&&!on?'own':''} ${!o&&S.coins<COL_PRICE?'lock':''}" data-c="${i}" style="background:rgb(${rgb.join(',')})">${o?'':`<span class="p">${STAR_SVG}${COL_PRICE}</span>`}</button>`;}).join('');
-  $('shopItems').innerHTML=SHOP_ITEMS.filter(it=>!it.only||it.only===n).map(it=>{const o=!!own[it.id],sel=shopSel&&shopSel.t==='i'&&shopSel.id===it.id;return `<button class="it ${o?'own':''} ${sel?'sel':''} ${!o&&S.coins<it.p?'lock':''}" data-i="${it.id}">${SHOP_ICON[it.id]}${o?'':`<span class="pr">${STAR_SVG}${it.p}</span>`}</button>`;}).join('');
+  $('shopItems').innerHTML=SHOP_ITEMS.filter(it=>(!it.only||it.only===n)&&it.not!==n).map(it=>{const o=!!own[it.id],sel=shopSel&&shopSel.t==='i'&&shopSel.id===it.id;return `<button class="it ${o?'own':''} ${sel?'sel':''} ${!o&&S.coins<it.p?'lock':''}" data-i="${it.id}">${SHOP_ICON[it.id]}${o?'':`<span class="pr">${STAR_SVG}${it.p}</span>`}</button>`;}).join('');
   const b=$('shopBuy');if(shopSel){const pr=shopSel.t==='c'?COL_PRICE:SHOP_ITEMS.find(x=>x.id===shopSel.id).p;b.hidden=false;b.className='buy'+(S.coins<pr?' no':'');b.innerHTML=STAR_SVG+pr;}else b.hidden=true;}
 function shopPreview(){const n=shopN();if(!shopSel){SHOP_PREV=null;}else{const c=JSON.parse(JSON.stringify(realCust(n)));if(shopSel.t==='c'){c.col=shopSel.i;}else c.own[shopSel.id]=1;SHOP_PREV={n,cu:c};}shopRebuild();}
 function shopOpen(){if(!shopN())return;A();shopSel=null;SHOP_PREV=null;document.body.classList.add('shopping');$('shopUI').hidden=false;shopRender();if(G3)G3.shopT=0;G3shop=shopCam;tone(660,.12,'sine',.12);tone(880,.14,'sine',.12,.1);}
