@@ -432,7 +432,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.28</div>
+    <div id="ver">v11.29</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -4676,7 +4676,7 @@ function fwInst(scene,name,v,items,night,o){const T=THREE,g=fwGeo(name);if(!g||!
   const im=new T.InstancedMesh(g,(o&&o.mat)||fwMat(kit,v,night),items.length);const d=new T.Object3D();
   items.forEach((it,i)=>{d.position.set(it.x,it.y||0,it.z);d.rotation.set(0,it.r||0,0);const s=it.s||1;d.scale.set(s*(it.sx||1),s*(it.sy||1),s*(it.sz||1));d.updateMatrix();im.setMatrixAt(i,d.matrix);});
   im.castShadow=!(o&&o.noCast);im.receiveShadow=true;scene.add(im);return im;}
-function fwMesh(name,v,night,s){const T=THREE,g=fwGeo(name);if(!g)return null;const m=new T.Mesh(g,fwMat(name.split('/')[0],v,night));m.castShadow=true;m.receiveShadow=true;const G=new T.Group();if(s)m.scale.setScalar(s);G.add(m);G.userData.wheels=[];G.userData.ind={L:[],R:[]};const wh=FWA_HDR.m[name].wh;if(wh){const k=s||1;wh.forEach(([key,t])=>{const wg=new T.Group();wg.position.set(t[0]*k,t[1]*k,t[2]*k);const wm=new T.Mesh(fwGeo(key),m.material);wm.scale.setScalar(k);wm.castShadow=true;wg.add(wm);G.add(wg);G.userData.wheels.push(wg);});}return G;}
+function fwMesh(name,v,night,s){const T=THREE,g=fwGeo(name);if(!g)return null;const m=new T.Mesh(g,fwMat(name.split('/')[0],v,night));m.castShadow=true;m.receiveShadow=true;const G=new T.Group();if(s)m.scale.setScalar(s);G.add(m);G.userData.wheels=[];G.userData.ind={L:[],R:[]};const wh=FWA_HDR.m[name].wh;if(wh){const k=s||1;wh.forEach(([key,t])=>{const wg=new T.Group();wg.position.set(t[0]*k,t[1]*k,t[2]*k);const wm=new T.Mesh(fwGeo(key),m.material);wm.scale.setScalar(k);wm.castShadow=true;wg.add(wm);G.add(wg);if(/-(left|right)$/.test(key))G.userData.wheels.push(wg);});}return G;}
 const FW_CHARS=['female-a','female-b','female-c','female-d','female-e','female-f','male-a','male-b','male-c','male-d','male-e','male-f','male-g'];
 function fwChar(name,h){const T=THREE,src=ASSETS&&ASSETS.chars[name];if(!src)return null;const inner=T.SkeletonUtils.clone(src.scene);
   inner.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;o.frustumCulled=false;}});
@@ -5481,7 +5481,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.28</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.29</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
