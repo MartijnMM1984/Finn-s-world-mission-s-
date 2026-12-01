@@ -434,7 +434,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.40</div>
+    <div id="ver">v11.41</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5483,7 +5483,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.40</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.41</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -8879,7 +8879,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   const LANES=[-2.2,0,2.2];
   function arenaBuild(){const A=ARENA;if(!A||A.built)return;A.built=true;const g=new T.Group();g.position.set(A.c[0],0,A.c[1]);scene.add(g);A.g=g;
     const W=2*(A.Ls+A.R)+22,D=2*A.R+26;
-    {const gr=new T.Mesh(new T.PlaneGeometry(W+160,D+120),STD(NIGHT?'#2c5a2a':'#7cc25a',{roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.y=.3;gr.receiveShadow=true;g.add(gr);}
+    {const zTop=-(EXT*B+RW/2+18)-A.c[1],zBot=-D/2-70,gh=zTop-zBot;const gr=new T.Mesh(new T.PlaneGeometry(W+160,gh),STD(NIGHT?'#2c5a2a':'#7cc25a',{roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.set(0,.3,zBot+gh/2);gr.receiveShadow=true;g.add(gr);}
     box(g,W,.1,D,STD('#d9b47a',{roughness:1}),0,.34,0,{ns:true,rs:true});
     const stad=(r,lsh)=>{const sh=new T.Shape();sh.moveTo(-lsh,-r);sh.lineTo(lsh,-r);sh.absarc(lsh,0,r,-Math.PI/2,Math.PI/2,false);sh.lineTo(-lsh,r);sh.absarc(-lsh,0,r,Math.PI/2,Math.PI*1.5,false);return sh;};
     const outer=stad(A.R+3.6,A.Ls),inner=stad(A.R-3.6,A.Ls);outer.holes.push(inner);const tm=new T.Mesh(new T.ShapeGeometry(outer,32),STD('#a8784a',{roughness:1}));tm.rotation.x=Math.PI/2;tm.position.y=.4;tm.receiveShadow=true;g.add(tm);
@@ -8898,16 +8898,18 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     {const cols=['#e63b2e','#2f7bff','#ffd21f','#3fc36b','#9b5de5','#ff8a3d','#ffffff'];const ps=[];for(let k of [-1,1])for(let i=0;i<4;i++)for(let j=0;j<16;j++)if(Math.random()<.55)ps.push([(-W*.28+j*W*.56/15)+(Math.random()-.5),1.35+i*.55,k*(D/2+2.2+i*1.1),cols[Math.floor(Math.random()*cols.length)]]);
       const im=new T.InstancedMesh(new T.CylinderGeometry(.22,.26,.7,8),new T.MeshStandardMaterial({roughness:.7}),ps.length);const o=new T.Object3D();ps.forEach(([x,y,z,c],i)=>{o.position.set(x,y,z);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,lin(c));});g.add(im);
       const hm=new T.InstancedMesh(new T.SphereGeometry(.2,8,6),STD('#f0c39b',{roughness:.8}),ps.length);ps.forEach(([x,y,z],i)=>{o.position.set(x,y+.5,z);o.updateMatrix();hm.setMatrixAt(i,o.matrix);});g.add(hm);A.crowd=[im,hm];}
-    // schansen, wrakken en modder
-    const a2=2*A.Ls+Math.PI*A.R;const pat=S.level==='expert'?[['ramp',.1,1],['wreck',.3,0],['ramp',.5,2],['wreck',.7,1],['ramp',.9,0]]:S.level==='gevorderd'?[['ramp',.12,1],['wreck',.37,1],['ramp',.62,0],['wreck',.87,2]]:[['ramp',.15,1],['wreck',.5,1],['wreck',.82,1]];
-    const spots=[];[0,a2].forEach((base,h)=>pat.forEach(([t,f,li])=>spots.push({t,s:base+2*A.Ls*f,li:h&&li!==1?2-li:li})));
+    // brede schans, dan een rij autowrakken om overheen te springen, dan een landingsschans; modder in de bochten
+    const a2=2*A.Ls+Math.PI*A.R,TW=7.4;const sets=S.level==='expert'?[.12,.45,.78]:[.2,.62];const rows=S.level==='beginner'?1:2;
+    const spots=[];[0,a2].forEach(base=>sets.forEach(f=>{const s0=base+2*A.Ls*f;spots.push({t:'ramp',s:s0},{t:'cars',s:s0+5.2,n:rows},{t:'land',s:s0+5.2+rows*2.6+2.2});}));
     spots.push({t:'mud',s:2*A.Ls+Math.PI*A.R*.5,li:1});if(S.level!=='beginner')spots.push({t:'mud',s:a2+2*A.Ls+Math.PI*A.R*.5,li:S.level==='expert'?0:1});
-    const rampG=(()=>{const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(3.4,0);sh.lineTo(3.4,1.05);sh.lineTo(0,0);const e=new T.ExtrudeGeometry(sh,{depth:2,bevelEnabled:false});e.translate(-1.7,0,-1);return e;})();
-    const rT=tex(64,64,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#1f2a44':'#ffd21f';x.fillRect(i*8,0,8,h);}});const rM=new T.MeshStandardMaterial({map:rT,roughness:.6});
-    const PAL=['#8a6f5a','#6f7d86','#9a5a3a','#5d6b4f'];
-    spots.forEach((o,i)=>{const p=arenaPath(o.s),off=LANES[o.li],rx=-p.hz,rz=p.hx,x=p.x+rx*off,z=p.z+rz*off;const m=new T.Group();m.position.set(x,.4,z);m.rotation.y=Math.atan2(p.hx,p.hz)-Math.PI/2;scene.add(m);o.m=m;
-      if(o.t==='ramp'){const r=new T.Mesh(rampG,rM);r.castShadow=true;m.add(r);}
-      else if(o.t==='wreck'){let c=null;try{c=build(()=>K.rgs(['r_sedan','r_hatchback','r_suv'][i%3],3.8,{paint:PAL[i%4],paintKey:['body grey','body dark yellow','body dark purple'][i%3]}));}catch(e){}if(!c||!c.children.length){c=new T.Group();box(c,1.6,.9,3.4,STD(PAL[i%4]),0,.55,0);}c.rotation.y=Math.PI/2;c.traverse(q=>{if(q.isMesh&&q.material&&q.material.color){q.material=q.material.clone();q.material.color.multiplyScalar(.8);}});m.add(c);o.car=c;}
+    const wedge=(len,h,up)=>{const sh=new T.Shape();if(up){sh.moveTo(0,0);sh.lineTo(len,0);sh.lineTo(len,h);}else{sh.moveTo(0,0);sh.lineTo(0,h);sh.lineTo(len,0);}sh.lineTo(0,0);const e=new T.ExtrudeGeometry(sh,{depth:TW,bevelEnabled:false});e.translate(-len/2,0,-TW/2);return e;};
+    const rampG=wedge(4.2,1.25,true),landG=wedge(4.2,1.0,false);
+    const rT=tex(64,64,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#1f2a44':'#ffd21f';x.fillRect(i*8,0,8,h);}});rT.wrapS=rT.wrapT=T.RepeatWrapping;rT.repeat.set(3,1);const rM=new T.MeshStandardMaterial({map:rT,roughness:.6});
+    const PAL=['#8a6f5a','#6f7d86','#9a5a3a','#5d6b4f','#7a4a6a'];let ci=0;
+    spots.forEach((o,i)=>{const p=arenaPath(o.s),off=o.t==='mud'?LANES[o.li]:0,rx=-p.hz,rz=p.hx,x=p.x+rx*off,z=p.z+rz*off;const m=new T.Group();m.position.set(x,.4,z);m.rotation.y=Math.atan2(p.hx,p.hz)-Math.PI/2;scene.add(m);o.m=m;
+      if(o.t==='ramp'||o.t==='land'){const r=new T.Mesh(o.t==='ramp'?rampG:landG,rM);r.castShadow=true;r.receiveShadow=true;m.add(r);[-1,1].forEach(k=>{const f=new T.Mesh(new T.ConeGeometry(.3,.9,8),STD('#ff7a1a',{roughness:.6}));f.position.set(0,.45,k*(TW/2+.5));m.add(f);});}
+      else if(o.t==='cars'){o.cars=[];for(let r=0;r<o.n;r++)for(let l=-1;l<=1;l++){const k=ci++;let c=null;try{c=build(()=>K.rgs(['r_sedan','r_hatchback','r_suv'][k%3],3.6,{paint:PAL[k%5],paintKey:['body grey','body dark yellow','body dark purple'][k%3]}));}catch(e){}if(!c||!c.children.length){c=new T.Group();box(c,1.6,.9,3.4,STD(PAL[k%5]),0,.55,0);}
+          c.scale.multiplyScalar(1/VS);c.position.set(r*2.6+(Math.random()-.5)*.3,0,l*2.4);c.rotation.y=(Math.random()-.5)*.15;c.traverse(q=>{if(q.isMesh&&q.material&&q.material.color){q.material=q.material.clone();q.material.color.multiplyScalar(.8);}});c.userData.s0=c.scale.y;m.add(c);o.cars.push(c);}}
       else{const md=new T.Mesh(new T.CircleGeometry(1.9,18),STD('#5a3b22',{roughness:.35}));md.rotation.x=-Math.PI/2;md.position.y=.03;md.scale.set(1.6,1,1);m.add(md);}});
     AR.obj=spots;}
   function arenaTap(cx){const [px,pz]=truckPose();const v=new T.Vector3(px,1,pz).project(cam),r=cvs.getBoundingClientRect(),sx=r.left+(v.x+1)/2*r.width;const R=cx>sx;const nl=Math.max(0,Math.min(2,AR.li+(R?1:-1)));if(nl!==AR.li){AR.li=nl;tone(R?660:520,.07,'triangle',.06);}}
@@ -8915,7 +8917,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   function arenaEnter(){if(!ARENA||AR.on)return;arenaBuild();AR.snap={x:st.x,z:st.z,d:st.d,ni:st.ni,lo:st.lo,hx:st.hx,hz:st.hz};AR.mk=PC.swapped?6:truckMK;
     const f=$('dflash');if(f){f.style.transition='opacity .35s';f.style.background='#fff';f.style.opacity=1;}st.phase='arena';st.v=0;
     setTimeout(()=>{if(CT!==ctl)return;delete truck.userData.ladMesh;swapVeh(8);truck.rotation.order='YXZ';AR.on=true;AR.s=0;AR.li=1;AR.lap=0;AR.y=0;AR.vy=0;AR.jumps=0;AR.crush=0;st.lo=0;
-      AR.obj.forEach(o=>{o.done=false;if(o.car)o.car.scale.set(1,1,1);});const p=arenaPath(0);st.x=p.x;st.z=p.z;st.hx=p.hx;st.hz=p.hz;
+      AR.obj.forEach(o=>{o.done=false;if(o.cars)o.cars.forEach(c=>c.scale.y=c.userData.s0);});AR.over=0;const p=arenaPath(0);st.x=p.x;st.z=p.z;st.hx=p.hx;st.hz=p.hz;
       {const [px,pz]=truckPose();st.camP.set(px-st.hx*11,8,pz-st.hz*11);st.camL.set(px+st.hx*6,1,pz+st.hz*6);}
       const b=document.createElement('button');b.id='arenaExit';b.textContent='🏁 Terug naar de stad';b.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:9;border:0;border-radius:22px;padding:10px 18px;font:900 17px inherit;font-family:inherit;background:#ffd21f;color:#1f2a44;box-shadow:0 6px 14px rgba(0,0,0,.3)';b.onpointerdown=ev=>{ev.stopPropagation();};b.onclick=ev=>{ev.stopPropagation();arenaExit();};$('drive').appendChild(b);
       if(f){f.style.opacity=0;}say('Welkom bij het monstertruck-terrein! Geef gas en tik links of rechts om te sturen. Spring over de schansen en rij over de oude autos!');},400);}
@@ -8923,14 +8925,15 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     setTimeout(()=>{if(CT!==ctl)return;delete truck.userData.monster;swapVeh(AR.mk);truck.rotation.order='XYZ';truck.rotation.x=0;truck.position.y=0;AR.on=false;const q=AR.snap;Object.assign(st,{x:q.x,z:q.z,d:q.d,ni:q.ni,lo:q.lo,hx:q.hx,hz:q.hz,v:0,turn:null,choice:null,hold:0});st.phase='drive';ROAM.t=0;
       {const [px,pz]=truckPose();st.camP.set(px-st.hx*14,8,pz-st.hz*14);st.camL.set(px+st.hx*10,1,pz+st.hz*10);}if(f)f.style.opacity=0;say(AR.jumps||AR.crush?'Wat een show! Terug in de stad.':'Terug in de stad!');},400);}
   function arenaTick(dt,t){const vmax=S.level==='expert'?16:S.level==='gevorderd'?14:12;if(st.gas)st.v=Math.min(vmax,st.v+7*dt);else st.v=Math.max(0,st.v-4*dt);
-    const s0=AR.s;AR.s+=st.v*dt;if(AR.s>=ARENA.L){AR.s-=ARENA.L;AR.lap++;AR.obj.forEach(o=>{o.done=false;if(o.car)o.car.scale.set(1,1,1);});}
+    const s0=AR.s;AR.s+=st.v*dt;if(AR.s>=ARENA.L){AR.s-=ARENA.L;AR.lap++;AR.obj.forEach(o=>{o.done=false;if(o.cars)o.cars.forEach(c=>c.scale.y=c.userData.s0);});}
     const p=arenaPath(AR.s);st.x=p.x;st.z=p.z;st.hx=p.hx;st.hz=p.hz;st.lo+=(LANES[AR.li]-st.lo)*Math.min(1,dt*5);
     const cross=o=>{const a=s0,b=AR.s<s0?AR.s+ARENA.L:AR.s;return (o.s>a&&o.s<=b)||(o.s+ARENA.L>a&&o.s+ARENA.L<=b);};
-    AR.obj.forEach(o=>{if(o.done||!cross(o)||Math.abs(st.lo-LANES[o.li])>(S.level==='expert'?1.3:2.4))return;o.done=true;
-      if(o.t==='ramp'&&AR.y<.5){AR.vy=5+st.v*.32;AR.air=true;tone(330,.25,'sawtooth',.06);}
-      else if(o.t==='wreck'&&AR.y<.7){const c=o.car;let k=0;const iv=setInterval(()=>{k++;if(c)c.scale.set(1,Math.max(.32,1-k*.17),1);if(k>=4)clearInterval(iv);},40);AR.vy=Math.max(AR.vy,2.6);[90,70].forEach((fq,i)=>tone(fq,.18,'square',.12,i*.06));AR.crush++;arenaStar(1);hearts(o.m.position.clone().add(new T.Vector3(0,1.5,0)));if(AR.crush===1||Math.random()<.3)say(rnd(['Krak! Plat!','Boem! Helemaal plat!','Wauw, die is plat!']));}
+    AR.obj.forEach(o=>{if(o.done||!cross(o)||(o.t==='mud'&&Math.abs(st.lo-LANES[o.li])>(S.level==='expert'?1.3:2.4)))return;o.done=true;
+      if(o.t==='ramp'&&AR.y<.5){const v=Math.max(st.v,7);AR.vy=6.5+v*.28;st.v=Math.max(st.v,7);AR.air=true;tone(330,.25,'sawtooth',.06);}
+      else if(o.t==='cars'){if(AR.y>1.1){AR.over=(AR.over||0)+o.cars.length;}else{o.cars.forEach((c,k)=>{let q=0;const iv=setInterval(()=>{q++;c.scale.y=c.userData.s0*Math.max(.32,1-q*.17);if(q>=4)clearInterval(iv);},40+k*10);});AR.vy=Math.max(AR.vy,2.6);[90,70].forEach((fq,i)=>tone(fq,.18,'square',.12,i*.06));AR.crush++;arenaStar(1);say(rnd(['Krak! Te weinig gas, de autos zijn plat!','Boem! Geef meer gas voor de schans!']));}}
+      else if(o.t==='wreck_old'&&AR.y<.7){const c=o.car;let k=0;const iv=setInterval(()=>{k++;if(c)c.scale.set(1,Math.max(.32,1-k*.17),1);if(k>=4)clearInterval(iv);},40);AR.vy=Math.max(AR.vy,2.6);[90,70].forEach((fq,i)=>tone(fq,.18,'square',.12,i*.06));AR.crush++;arenaStar(1);hearts(o.m.position.clone().add(new T.Vector3(0,1.5,0)));if(AR.crush===1||Math.random()<.3)say(rnd(['Krak! Plat!','Boem! Helemaal plat!','Wauw, die is plat!']));}
       else if(o.t==='mud'){st.v*=.55;if(!AR.mud){AR.mud=true;try{mudOn(true);}catch(e){}say('Splash! Oei, nu is de monstertruck vies. Straks naar de wasstraat!');}else tone(160,.2,'sine',.08);}});
-    if(AR.y>0||AR.vy>0){AR.vy-=19*dt;AR.y+=AR.vy*dt;if(AR.y<=0){AR.y=0;if(AR.air){AR.air=false;AR.jumps++;arenaStar(1);[0,.12,.24].forEach((d,i)=>tone([660,880,1100][i],.14,'triangle',.12,d));say(rnd(['Wauw, wat een sprong!','Joepie, hij vliegt!','Super sprong!','Hoger dan een huis!']));}AR.vy=0;}}
+    if(AR.y>0||AR.vy>0){AR.vy-=19*dt;AR.y+=AR.vy*dt;if(AR.y<=0){AR.y=0;if(AR.air){AR.air=false;AR.jumps++;const ov=AR.over||0;AR.over=0;arenaStar(ov?2:1);[0,.12,.24].forEach((d,i)=>tone([660,880,1100][i],.14,'triangle',.12,d));say(ov?rnd(['Wauw! Over '+ov+' autos gesprongen!','Joepie, over alle autos heen!','Wat een sprong over de autos!']):rnd(['Wauw, wat een sprong!','Joepie, hij vliegt!','Super sprong!']));}AR.vy=0;}}
     const tp=AR.y>0?Math.max(-.35,Math.min(.35,-AR.vy*.05)):0;AR.pitch+=(tp-AR.pitch)*Math.min(1,dt*8);}
   if(ARENA){const sg=new T.Group();sg.position.set(ARENA.go[0]+RW/2+2.5,0,ARENA.go[1]+3);scene.add(sg);const sT=tex(512,160,(x,w,h)=>{x.fillStyle='#ff7a1a';x.fillRect(0,0,w,h);x.fillStyle='#1f2a44';x.font='900 56px Arial';x.textAlign='center';x.fillText('MONSTERTRUCK',w/2,70);x.font='900 50px Arial';x.fillText('⬇ ⬇ ⬇',w/2,135);});
     [-1.6,1.6].forEach(x=>cyl(sg,.1,.1,4,STD('#3a3f48'),x,2,0,6));const pl=new T.Mesh(new T.PlaneGeometry(4,1.25),new T.MeshStandardMaterial({map:sT,roughness:.5,side:T.DoubleSide}));pl.position.set(0,3.5,0);sg.add(pl);}
