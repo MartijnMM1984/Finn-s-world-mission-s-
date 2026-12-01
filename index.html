@@ -432,7 +432,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.26</div>
+    <div id="ver">v11.27</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5481,7 +5481,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.26</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.27</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6384,23 +6384,31 @@ window.mkQLib=function(T,Q,CP){
   function mat(key,v){const k=key+':'+(v||'');if(MAT[k])return MAT[k];let m;if(key==='cop'){if(!TEX[v]){const t=new T.TextureLoader().load(CP.tex[v]);t.encoding=T.sRGBEncoding;t.flipY=true;TEX[v]=t;}m=new T.MeshStandardMaterial({map:TEX[v],roughness:.75,skinning:true});}
     else m=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,flatShading:true,skinning:true});return MAT[k]=m;}
   function holdClip(R,bones,inner,mixer,nm){nm=nm||'Hold';if(R.clips[nm])return R.clips[nm];const idle=R.clips.Idle_Neutral,base=nm==='HoldWalk'?R.clips.Walk:idle;if(!idle)return null;const a=mixer.clipAction(idle);a.reset();a.play();mixer.update(0);a.stop();
-    let top=inner;while(top.parent)top=top.parent;top.updateMatrixWorld(true);const bn={};bones.forEach(b=>bn[b.name]=b);const out={};const _q=new T.Quaternion(),_p=new T.Quaternion(),v1=new T.Vector3(),v2=new T.Vector3();
-    const cp=!!bn.RightArm,UA=s=>cp?(s==='L'?'LeftArm':'RightArm'):'UpperArm_'+s,LA=s=>cp?(s==='L'?'LeftElbow':'RightElbow'):'LowerArm_'+s,WR=s=>cp?(s==='L'?'LeftHand':'RightHand'):'Wrist_'+s;const V=(x,y,z)=>new T.Vector3(x,y,z);
-    const spec=[];if(nm==='Cup')spec.push([UA('R'),LA('R'),V(.08,-.95,.3)],[LA('R'),WR('R'),V(.25,.1,.96)]);else if(nm==='Sip')spec.push([UA('R'),LA('R'),V(-.05,-.42,.9)],[LA('R'),WR('R'),V(.5,.82,-.28)]);
-    else [['L',1],['R',-1]].forEach(([s,sg])=>spec.push([UA(s),LA(s),V(-.15*sg,-.62,.77)],[LA(s),WR(s),V(-.45*sg,.05,.89)]));
-    spec.forEach(([n,c,tg])=>{const b=bn[n],ch=bn[c];if(!b||!ch)return;
-      top.updateMatrixWorld(true);b.getWorldPosition(v1);ch.getWorldPosition(v2);const d=v2.sub(v1).normalize();const sw=new T.Quaternion().setFromUnitVectors(d,tg.clone().normalize().applyQuaternion(inner.parent.parent.getWorldQuaternion(new T.Quaternion())));
-      b.getWorldQuaternion(_q);b.parent.getWorldQuaternion(_p);const w=sw.multiply(_q);b.quaternion.copy(_p.invert().multiply(w));out[n]=b.quaternion.clone();});
-    const tr=base.tracks.filter(t=>!out[t.name.split('.')[0]]).map(t=>t.clone());Object.entries(out).forEach(([n,q])=>tr.push(new T.QuaternionKeyframeTrack(n+'.quaternion',[0,1],[q.x,q.y,q.z,q.w,q.x,q.y,q.z,q.w])));
+    let top=inner;while(top.parent)top=top.parent;const bn={};bones.forEach(b=>bn[b.name]=b);const snap=bones.map(b=>b.quaternion.clone());const _q=new T.Quaternion(),_p=new T.Quaternion(),v1=new T.Vector3(),v2=new T.Vector3();
+    const cp=!!bn.RightArm,UA=s=>cp?(s==='L'?'LeftArm':'RightArm'):'UpperArm_'+s,LA=s=>cp?(s==='L'?'LeftElbow':'RightElbow'):'LowerArm_'+s,WR=s=>cp?(s==='L'?'LeftHand':'RightHand'):'Wrist_'+s,UL=s=>cp?(s==='L'?'LeftLeg':'RightLeg'):'UpperLeg_'+s,LL=s=>cp?(s==='L'?'LeftKnee':'RightKnee'):'LowerLeg_'+s,FT=s=>cp?(s==='L'?'LeftFoot':'RightFoot'):'Foot_'+s;const V=(x,y,z)=>new T.Vector3(x,y,z);
+    const snapP=bones.map(b=>b.position.clone());
+    const pose=spec=>{bones.forEach((b,i)=>{b.quaternion.copy(snap[i]);b.position.copy(snapP[i]);});top.updateMatrixWorld(true);const out={},vloc={};
+      spec.forEach(([n,c])=>{const b=bn[n],ch=bn[c];if(b&&ch&&ch.parent!==b){ch.getWorldPosition(v2);vloc[n]=b.worldToLocal(v2.clone());}});
+      spec.forEach(([n,c,tg])=>{const b=bn[n],ch=bn[c];if(!b||!ch)return;
+      top.updateMatrixWorld(true);b.getWorldPosition(v1);if(vloc[n])v2.copy(b.localToWorld(vloc[n].clone()));else ch.getWorldPosition(v2);const d=v2.sub(v1).normalize();const sw=new T.Quaternion().setFromUnitVectors(d,tg.clone().normalize().applyQuaternion(inner.parent.parent.getWorldQuaternion(new T.Quaternion())));
+      b.getWorldQuaternion(_q);b.parent.getWorldQuaternion(_p);const w=sw.multiply(_q);b.quaternion.copy(_p.invert().multiply(w));out[n]=b.quaternion.clone();});top.updateMatrixWorld(true);Object.keys(vloc).forEach(n=>{const ch=spec.find(e=>e[0]===n)[1],f=bn[ch];const wp=bn[n].localToWorld(vloc[n].clone());f.position.copy(f.parent.worldToLocal(wp));out['@'+ch]=f.position.clone();});return out;};
+    let keys;const climbP=(up,dn)=>{const su=up==='L'?1:-1,sd=-su;return [[UA(up),LA(up),V(-.1*su,.8,.6)],[LA(up),WR(up),V(-.05*su,.92,.4)],[UA(dn),LA(dn),V(.05*sd,-.35,.94)],[LA(dn),WR(dn),V(-.15*sd,.45,.88)],
+      [UL(dn),LL(dn),V(0,-.35,.94)],[LL(dn),FT(dn),V(0,-.99,.12)],[UL(up),LL(up),V(0,-.99,.12)],[LL(up),FT(up),V(0,-.99,-.05)]];};
+    if(nm==='Climb'){const A=pose(climbP('R','L')),B=pose(climbP('L','R'));keys={t:[0,.45,.9],P:[A,B,A]};}
+    else if(nm==='HandsUp'){const A=pose([[UA('L'),LA('L'),V(.45,.85,.2)],[LA('L'),WR('L'),V(.1,.95,.25)],[UA('R'),LA('R'),V(-.45,.85,.2)],[LA('R'),WR('R'),V(-.1,.95,.25)]]),B=pose([[UA('L'),LA('L'),V(.6,.75,.25)],[LA('L'),WR('L'),V(.35,.9,.2)],[UA('R'),LA('R'),V(-.6,.75,.25)],[LA('R'),WR('R'),V(-.35,.9,.2)]]);keys={t:[0,.35,.7],P:[A,B,A]};}
+    else{const spec=[];if(nm==='Cup')spec.push([UA('R'),LA('R'),V(.08,-.95,.3)],[LA('R'),WR('R'),V(.25,.1,.96)]);else if(nm==='Sip')spec.push([UA('R'),LA('R'),V(-.05,-.42,.9)],[LA('R'),WR('R'),V(.5,.82,-.28)]);
+      else [['L',1],['R',-1]].forEach(([s,sg])=>spec.push([UA(s),LA(s),V(-.15*sg,-.62,.77)],[LA(s),WR(s),V(-.45*sg,.05,.89)]));const A=pose(spec);keys={t:[0,1],P:[A,A]};}
+    bones.forEach((b,i)=>{b.quaternion.copy(snap[i]);b.position.copy(snapP[i]);});const all=Object.keys(keys.P[0]),names=all.filter(n=>n[0]!=='@'),pos=all.filter(n=>n[0]==='@').map(n=>n.slice(1));
+    const tr=base.tracks.filter(t=>{const [bnm,pr]=t.name.split('.');return !(names.indexOf(bnm)>=0&&pr==='quaternion')&&!(pos.indexOf(bnm)>=0&&pr==='position');}).map(t=>t.clone());names.forEach(n=>{const v=[];keys.P.forEach(P=>{const q=P[n];v.push(q.x,q.y,q.z,q.w);});tr.push(new T.QuaternionKeyframeTrack(n+'.quaternion',keys.t,v));});pos.forEach(n=>{const v=[];keys.P.forEach(P=>{const q=P['@'+n];v.push(q.x,q.y,q.z);});tr.push(new T.VectorKeyframeTrack(n+'.position',keys.t,v));});
     return R.clips[nm]=new T.AnimationClip(nm,-1,tr);}
-  const NAME={walk:'Walk',sprint:'Run',run:'Run','emote-yes':'Wave',wave:'Wave','interact-right':'Interact',idle:'Idle_Neutral'};
+  const NAME={climb:'Climb','emote-no':'HandsUp',walk:'Walk',sprint:'Run',run:'Run','emote-yes':'Wave',wave:'Wave','interact-right':'Interact',idle:'Idle_Neutral'};
   function make(key,o){o=o||{};const cop=key==='cop';const R=rig(cop?'C':Q.chars[key].rig);const g=new T.Group();const inner=new T.Group();if(!cop)inner.rotation.x=-Math.PI/2;
     const holder=new T.Group();holder.add(inner);g.add(holder);const bones=skel(R,inner);const G=geo(key);
     const sm=new T.SkinnedMesh(G,mat(key,o.tex||'a'));sm.castShadow=true;sm.frustumCulled=false;inner.add(sm);g.updateMatrixWorld(true);sm.bind(new T.Skeleton(bones));
     // grootte: 1.75 m
     const h=cop?CP.h:(G.boundingBox.max.z-G.boundingBox.min.z);holder.scale.setScalar((o.h||1.75)/h);
     const mixer=new T.AnimationMixer(inner);let cur=null,curN='';const hand=bones.find(b=>b.name===(cop?'RightHand':'Wrist_R'));const hn=new T.Object3D();if(hand){hand.add(hn);}else g.add(hn);
-    const C={g,isChar:true,q:true,mixer,AR:{hn},bn:{},ph:0,play(n,fade){const a0=(o.alias&&o.alias[n])||NAME[n]||'Idle_Neutral';if(curN===a0)return;const cl=(/^(Hold|HoldWalk|Cup|Sip)$/.test(a0)?holdClip(R,bones,inner,mixer,a0):R.clips[a0])||R.clips.Idle_Neutral;if(!cl)return;const a=mixer.clipAction(cl);a.reset();a.setEffectiveWeight(1);a.play();if(cur){if(fade===0)cur.stop();else cur.crossFadeTo(a,fade==null?.25:fade,false);}cur=a;curN=a0;},upd(dt){mixer.update(dt);}};
+    const C={g,isChar:true,q:true,mixer,AR:{hn},bn:{},ph:0,play(n,fade){const a0=(o.alias&&o.alias[n])||NAME[n]||'Idle_Neutral';if(curN===a0)return;const cl=(/^(Hold|HoldWalk|Cup|Sip|Climb|HandsUp)$/.test(a0)?holdClip(R,bones,inner,mixer,a0):R.clips[a0])||R.clips.Idle_Neutral;if(!cl)return;const a=mixer.clipAction(cl);a.reset();a.setEffectiveWeight(1);a.play();if(cur){if(fade===0)cur.stop();else cur.crossFadeTo(a,fade==null?.25:fade,false);}cur=a;curN=a0;},upd(dt){mixer.update(dt);}};
     C.play('idle',0);mixer.update(Math.random()*2);return C;}
   return {make,keys:Object.keys(Q.chars)};};
 
@@ -6438,7 +6446,7 @@ function humanOld(o){const T=THREE,{STD,cyl,sph,rb,box,add}=kit();o=o||{};const 
     const AL=arm(-1),AR=arm(1);
     if(o.bag){const bg=new T.Group();AL.sh.add(bg);rb(bg,.07,.2,.26,.03,STD(o.bag,{roughness:.55}),-.03,-.42,0);const st2=box(bg,.012,.36,.012,STD(o.bag),-.03,-.2,.06,{ns:true});}
     const H={g,hips,torso,head,L,R,AL,AR,ch,ph:Math.random()*6,base:.92,legs:[L.th,R.th],arms:[AL.sh,AR.sh]};g.userData.h=H;return H;}
-  function hPose(H,mode,ph,dt){if(H.isChar){const now=performance.now()/1000,d2=Math.min(.1,now-(H._t||now));H._t=now;H.play((mode==='carry'&&H.q)?'carry':(CH_MAP[mode]||'idle'));H.upd(d2);return;}const {L,R,AL,AR,hips,torso,head}=H;
+  function hPose(H,mode,ph,dt){if(H.isChar){const now=performance.now()/1000,d2=Math.min(.1,now-(H._t||now));H._t=now;H.play((H.q&&(mode==='carry'||mode==='climb'))?mode:(CH_MAP[mode]||'idle'));H.upd(d2);return;}const {L,R,AL,AR,hips,torso,head}=H;
     if(mode==='walk'||mode==='run'){const run=mode==='run',a=run?.75:.42,s=Math.sin(ph),c=Math.cos(ph);
       L.th.rotation.x=-s*a;R.th.rotation.x=s*a;L.kn.rotation.x=Math.max(0,c)*(run?1.3:.75)+.05;R.kn.rotation.x=Math.max(0,-c)*(run?1.3:.75)+.05;
       AL.sh.rotation.x=s*(run?.8:.35);AR.sh.rotation.x=-s*(run?.8:.35);AL.el.rotation.x=AR.el.rotation.x=run?-1.2:-.3;AL.el.rotation.z=AR.el.rotation.z=0;AL.sh.rotation.z=-.08;AR.sh.rotation.z=.08;
@@ -7173,7 +7181,7 @@ function startCity(m){
     for(let i=0;i<20;i++){const s=add(scene,sphG,SMK,0,0,0,{ns:true});s.visible=false;smoke.push({m:s,t:Math.random()*4,steam:false});}
     {const v=new T.Vector3(-1.0,NH.HW+3,1.2);hs.updateMatrixWorld(true);v.applyMatrix4(hs.matrixWorld);smoke.base=[v.x,v.y,v.z];smoke.roof=true;}
     // de bewoner op het balkon
-    bew=human({keep:true,top:'#9b5de5',coat:false,pants:'#3d5a80',shoes:'#f2f2f2',hair:'#c9c9c9',brow:'#9a9a9a',hairStyle:'bun',skin:'#f3cfb3',eyes:'#3a6ea5',lips:'#c0505e',bag:null});
+    bew=human({female:true,top:'#9b5de5',coat:false,pants:'#3d5a80',shoes:'#f2f2f2',hair:'#c9c9c9',brow:'#9a9a9a',hairStyle:'bun',skin:'#f3cfb3',eyes:'#3a6ea5',lips:'#c0505e',bag:null});
     bew.g.position.copy(NH.balcony);hs.add(bew.g);bew.mode='wave';
     hs.updateMatrixWorld(true);const home=new T.Vector3();bew.g.getWorldPosition(home);hs.remove(bew.g);scene.add(bew.g);bew.g.position.copy(home);bew.g.rotation.y=hs.rotation.y;MIS(bew.g);
     cat=bew.g;cat.userData.home=home.clone();
@@ -7199,7 +7207,7 @@ function startCity(m){
     {const gg=new T.PlaneGeometry(B-RW-2,B-RW-2);gg.rotateX(-Math.PI/2);const me=new T.Mesh(gg,STD('#86cf5e',{roughness:1}));me.position.set(destBlock[0],.3,destBlock[1]);me.receiveShadow=true;scene.add(me);}
     const M=windMill();M.g.position.set(mp[0],.3,mp[1]);M.g.rotation.y=Math.atan2(-r[0],-r[1])+.25;M.rot.rotation.z=Math.PI+.42;scene.add(M.g);molG=M.g;
     M.g.updateMatrixWorld(true);const hp=new T.Vector3(0,7.3,.55);M.rot.localToWorld(hp);
-    bew=human({keep:true,top:'#ff8a3d',coat:false,pants:'#3d5a80',shoes:'#22252b',hair:'#6b4423',brow:'#4a2f18',hairStyle:'short',skin:'#f0c39b',hat:'#2f7bff',bag:null});
+    bew=human({female:false,top:'#ff8a3d',coat:false,pants:'#3d5a80',shoes:'#22252b',hair:'#6b4423',brow:'#4a2f18',hairStyle:'short',skin:'#f0c39b',hat:'#2f7bff',bag:null});
     const home=hp.clone().add(new T.Vector3(0,-2.05,0));bew.g.position.copy(home);bew.g.rotation.y=Math.atan2(-r[0],-r[1]);scene.add(bew.g);MIS(bew.g);bew.mode='wave';cat=bew.g;cat.userData.home=home.clone();
     const PM=new T.MeshStandardMaterial({map:tex(256,64,(q,w,h)=>{['#ff4fa0','#ffd21f','#2f7bff','#3fc36b'].forEach((c,i)=>{q.fillStyle=c;q.fillRect(i*w/4,0,w/4,h);});}),roughness:.6,side:T.DoubleSide});
     const can=new T.Mesh(new T.SphereGeometry(2.4,20,8,0,Math.PI*2,0,Math.PI/2),PM);can.scale.set(1,.5,.8);const cpp=new T.Vector3(-.8,4.2,.75);M.rot.localToWorld(cpp);can.position.copy(cpp);can.rotation.set(.3,.4,1.15);scene.add(can);MIS(can);
@@ -8684,10 +8692,12 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const me=document.createElement('div');me.style.cssText=`position:absolute;left:${a}px;top:${b}px;width:0;height:0;z-index:3;pointer-events:none`;me.innerHTML=`<div style="position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:rgba(255,194,26,.4);animation:bmPulse 1s ease-in-out infinite"></div><svg width="48" height="48" viewBox="-24 -24 48 48" style="position:absolute;left:-24px;top:-24px;transform:rotate(${Math.atan2(hz,hx)*180/Math.PI+90}deg)"><path d="M0 -20 L15 15 L0 7 L-15 15Z" fill="#ffc21a" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;meEl=me;}
     // plaatjes om op te tikken
     const canGo=FREE&&ROAM.on&&st.phase==='drive';
-    DEST.forEach(D=>{if(D.site&&POLF&&D.k!=='wash')return;const [a,b]=M(D.x,D.z);const canD=canGo&&!HE.on&&!(TAXF&&TX.st!=='idle')&&!PC.on&&!(CH.on&&!(D.k==='home'||D.k==='air'||D.k.startsWith('stn')))&&!CH.rob;const e=document.createElement('button');e.className='bmd';e.textContent=D.ic;e.style.left=a+'px';e.style.top=b+'px';e.style.borderColor=D.col;e.style.width=e.style.height=BS+'px';e.style.margin=(-BS/2)+'px 0 0 '+(-BS/2)+'px';e.style.fontSize=Math.round(BS*.56)+'px';e.style.lineHeight=(BS-10)+'px';
+    const bMain=D=>!BOEFF||(CH.on?(D.k==='home'||D.k==='air'||D.k.startsWith('stn')):(!!D.rob||D.k==='home'));
+    [...DEST].sort((p,q)=>bMain(p)-bMain(q)).forEach(D=>{if(D.site&&POLF&&D.k!=='wash')return;const [a,b]=M(D.x,D.z);
+      if(!bMain(D)){const e=document.createElement('div');const sb=Math.round(BS*.42);e.textContent=D.ic;e.style.cssText=`position:absolute;left:${a}px;top:${b}px;width:${sb}px;height:${sb}px;margin:${-sb/2}px 0 0 ${-sb/2}px;border-radius:50%;background:rgba(255,255,255,.85);border:2px solid ${D.col};font-size:${Math.round(sb*.6)}px;line-height:${sb-4}px;text-align:center;pointer-events:none;z-index:1`;bw.appendChild(e);return;}const canD=canGo&&!HE.on&&!(TAXF&&TX.st!=='idle')&&!PC.on&&!(CH.on&&!(D.k==='home'||D.k==='air'||D.k.startsWith('stn')))&&!CH.rob;const e=document.createElement('button');e.className='bmd';e.textContent=D.ic;e.style.left=a+'px';e.style.top=b+'px';e.style.borderColor=D.col;e.style.width=e.style.height=BS+'px';e.style.margin=(-BS/2)+'px 0 0 '+(-BS/2)+'px';e.style.fontSize=Math.round(BS*.56)+'px';e.style.lineHeight=(BS-10)+'px';
       if(!canD){e.style.animation='none';e.style.opacity='.8';e.style.pointerEvents='none';e.style.transform='scale(.7)';}
       if(NAV.on&&NAV.D&&NAV.D.k===D.k)e.style.boxShadow='0 0 0 8px rgba(255,194,26,.85),0 6px 14px rgba(0,0,0,.35)';
-      e.onclick=ev=>{ev.stopPropagation();mapClose();navGo(D);};bw.appendChild(e);});
+      if(BOEFF&&canD){const big=Math.round(BS*1.15);e.style.width=e.style.height=big+'px';e.style.margin=(-big/2)+'px 0 0 '+(-big/2)+'px';e.style.fontSize=Math.round(big*.56)+'px';e.style.lineHeight=(big-10)+'px';}e.style.zIndex=2;e.onclick=ev=>{ev.stopPropagation();mapClose();navGo(D);};bw.appendChild(e);});
     CH.cars.forEach(c=>{const p=c.s>0?trailAt(c.s):CH.trail[0];if(!p)return;const [a,b]=M(p.x,p.z);const e=document.createElement('div');e.textContent='🚓';e.style.cssText=`position:absolute;left:${a}px;top:${b}px;transform:translate(-50%,-50%);font-size:${Math.round(BS*.5)}px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 6px #ff2a2a)`;bw.appendChild(e);});
     if(HE.on&&HE.car){const [a,b]=M(HE.car.position.x,HE.car.position.z);const e=document.createElement('div');e.textContent='💰';e.style.cssText=`position:absolute;left:${a}px;top:${b}px;transform:translate(-50%,-50%);font-size:${Math.round(BS*.6)}px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 8px #ff2a2a)`;bw.appendChild(e);}
     if(meEl)bw.appendChild(meEl);
