@@ -432,7 +432,7 @@ body:not(.sheeting) #menu .topbar .roundbtn:nth-child(1){transition-delay:0s}bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.23</div>
+    <div id="ver">v11.24</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5481,7 +5481,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.23</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.24</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -5979,18 +5979,26 @@ function init3D(){
   const aimArm=(bn,sx,x,y,z)=>{if(!bn)return;V3.set(x*sx,y,z).normalize();bn.quaternion.setFromUnitVectors(A3.set(-sx,0,0),V3);};
   const bonesOf=C=>{const b={};C.g.traverse(o=>{if(/^(arm-left|arm-right|head|torso)$/.test(o.name))b[o.name]=o;});return b;};
   function garPeople(){if(GL.made||typeof ASSETS==='undefined'||!ASSETS||!ASSETS.ok)return;GL.made=true;
-    const ff=ffHuman({keep:true});if(ff){ff.g.position.set(2.35,0,6.0);ff.g.rotation.y=.64;world.add(ff.g);ff.play('interact-right',0);GL.ff=ff;ff.b=bonesOf(ff);
-      ff.sponge=box(world,.28,.16,.2,STD('#ffd21f',{roughness:.9}),0,0,0);const bk=new T.Group();bk.position.set(2.0,0,6.9);world.add(bk);ff.bk=bk;cyl(bk,.28,.22,.45,STD('#2f7bff',{roughness:.5}),0,.23,0,20);[[0,0],[.1,.08],[-.1,.06],[.04,-.1]].forEach(([x,z])=>sph(bk,.14,STD('#ffffff',{roughness:.9}),x,.5,z));}
+    const ff=ffHuman();if(ff){ff.g.position.set(2.35,0,6.0);ff.g.rotation.y=.64;world.add(ff.g);ff.play('interact-right',0);GL.ff=ff;ff.wr={};ff.g.traverse(o=>{if(o.name==='Wrist_R'||o.name==='Wrist_L')ff.wr[o.name]=o;});ff.job=0;ff.jt=0;
+      {const cg=new T.Group();const rm=STD('#e0322b',{roughness:.6});for(let i=0;i<3;i++){const tr=new T.Mesh(new T.TorusGeometry(.17-i*.045,.035,8,22),rm);cg.add(tr);}cyl(cg,.05,.05,.12,STD('#c9ccd2',{metalness:.6,roughness:.3}),0,0,0,10).rotation.x=Math.PI/2;world.add(cg);ff.coil=cg;
+       const ln=new T.Mesh(new T.BoxGeometry(.07,.05,1),rm);world.add(ln);ff.line=ln;
+       const hm=new T.Group();const hs=new T.Mesh(new T.SphereGeometry(.16,18,12,0,Math.PI*2,0,Math.PI/2),STD('#f4d21a',{roughness:.35}));hm.add(hs);const rim=new T.Mesh(new T.CylinderGeometry(.2,.2,.025,20),STD('#f4d21a',{roughness:.35}));hm.add(rim);const vz=new T.Mesh(new T.BoxGeometry(.2,.06,.02),STD('#1b2230',{roughness:.2,metalness:.4}));vz.position.set(0,.06,.15);hm.add(vz);world.add(hm);ff.helm=hm;}
+      ff.sponge=box(world,.17,.1,.12,STD('#ffd21f',{roughness:.9}),0,0,0);const bk=new T.Group();bk.position.set(2.0,0,6.9);world.add(bk);ff.bk=bk;cyl(bk,.28,.22,.45,STD('#2f7bff',{roughness:.5}),0,.23,0,20);[[0,0],[.1,.08],[-.1,.06],[.04,-.1]].forEach(([x,z])=>sph(bk,.14,STD('#ffffff',{roughness:.9}),x,.5,z));}
     const cop=human({role:'cop',keep:true});if(cop&&cop.isChar){cop.g.position.set(-2.3,0,6.2);cop.g.rotation.y=.45;world.add(cop.g);cop.play('idle',0);GL.cop=cop;cop.b=bonesOf(cop);
       const cup=new T.Group();cyl(cup,.1,.085,.2,STD('#ffffff',{roughness:.4}),0,.06,0,16);cyl(cup,.094,.094,.01,STD('#5a3415'),0,.16,0,16);cop.steam=[0,1,2].map(i=>sph(cup,.05+i*.015,STD('#ffffff',{roughness:1,transparent:true,opacity:.5}),0,.28+i*.13,0));world.add(cup);cop.cup=cup;
       const tb=new T.Group();tb.position.set(-1.55,0,5.75);world.add(tb);cop.tb=tb;cyl(tb,.05,.05,1.05,STD('#2b2f37',{metalness:.6,roughness:.4}),0,.52,0,10);cyl(tb,.42,.42,.05,STD('#c9905a',{roughness:.6}),0,1.06,0,24);
       box(tb,.34,.42,.3,STD('#2b2f37',{roughness:.4}),-.05,1.3,-.05);box(tb,.3,.06,.06,STD('#e33',{roughness:.4}),-.05,1.44,.11);cyl(tb,.06,.05,.12,STD('#fff'),.22,1.15,.12,12);}
-    const cat=catM('#e8892e','#c46a1c');cat.g.scale.setScalar(1.35);world.add(cat.g);GL.objs=[cat.g];if(GL.ff)GL.objs.push(GL.ff.g,GL.ff.sponge,GL.ff.bk);if(GL.cop)GL.objs.push(GL.cop.g,GL.cop.cup,GL.cop.tb);cat.mode='walk';GL.cat=cat;cat.a=Math.random()*6;cat.sit=0;cat.ph=0;}
+    const cat=catM('#e8892e','#c46a1c');cat.g.scale.setScalar(1.35);world.add(cat.g);GL.objs=[cat.g];if(GL.ff)GL.objs.push(GL.ff.g,GL.ff.sponge,GL.ff.bk,GL.ff.coil,GL.ff.line,GL.ff.helm);if(GL.cop)GL.objs.push(GL.cop.g,GL.cop.cup,GL.cop.tb);cat.mode='walk';GL.cat=cat;cat.a=Math.random()*6;cat.sit=0;cat.ph=0;}
   function stepPeople(dt,t){const P=GL;if(!P.made)garPeople();if(!P.made)return;const vis=!G3shop;if(P.vis!==vis){P.vis=vis;(P.objs||[]).forEach(o=>o.visible=vis);}const waving=P.wave>0;P.wave=Math.max(0,P.wave-dt);
-    if(P.ff){const f=P.ff;if(waving&&f.mode!=='w'){f.play('idle',.2);f.mode='w';}if(!waving&&f.mode==='w'){f.play('interact-right',.3);f.mode='';}f.upd(dt);
-      f.g.rotation.y+=((waving?-.45:.64)-f.g.rotation.y)*Math.min(1,dt*6);
-      if(waving){const w=Math.sin(t*9)*.5;aimArm(f.b['arm-left'],-1,-(.85+w*.5),.95,.3);}
-      f.g.updateMatrixWorld(true);const h=f.b['arm-right'].localToWorld(new T.Vector3(-.17,0,0));world.worldToLocal(h);f.sponge.position.copy(h);f.sponge.rotation.y=f.g.rotation.y;}
+    if(P.ff){const f=P.ff,JOBS=['interact-right','holding-both','holding-both'],now=performance.now()/1000;if(f.js==null)f.js=now;f.jt=now-f.js;if(!waving&&f.mode!=='w'&&f.jt>7){f.js=now;f.jt=0;f.job=(f.job+1)%3;f.mode='';}
+      const want=waving?'emote-yes':(f.jt<.5?'idle':JOBS[f.job]);if(f.cur!==want){f.play(want,.25);f.cur=want;}if(waving)f.mode='w';else if(f.mode==='w'){f.mode='';f.js=now;f.jt=0;}f.upd(dt);
+      f.g.rotation.y+=((waving?-.45:.64)-f.g.rotation.y)*Math.min(1,dt*6);f.g.updateMatrixWorld(true);
+      const R=f.wr.Wrist_R,Lw=f.wr.Wrist_L,hr=new T.Vector3(),hl=new T.Vector3();if(R)R.getWorldPosition(hr);if(Lw)Lw.getWorldPosition(hl);world.worldToLocal(hr);world.worldToLocal(hl);const mid=hr.clone().add(hl).multiplyScalar(.5);
+      const busy=!waving&&f.jt>=.5,j=f.job;f.sponge.visible=P.vis&&(waving||j===0);f.coil.visible=P.vis&&!waving&&j===1;f.line.visible=f.coil.visible;f.helm.visible=P.vis&&!waving&&j===2&&busy;
+      f.sponge.position.copy(hr);f.sponge.rotation.y=f.g.rotation.y;
+      if(f.coil.visible){const fw=new T.Vector3(Math.sin(f.g.rotation.y),0,Math.cos(f.g.rotation.y));f.coil.position.copy(busy?mid.clone().addScaledVector(fw,.08):new T.Vector3(f.g.position.x+fw.x*.5,.2,f.g.position.z+fw.z*.5));f.coil.rotation.set(0,f.g.rotation.y+Math.PI/2,0);f.coil.children[0].rotation.z=f.coil.children[1].rotation.z=f.coil.children[2].rotation.z=-f.jt*4;
+        const u=busy?Math.min(1,(f.jt-.5)/6):0,len=Math.max(.05,3.2*(1-u)),bx=f.g.position.x+fw.x*.5,bz=f.g.position.z+fw.z*.5;f.line.scale.z=len;f.line.position.set(bx+fw.x*len/2,.03,bz+fw.z*len/2);f.line.rotation.y=f.g.rotation.y;}
+      if(f.helm.visible){f.helm.position.copy(mid);f.helm.position.y+=.12;f.helm.rotation.set(0,f.g.rotation.y+f.jt*1.2,0);}}
     if(P.cop){const c=P.cop;c.upd(dt);const sip=(t%7)<2.4;if(waving){const w=Math.sin(t*9)*.5;aimArm(c.b['arm-left'],-1,-(.85+w*.5),.95,.3);aimArm(c.b['arm-right'],1,.25,-1,.25);}
       else aimArm(c.b['arm-right'],1,.35,sip?.25:-.35,1);
       c.g.updateMatrixWorld(true);const h=c.b['arm-right'].localToWorld(new T.Vector3(-.17,0,0));world.worldToLocal(h);c.cup.position.copy(h);c.cup.position.y+=.02;
