@@ -451,7 +451,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.64</div>
+    <div id="ver">v11.65</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5510,7 +5510,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.64</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.65</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -9112,7 +9112,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const hm=(()=>{const q=mkHeliG(.7);return q?{g:q.g,rot:q.rot,tr:null,tail:q.tail}:heliM(0);})();HS.heli=hm;if(!hm.tail)hm.g.scale.setScalar(.8);hm.g.position.set(HOSP.pad.x,HOSP.roof+.35,HOSP.pad.z);hm.g.rotation.y=g.rotation.y+Math.PI/2;scene.add(hm.g);hm.land=1;}
 
   /* ---- traumahelikopter-missie: opstijgen van het ziekenhuisdak, vliegen naar het ongeluk, landen, patiënt mee, terug ---- */
-  const HL={col:0,stk:0,ph:'off',x:0,y:0,z:0,h:0,v:0,rpm:0,t:0,tgt:null,site:null,obj:[],round:0};
+  const HL={col:0,stk:0,stkY:0,ph:'off',x:0,y:0,z:0,h:0,v:0,rpm:0,t:0,tgt:null,site:null,obj:[],round:0};
   if(HELF&&HOSP){const q=mkHeliG(.85);if(q){HL.m=q;scene.add(q.g);}if(HS.heli)HS.heli.g.visible=false;
     // rode pijl boven de helikopter die naar het doel wijst
     const ar=new T.Group();const am2=new T.MeshBasicMaterial({color:0xff3b2f});const sh=new T.Mesh(new T.CylinderGeometry(.35,.35,2.6,10),am2);sh.rotation.x=Math.PI/2;sh.position.z=-.6;ar.add(sh);const hd=new T.Mesh(new T.ConeGeometry(.9,1.6,14),am2);hd.rotation.x=Math.PI/2;hd.position.z=1.4;ar.add(hd);scene.add(ar);HL.arrow=ar;
@@ -9120,7 +9120,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const bk=new T.Group();const col=new T.Mesh(new T.CylinderGeometry(1.6,1.6,70,16,1,true),new T.MeshBasicMaterial({color:0xff3b2f,transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide}));col.position.y=35;bk.add(col);
     const rg=new T.Mesh(new T.RingGeometry(6.2,7.4,40),new T.MeshBasicMaterial({color:0xffd21f,side:T.DoubleSide}));rg.rotation.x=-Math.PI/2;rg.position.y=.22;bk.add(rg);HL.ring=rg;scene.add(bk);HL.beacon=bk;bk.visible=false;}
   const helPlace=dt=>{dt=dt||0;st.v=HL.v;const g=HL.m&&HL.m.g;st.x=HL.x;st.z=HL.z;st.lo=0;st.hx=Math.sin(HL.h);st.hz=Math.cos(HL.h);if(!g)return;g.position.set(HL.x,HL.y,HL.z);g.rotation.order='YXZ';g.rotation.y=HL.h+Math.PI/2;
-    g.rotation.x=-(HL.turn||0)*.35;g.rotation.z=(HL.ph==='fly'?Math.min(.14,HL.v*.006):0);HL.m.rot.rotation.y+=HL.rpm*dt*26;HL.m.tail.rotation.z+=HL.rpm*dt*40;};
+    g.rotation.x=-(HL.turn||0)*.35;g.rotation.z=(HL.ph==='fly'?Math.min(.14,HL.v*.006)+(HL.stkY||0)*.1:0);HL.m.rot.rotation.y+=HL.rpm*dt*26;HL.m.tail.rotation.z+=HL.rpm*dt*40;};
   function helPickSite(){const [hx,hz]=[HOSP.pad.x,HOSP.pad.z];const c=[];for(let gx=-EXT+1;gx<=EXT-1;gx++)for(let gz=-EXT+1;gz<=EXT-1;gz++){const x=gx*B,z=gz*B,d=Math.hypot(x-hx,z-hz);
       if(d<170||d>420)continue;if(TUN&&TUN.junc(gx,gz))continue;if(inAir(x,z)||(typeof inZoo==='function'&&inZoo(x,z)))continue;let n=0;for(let o=0;o<4;o++)if(okMv(gx,gz,o))n++;if(n<3)continue;if(HL.last&&Math.hypot(x-HL.last[0],z-HL.last[1])<60)continue;c.push([x,z]);}
     const p=c.length?c[Math.floor(Math.random()*c.length)]:[hx+200,hz];HL.last=p;return p;}
@@ -9137,7 +9137,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const CM=STD('#ff7a1a',{roughness:.6}),CW=STD('#f4f4f4',{roughness:.6});for(let k=-2;k<=2;k++){const cg=new T.Group();const cn=new T.Mesh(new T.ConeGeometry(.32,.8,12),CM);cn.position.y=.4;cg.add(cn);const bd=new T.Mesh(new T.CylinderGeometry(.2,.25,.16,12),CW);bd.position.y=.45;cg.add(bd);const bs=new T.Mesh(new T.BoxGeometry(.7,.06,.7),CM);bs.position.y=.03;cg.add(bs);cg.position.set(x-19,0,z+k*3);scene.add(cg);HL.obj.push(cg);}
     HL.site=[x,z];}
   function helCall(){HL.round++;const p=helPickSite();helScene(p);HL.tgt=[p[0],p[1]];HL.ph='pad';HL.t=0;HL.beacon.visible=true;HL.beacon.position.set(p[0],0,p[1]);
-    HL.col=0;if(HL.colUI)HL.colUI();say(HL.round>1?'Daar komt weer een melding! Er is een ongeluk gebeurd. Duw de rode hendel omhoog om op te stijgen!':'Jij bent de piloot van de traumahelikopter! Er is een ongeluk gebeurd. Duw de rode hendel links omhoog om op te stijgen.');dmsg('Hendel omhoog!',2200);}
+    HL.col=0;HL.cy=36;if(HL.colUI)HL.colUI();say(HL.round>1?'Daar komt weer een melding! Er is een ongeluk gebeurd. Duw de rode hendel omhoog om op te stijgen!':'Jij bent de piloot van de traumahelikopter! Er is een ongeluk gebeurd. Duw de rode hendel links omhoog om op te stijgen.');dmsg('Hendel omhoog!',2200);}
   function helBtn(on){let b=$('heliBtn');if(!on){if(b)b.remove();return;}if(b)return;b=document.createElement('button');b.id='heliBtn';b.style.cssText='position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;width:132px;height:132px;border-radius:50%;border:7px solid #fff;background:#e8312a;box-shadow:0 10px 26px rgba(0,0,0,.4);font-size:62px;line-height:1;animation:bmPulse 1.1s ease-in-out infinite;touch-action:none';b.textContent='🛏️';
     b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();A();b.remove();helLoad();};$('drive').appendChild(b);}
 
@@ -9148,16 +9148,16 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
         <div id="hColK" style="position:absolute;left:10px;width:72px;height:44px;border-radius:14px;background:linear-gradient(#ff6b5a,#c4271d);border:3px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.45)"></div></div>
       <div id="hStk" style="position:absolute;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#34496f,#141d33);border:4px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:auto;touch-action:none">
         <svg viewBox="0 0 30 40" style="position:absolute;left:10px;top:75px;width:24px"><path d="M4 20 L24 4 V36 Z" fill="#8fd3ff"/></svg><svg viewBox="0 0 30 40" style="position:absolute;right:10px;top:75px;width:24px"><path d="M26 20 L6 4 V36 Z" fill="#8fd3ff"/></svg>
-        <div id="hStkS" style="position:absolute;left:89px;top:89px;width:12px;height:12px;border-radius:6px;background:#0c1222"></div>
+        <svg viewBox="0 0 40 30" style="position:absolute;left:83px;top:8px;width:24px"><path d="M20 6 L34 24 H6 Z" fill="#3ec46d"/></svg><svg viewBox="0 0 40 30" style="position:absolute;left:83px;bottom:8px;width:24px"><path d="M20 24 L34 6 H6 Z" fill="#ff8a1a"/></svg><div id="hStkS" style="position:absolute;left:89px;top:89px;width:12px;height:12px;border-radius:6px;background:#0c1222"></div>
         <div id="hStkK" style="position:absolute;left:57px;top:57px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#ffc21a 45%,#d08a00);border:3px solid #fff;box-shadow:0 8px 14px rgba(0,0,0,.5)"></div></div>`;
     $('drive').appendChild(d);
     const col=$('hCol'),ck=$('hColK'),stk=$('hStk'),sk=$('hStkK');const colUI=()=>{ck.style.top=(46+(1-HL.col)*(270-92-44))+'px';};colUI();
     let cd=false;const cset=e=>{const r=col.getBoundingClientRect();let v=1-(e.clientY-r.top-68)/(r.height-136);v=Math.max(0,Math.min(1,v));if(Math.round(v*4)!==Math.round(HL.col*4))tone(380+v*500,.05,'square',.04);HL.col=v;colUI();};
     col.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();A();cd=true;try{col.setPointerCapture(e.pointerId);}catch(_){}cset(e);});col.addEventListener('pointermove',e=>{if(cd){e.stopPropagation();cset(e);}});
     ['pointerup','pointercancel'].forEach(t2=>col.addEventListener(t2,e=>{cd=false;e.stopPropagation();}));
-    let sd=false;const sset=e=>{const r=stk.getBoundingClientRect();let v=(e.clientX-(r.left+r.width/2))/(r.width*.34);v=Math.max(-1,Math.min(1,v));HL.stk=v;sk.style.left=(57+v*52)+'px';sk.style.top=(57+Math.abs(v)*4)+'px';};
+    let sd=false;const sset=e=>{const r=stk.getBoundingClientRect();let v=(e.clientX-(r.left+r.width/2))/(r.width*.34),w=(e.clientY-(r.top+r.height/2))/(r.height*.34);v=Math.max(-1,Math.min(1,v));w=Math.max(-1,Math.min(1,w));HL.stk=v;HL.stkY=w;sk.style.left=(57+v*52)+'px';sk.style.top=(57+w*30)+'px';};
     stk.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();A();sd=true;try{stk.setPointerCapture(e.pointerId);}catch(_){}sset(e);});stk.addEventListener('pointermove',e=>{if(sd){e.stopPropagation();sset(e);}});
-    ['pointerup','pointercancel','lostpointercapture'].forEach(t2=>stk.addEventListener(t2,e=>{sd=false;e.stopPropagation();HL.stk=0;sk.style.left='57px';sk.style.top='57px';}));
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t2=>stk.addEventListener(t2,e=>{sd=false;e.stopPropagation();HL.stk=0;HL.stkY=0;sk.style.left='57px';sk.style.top='57px';}));
     HL.colUI=colUI;}
   function helLoad(){HL.ph='load';HL.t=0;say('Voorzichtig op de brancard, en dan de helikopter in!');}
   function heliTick(dt,t){if(!HL.m||HL.ph==='off')return;HL.t+=dt;const tgt=HL.tgt;
@@ -9165,12 +9165,12 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     if(HL.ph==='pad'||HL.ph==='pad2'){HL.rpm=Math.max(0,HL.rpm-dt*.6);HL.v=0;if(HL.col>.3){HL.ph=HL.ph==='pad'?'lift':'lift2';HL.t=0;}}
     else if(HL.ph==='lift'||HL.ph==='lift2'){HL.rpm=Math.min(1,HL.rpm+dt*.7);if(HL.rpm>.6){HL.y=Math.min(HL.cy,HL.y+dt*Math.max(2.5,(HL.cy-HL.y)*.9));}
       if(tgt){let d=Math.atan2(tgt[0]-HL.x,tgt[1]-HL.z)-HL.h;d=Math.atan2(Math.sin(d),Math.cos(d));HL.h+=d*Math.min(1,dt*.8);}
-      if(HL.y>=HL.cy-.3){HL.ph='fly';HL.t=0;say(HL.home?'Volg de rode pijl terug naar het ziekenhuis. Stuur met de gele knuppel!':'Volg de rode pijl naar het ongeluk. Met de gele knuppel rechts stuur je naar links en rechts. Hendel omhoog is sneller!');}}
+      if(HL.y>=HL.cy-.3){HL.ph='fly';HL.t=0;say(HL.home?'Volg de rode pijl terug naar het ziekenhuis. Stuur met de gele knuppel!':'Volg de rode pijl naar het ongeluk. Met de gele knuppel rechts stuur je naar links en rechts, en naar voren of achteren ga je hoger of lager. Hendel omhoog is sneller!');}}
     else if(HL.ph==='fly'){HL.rpm=1;const vt=5+HL.col*21;HL.v+=(vt-HL.v)*Math.min(1,dt*1.2);const w=HL.stk||0,tr=-w*.7;HL.turn=(HL.turn||0)+(tr-(HL.turn||0))*Math.min(1,dt*3);HL.h+=HL.turn*dt;
       // aan de rand van de wereld rustig terugdraaien
       const lim=EXT*B+20;if(Math.abs(HL.x)>lim||Math.abs(HL.z)>lim){let d=Math.atan2(-HL.x,-HL.z)-HL.h;d=Math.atan2(Math.sin(d),Math.cos(d));HL.h+=d*Math.min(1,dt*1.2);}
-      HL.x+=Math.sin(HL.h)*HL.v*dt;HL.z+=Math.cos(HL.h)*HL.v*dt;HL.y+=(HL.cy+Math.sin(t*.9)*.4-HL.y)*Math.min(1,dt*2);
-      if(tgt&&Math.hypot(tgt[0]-HL.x,tgt[1]-HL.z)<20){HL.ph=HL.home?'land2':'land';HL.t=0;HL.l0=[HL.x,HL.z,HL.y];HL.turn=0;say(HL.home?'Netjes! We landen op het dak.':'Daar is het ongeluk! De helikopter landt vanzelf.');}}
+      HL.x+=Math.sin(HL.h)*HL.v*dt;HL.z+=Math.cos(HL.h)*HL.v*dt;HL.cy=Math.max(24,Math.min(58,HL.cy-(HL.stkY||0)*9*dt));HL.y+=(HL.cy+Math.sin(t*.9)*.4-HL.y)*Math.min(1,dt*2);
+      if(tgt&&Math.hypot(tgt[0]-HL.x,tgt[1]-HL.z)<20){HL.ph=HL.home?'land2':'land';HL.t=0;HL.l0=[HL.x,HL.z,HL.y];HL.turn=0;say(HL.home?'Daar is het ziekenhuis!':'Daar is het ongeluk!');}}
     else if(HL.ph==='land'||HL.ph==='land2'){const k=Math.min(1,HL.t/5),e=k*k*(3-2*k),gy=HL.ph==='land2'?HOSP.roof+.08:.05;HL.x=HL.l0[0]+(tgt[0]-HL.l0[0])*Math.min(1,e*1.6);HL.z=HL.l0[1]+(tgt[1]-HL.l0[1])*Math.min(1,e*1.6);HL.y=HL.l0[2]+(gy-HL.l0[2])*e;HL.v=0;
       if(k>=1){HL.rpm=.5;HL.col=0;if(HL.colUI)HL.colUI();if(HL.ph==='land'){HL.ph='scene';HL.t=0;HL.beacon.visible=false;say('De dokter en de verpleegkundige stappen uit. Ze gaan helpen!');
           const mkH=(nurse,c)=>{const H=human({nurse,top:c,pants:c,skin:rnd(['#f0c39b','#c98f63','#8d5a3b']),hair:rnd(['#2b1d12','#6b4423']),brow:'#3a2a1a',hairStyle:rnd(['bun','short']),shoes:'#f2f2f2'});H.g.position.set(HL.x,.15,HL.z);scene.add(H.g);HL.obj.push(H.g);return H;};
@@ -9180,8 +9180,8 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const d1=go(HL.doc,-1.1,.6),d2=go(HL.nur,1.1,.6);const bx=P.x+1.4-HL.bed.position.x,bz=P.z-1.2-HL.bed.position.z,bd=Math.hypot(bx,bz);if(bd>.2){HL.bed.position.x+=bx/bd*Math.min(bd,dt*2);HL.bed.position.z+=bz/bd*Math.min(bd,dt*2);}
       if(HL.wav){HL.wav.ph=(HL.wav.ph||0)+dt*4;try{hPose(HL.wav,'wave',HL.wav.ph,dt);}catch(e){}}
       if(d1<.3&&d2<.3&&bd<.3&&!$('heliBtn')&&!HL.btn){HL.btn=1;say('Tik op de rode knop. Dan gaat de patiënt op de brancard!');helBtn(true);}}
-    else if(HL.ph==='load'){const k=Math.min(1,HL.t/3.2),P=HL.pat.g;if(k<.35){const u=k/.35;P.position.y=.15+u*.8;P.position.x+=(HL.bed.position.x-P.position.x)*Math.min(1,dt*4);P.position.z+=(HL.bed.position.z-P.position.z)*Math.min(1,dt*4);P.rotation.set(-Math.PI/2,0,Math.PI/2);}
-      else{const u=(k-.35)/.65;[HL.bed,P,HL.doc.g,HL.nur.g].forEach(o=>{o.position.x+=(HL.x-o.position.x)*Math.min(1,dt*1.6);o.position.z+=(HL.z-o.position.z)*Math.min(1,dt*1.6);});[HL.doc,HL.nur].forEach(H=>{H.ph=(H.ph||0)+dt*6;hPose(H,'walk',H.ph,dt);H.g.rotation.y=Math.atan2(HL.x-H.g.position.x,HL.z-H.g.position.z);});P.position.y=HL.bed.position.y+.95;}
+    else if(HL.ph==='load'){const k=Math.min(1,HL.t/8),P=HL.pat.g;if(k<.35){const u=k/.35;P.position.y=.15+u*.8;P.position.x+=(HL.bed.position.x-P.position.x)*Math.min(1,dt*2);P.position.z+=(HL.bed.position.z-P.position.z)*Math.min(1,dt*2);P.rotation.set(-Math.PI/2,0,Math.PI/2);}
+      else{const u=(k-.35)/.65;[HL.bed,P,HL.doc.g,HL.nur.g].forEach(o=>{const dx=HL.x-o.position.x,dz=HL.z-o.position.z,dd=Math.hypot(dx,dz);if(dd>.05){const sp=Math.min(dd,dt*1.1);o.position.x+=dx/dd*sp;o.position.z+=dz/dd*sp;}});[HL.doc,HL.nur].forEach(H=>{H.ph=(H.ph||0)+dt*3.2;hPose(H,'walk',H.ph,dt);H.g.rotation.y=Math.atan2(HL.x-H.g.position.x,HL.z-H.g.position.z);});P.position.y=HL.bed.position.y+.95;}
       if(k>=1){[HL.bed,P,HL.doc.g,HL.nur.g].forEach(o=>o.visible=false);HL.home=true;HL.tgt=[HOSP.pad.x,HOSP.pad.z];HL.ph='pad2';HL.t=0;HL.btn=0;HL.beacon.visible=true;HL.beacon.position.set(HOSP.pad.x,HOSP.roof,HOSP.pad.z);HL.col=0;if(HL.colUI)HL.colUI();say('Iedereen zit erin! Duw de hendel omhoog en vlieg snel terug naar het ziekenhuis.');dmsg('Hendel omhoog!',2000);}}
     else if(HL.ph==='home'){HL.rpm=Math.max(0,HL.rpm-dt*.4);if(HL.t>7){HL.home=false;helCall();}}
     helPlace(dt);heliSnd(HL.rpm);
