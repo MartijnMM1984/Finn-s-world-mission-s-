@@ -449,7 +449,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.52</div>
+    <div id="ver">v11.53</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5501,7 +5501,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.52</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.53</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -7052,9 +7052,16 @@ function startCity(m){const MV={on:!!m.mapView,yaw:Math.PI*.25,pitch:.9,D:300,tx
     const dir=Math.random()<.5?1:-1,nb=Math.random()<.25,set=nb?['train/train-diesel-a','train/train-carriage-container-red','train/train-carriage-container-blue','train/train-carriage-tank','train/train-carriage-container-green']:['train/train-electric-double-a','train/train-electric-double-b','train/train-electric-double-b','train/train-electric-double-c'];
     const g=new T.Group();scene.add(g);let off=0;const TS=2.6;const VP=window.trnPart&&window.trnPart(T,'hfront',1);if(VP){window.__trnAlt=!window.__trnAlt;const st2=window.__trnAlt?['hfront','hwag','hwag','hfront']:['cfront','ccont','ccoal','cempty','ccont','ccoal'];st2.forEach((k,i)=>{const m=window.trnPart(T,k,1.35,1.3,1.25);const len=m.userData.len;m.position.z=-(off+len/2);if(i===st2.length-1&&k==='hfront')m.rotation.y=Math.PI;g.add(m);off+=len+.35;});}
     else set.forEach((nm,i)=>{const m=fwMesh(nm,0,NIGHT,TS);if(!m)return;fwGeo(nm);const bx=ASSETS.box[nm],len=(bx.max.z-bx.min.z)*TS;m.position.z=-(off+len/2);if(i===set.length-1&&!nb)m.rotation.y=Math.PI;g.add(m);off+=len+.25;});
+    if(WRLD&&TR_){/* in de grote stad rijdt de trein over het hele spoor, ook door de bochten */
+      const cars=g.children.slice().map(m=>({m,oc:-m.position.z,r0:m.rotation.y}));let sN=0,bd=1e9;for(let q=0;q<TR_.L;q+=6){const a=TR_.at(q),d=Math.hypot(a.x-px,a.z-pz);if(d<bd){bd=d;sN=q;}}
+      if(MV.on)sN=Math.random()*TR_.L;const tr={g,ring:true,cars,dir,s:sN-dir*(MV.on?0:150),len:off,v:15+Math.random()*4,honk:false,trav:0};trains.push(tr);ringPlace(tr);return;}
     g.rotation.y=L.ax==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI);trains.push({g,L,dir,u:dir>0?L.a-10:L.b+10,len:off,v:15+Math.random()*4,honk:false});}
+  function ringPlace(tr){tr.cars.forEach(c=>{const a=TR_.at(tr.s-tr.dir*c.oc);c.m.position.set(a.x,.47,a.z);c.m.rotation.set(0,Math.atan2(a.hx*tr.dir,a.hz*tr.dir)+c.r0,0);});const f=TR_.at(tr.s);tr.fx=f.x;tr.fz=f.z;}
   function stepTrains(dt,px,pz){if(!RAILS||TRN)return;trainT-=dt;if(trainT<=0&&trains.length<2){spawnTrain(px,pz);trainT=18+Math.random()*16;}
-    for(let i=trains.length-1;i>=0;i--){const tr=trains[i],L=tr.L;tr.u+=tr.dir*tr.v*dt;const y=.47;if(L.ax==='x')tr.g.position.set(tr.u,y,L.c);else tr.g.position.set(L.c,y,tr.u);
+    for(let i=trains.length-1;i>=0;i--){const tr=trains[i],L=tr.L;
+      if(tr.ring){tr.s+=tr.dir*tr.v*dt;tr.trav+=tr.v*dt;ringPlace(tr);const d=Math.hypot(tr.fx-px,tr.fz-pz);if(!tr.honk&&d<90){tr.honk=true;try{const h=hornStart('trein');setTimeout(()=>h&&h.stop(),700);}catch(e){}}
+        if(!MV.on&&tr.trav>450&&d>160){scene.remove(tr.g);trains.splice(i,1);}continue;}
+      tr.u+=tr.dir*tr.v*dt;const y=.47;if(L.ax==='x')tr.g.position.set(tr.u,y,L.c);else tr.g.position.set(L.c,y,tr.u);
       const d=Math.hypot(tr.g.position.x-px,tr.g.position.z-pz);if(!tr.honk&&d<90){tr.honk=true;try{const h=hornStart('trein');setTimeout(()=>h&&h.stop(),700);setTimeout(()=>{const h2=hornStart('trein');setTimeout(()=>h2&&h2.stop(),500);},850);}catch(e){}}
       if((tr.dir>0&&tr.u-tr.len>L.b+10)||(tr.dir<0&&tr.u+tr.len<L.a-10)){scene.remove(tr.g);trains.splice(i,1);}}}
   // grachtenpanden
@@ -8309,7 +8316,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   function stepCross(dt,tx,tz){
     XS.forEach(X=>{let cl=false;
       if(TRN&&TRAIN){const d=((X.s-TRAIN.s)%TR_.L+TR_.L)%TR_.L;cl=d<80||d>TR_.L-(TRAIN.len+9);}
-      else trains.forEach(tr=>{const L=tr.L;if((X.ax==='z'?'x':'z')!==L.ax||L.c!==X.rc)return;const cu=L.ax==='x'?X.cx:X.cz,ah=(cu-tr.u)*tr.dir;if(ah>-(tr.len+9)&&ah<80)cl=true;});
+      else trains.forEach(tr=>{if(tr.ring){if(X.s==null)return;const d=(((X.s-tr.s)*tr.dir)%TR_.L+TR_.L)%TR_.L;if(d<80||d>TR_.L-(tr.len+9))cl=true;return;}const L=tr.L;if((X.ax==='z'?'x':'z')!==L.ax||L.c!==X.rc)return;const cu=L.ax==='x'?X.cx:X.cz,ah=(cu-tr.u)*tr.dir;if(ah>-(tr.len+9)&&ah<80)cl=true;});
       X.closed=cl;const tg=cl?0:1.45;X.ang+=Math.max(-dt*1.1,Math.min(dt*1.1,tg-X.ang));X.arms.forEach(a=>{a.rotation.z=X.ang;});
       const fl=cl||X.ang<1.4,on=Math.floor(st.t*2.6)%2;X.lm.forEach((m2,i)=>{m2.emissiveIntensity=fl&&((i%2)===on)?3:0;});
       if(fl){X.bell-=dt;if(X.bell<=0){X.bell=.42;const dd=Math.hypot(X.cx-tx,X.cz-tz);if(dd<75)tone(1320,.11,'triangle',.07*(1-dd/80));}}});
