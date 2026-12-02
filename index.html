@@ -451,7 +451,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.59</div>
+    <div id="ver">v11.60</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5503,7 +5503,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.59</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.60</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -9433,7 +9433,13 @@ if(TRN){engSet(0);}else if(st.phase==='drive'){engStart('truck');engSet(st.v/LV.
     if(BOEFF&&CH.robber&&CH.rob){const R=CH.rob,[px,pz]=truckPose(),mx=(px+R.sp[0])/2,mz=(pz+R.sp[1])/2;cp=new T.Vector3(px-R.r[0]*9-st.hx*9,7,pz-R.r[1]*9-st.hz*9);cl=new T.Vector3(mx,2,mz);}
     if(truck.userData.ladMesh)truck.userData.ladMesh.visible=!lad.visible;if(HYD.fire&&!HYD.hose&&st.phase!=='drive'&&st.phase!=='train'){const [px,pz]=truckPose(),a=new T.Vector3(HYD.fire[0],.32,HYD.fire[1]),b=new T.Vector3(px-st.hx*3,.32,pz-st.hz*3),d=b.clone().sub(a),L2=d.length();const hp=[a.clone().setY(.5)];const nn=Math.max(8,Math.ceil(L2/.6));for(let i=1;i<=nn;i++){const q=new T.Vector3().lerpVectors(a,b,i/nn);q.y=gY(q.x,q.z)+.08;hp.push(q);}const hm=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hp,false,'centripetal'),nn*3,.08,6,false),STD('#f2c200',{roughness:.6}));scene.add(hm);HYD.hose=hm;}const k=1-Math.exp(-dt*3.5);st.camP.lerp(cp,k);st.camL.lerp(cl,k);
     if(st.look){if(!st.lookHold){st.lookT=(st.lookT||0)+dt;if(st.lookT>1.2)st.look*=Math.exp(-dt*1.6);if(Math.abs(st.look)<.005)st.look=0;}}
-    if(st.look){const ox=st.camP.x-st.camL.x,oz=st.camP.z-st.camL.z,c=Math.cos(st.look),s2=Math.sin(st.look);cam.position.set(st.camL.x+ox*c+oz*s2,st.camP.y,st.camL.z-ox*s2+oz*c);}else cam.position.copy(st.camP);cam.lookAt(st.camL);airCam(dt);
+    if(st.look){const ox=st.camP.x-st.camL.x,oz=st.camP.z-st.camL.z,c=Math.cos(st.look),s2=Math.sin(st.look);cam.position.set(st.camL.x+ox*c+oz*s2,st.camP.y,st.camL.z-ox*s2+oz*c);
+      /* rondkijken: niet door huizenblokken heen kijken, dan inzoomen op de auto en iets omhoog */
+      if(st.phase==='drive'&&!AR.on&&!MV.on&&!(TUN&&truck.position.y<-.5)){const [px,pz]=truckPose(),dx=cam.position.x-px,dz=cam.position.z-pz,d=Math.hypot(dx,dz);if(d>.5){const ux=dx/d,uz=dz/d,hw=RW/2+.8;
+        const onR=(x,z)=>Math.abs(x-Math.round(x/B)*B)<hw||Math.abs(z-Math.round(z/B)*B)<hw;let fr=d;for(let t=1;t<=d;t+=.5){if(!onR(px+ux*t,pz+uz*t)){fr=t;break;}}
+        const tg=fr<d?Math.max(5,fr-.8):d;st.lkD=st.lkD==null?tg:st.lkD+(tg-st.lkD)*Math.min(1,dt*(tg<st.lkD?10:3));const dd=Math.min(d,st.lkD),k=(d-dd)/d;
+        cam.position.set(px+ux*dd,cam.position.y+k*7.5,pz+uz*dd);st.lkV=(st.lkV||new T.Vector3()).copy(st.camL).lerp(new T.Vector3(px,1.3+truck.position.y,pz),Math.min(1,k*1.6));}}}
+    else{st.lkD=null;cam.position.copy(st.camP);}if(st.look&&st.lkD!=null&&st.lkV)cam.lookAt(st.lkV);else cam.lookAt(st.camL);airCam(dt);
     if(TUN&&TUN.lights){const inT=!MV.on&&TUN.cov(cam.position.x,cam.position.z)&&cam.position.y<-.8,tg=inT?.32:1;if(Math.abs(TUN.dim-tg)>.005){TUN.dim+=(tg-TUN.dim)*Math.min(1,dt*3);TUN.lights.forEach(([l,i0])=>{l.intensity=i0*TUN.dim;});}}
     // vuur
     flames.forEach((f,i)=>{if(!f.alive&&f.k>0&&f.dying)f.k=Math.max(0,f.k-dt*1.6);const fl2=1+Math.sin(t*14+f.ph)*.12;f.parts.forEach((p,j)=>{p.scale.set(f.k*(1+Math.sin(t*11+j+f.ph)*.08),f.k*fl2*(1+Math.sin(t*9+j*2)*.1),f.k);});f.g.visible=f.k>.01&&!ROAM.on;});
