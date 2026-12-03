@@ -61,7 +61,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
-        s.setUserAgentString(s.getUserAgentString() + " FinnWorldApp/1");
+        s.setUserAgentString(s.getUserAgentString() + " FinnWorldApp/" + appVersie());
         web.addJavascriptInterface(new Spraak(), "FinnTTS");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -98,6 +98,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (saved == null) web.loadUrl(URL); else web.restoreState(saved);
     }
 
+    String appVersie() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "1"; }
+    }
+
     void tryHideLogo() {
         if (!pageReady || !logoDone || logo == null || logo.getVisibility() != View.VISIBLE) return;
         logo.animate().alpha(0f).setDuration(450).withEndAction(() -> logo.setVisibility(View.GONE)).start();
@@ -124,6 +128,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     /** Brug voor de stem: het spel roept dit aan via een kleine vervanger van speechSynthesis. */
     class Spraak {
         @JavascriptInterface public boolean ok() { return ttsOk; }
+        @JavascriptInterface public String version() { return appVersie(); }
         @JavascriptInterface public void speak(String text, String lang, float rate, float pitch, String id) {
             if (tts == null || !ttsOk) { js("end", id); return; }
             try {
