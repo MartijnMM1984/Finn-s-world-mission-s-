@@ -140,11 +140,30 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+        if (web != null && web.canGoBack()) web.goBack(); else stopHelemaal();
     }
 
-    @Override protected void onPause() { super.onPause(); if (tts != null) tts.stop(); if (web != null) web.onPause(); }
-    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    /** Geluid en spel meteen stil zetten (muziek, motor, stem). */
+    void stil() {
+        if (tts != null) tts.stop();
+        if (web != null) { web.evaluateJavascript("window.__finnPause&&window.__finnPause()", null); web.onPause(); web.pauseTimers(); }
+    }
+
+    /** De app echt afsluiten: weg uit de lijst met recente apps en het proces stoppen. */
+    void stopHelemaal() {
+        stil();
+        finishAndRemoveTask();
+    }
+
+    @Override protected void onPause() { super.onPause(); stil(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) { web.onResume(); web.resumeTimers(); } }
+    // Verlaat je de app (thuisknop, andere app, scherm uit), dan sluit hij helemaal af.
+    @Override protected void onStop() { super.onStop(); if (!isChangingConfigurations() && !isFinishing()) stopHelemaal(); }
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }
-    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (web != null) web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        if (web != null) { web.stopLoading(); web.destroy(); web = null; }
+        super.onDestroy();
+        if (isFinishing()) android.os.Process.killProcess(android.os.Process.myPid());
+    }
 }
