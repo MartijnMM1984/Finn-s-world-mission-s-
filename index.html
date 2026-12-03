@@ -457,7 +457,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.81</div>
+    <div id="ver">v11.82 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -4679,7 +4679,7 @@ async function initAssets(){if(ASSETS)return ASSETS;try{if(!window.THREE||typeof
   await Promise.all(Object.keys(FWA_HDR.ch).map(n=>new Promise(r=>{const [o,l]=FWA_HDR.ch[n];try{L.parse(buf.slice(o,o+l),'',g=>{chars[n]=g;r();},()=>r());}catch(e){r();}})));
   if(imgs.chr){const t=new THREE.Texture(imgs.chr);t.needsUpdate=true;t.encoding=THREE.sRGBEncoding;t.flipY=false;const cm=new THREE.MeshStandardMaterial({map:t,roughness:.8,metalness:0});
     Object.values(chars).forEach(g=>g.scene.traverse(o=>{if(o.isMesh){o.material=o.isSkinnedMesh?Object.assign(cm.clone(),{skinning:true}):cm;}}));}
-  ASSETS={ok:true,buf,imgs,chars,geo:{},mat:{},box:{}};const vv=document.getElementById('ver');if(vv)vv.textContent+=' · 3D '+Object.keys(chars).length;return ASSETS;}catch(e){console.warn('assets',e);return null;}}
+  ASSETS={ok:true,buf,imgs,chars,geo:{},mat:{},box:{}};return ASSETS;}catch(e){console.warn('assets',e);return null;}}
 function fwGeo(name){const A=ASSETS;if(A.geo[name])return A.geo[name];const T=THREE,m=FWA_HDR.m[name];if(!m)return null;
   const q=new Uint16Array(A.buf,m.p,m.v*3),pos=new Float32Array(m.v*3);for(let i=0;i<m.v;i++)for(let k=0;k<3;k++)pos[i*3+k]=m.mn[k]+q[i*3+k]/65535*m.sc[k];
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(A.buf,m.n,m.v*3),3,true));
@@ -5529,7 +5529,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.81</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.82 beta</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
