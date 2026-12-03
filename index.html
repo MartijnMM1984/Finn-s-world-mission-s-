@@ -456,7 +456,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.76</div>
+    <div id="ver">v11.77</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5519,7 +5519,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.76</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.77</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -9478,7 +9478,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       for(let i=0;i<nI;i++){const it=rwsItem(pool[i]);const [x,z]=P(i*2.6,(i%2?.6:-.5));it.g.position.set(x,.27,z);it.g.rotation.y=yaw+Math.random()*2;rwsAdd(it.g);WI.items.push(it);}}
     else{const src=traffic.filter(c=>!c.ev&&(c.len||4.4)<5&&c.g&&!c.g.userData.opel);
       for(let i=0;i<2;i++){let c=null;if(src.length){c=src[Math.floor(Math.random()*src.length)].g.clone();}else{c=build(()=>K.sedan(i?'#2f7ff0':'#e63b2e'));}
-        const [x,z]=P(i?5.6:.8,i?-.5:.4);c.position.set(x,.27,z);c.rotation.set(0,yaw+(i?2.4:.6),i?0:.03);c.visible=true;rwsAdd(c);WI.cars.push(c);}
+        const [x,z]=P(i?5.6:.8,i?-.5:.4);c.position.set(x,.27,z);c.rotation.set(0,yaw+(i?-.5:.6),i?0:.03);c.visible=true;rwsAdd(c);WI.cars.push(c);}
       [0,1].forEach(i=>{const H=human({top:rnd(['#2f7bff','#3fc36b','#9b5de5','#e63b2e']),pants:'#3b4252',skin:rnd(['#f0c39b','#c98f63','#8d5a3b']),hair:'#3a2a1a',brow:'#3a2a1a',hairStyle:rnd(['short','long']),shoes:'#222'});const [x,z]=P(2+i*1.4,RW_SIDE);H.g.position.set(x,.26,z);H.g.rotation.y=Math.atan2(-r[0],-r[1]);H.ph=Math.random()*6;rwsAdd(H.g);(WI.ppl=WI.ppl||[]).push(H);});}
     WI.m=m;WI.h=h;WI.r=r;WI.yaw=yaw;WI.L0=L0;WI.site=[m[0]-h[0]*10,m[1]-h[1]*10];WI.st='call';WI.ph=null;
     [0,.17,.34,.62,.79].forEach((dl,i)=>tone(i<3?1250:990,.1,'square',.06,dl));
@@ -9491,7 +9491,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   function rwsStop(){WI.st='work';WI.ph='board';WI.pt=0;WI.hintT=0;st.hold=99;st.v=0;
     const lo=st.lo||LI,dl=lo-LI,outer=lo>(LI+LA)/2;if(Math.abs(dl)>.05){WI.obj.forEach(o=>{if((WI.ppl||[]).some(P=>P.g===o))return;o.position.x+=WI.r[0]*dl;o.position.z+=WI.r[1]*dl;});WI.L0=[WI.L0[0]+WI.r[0]*dl,WI.L0[1]+WI.r[1]*dl];}
     // rechterstrook: verkeer gaat links langs (pijl links); linkerstrook: verkeer gaat rechts langs (pijl rechts). De werkman loopt aan de veilige kant.
-    WI.need=outer?1:0;WI.side=outer?1:-1;const dir=outer?'links':'rechts';
+    WI.need=outer?1:0;WI.side=outer?1:-1;WI.lo=lo;const dir=outer?'links':'rechts';
     say(WI.kind==='rommel'?'Stop! Daar ligt het. Zet je pijlbord omhoog en kies de pijl naar '+dir+', dan rijdt het verkeer er '+dir+' langs!':'Stop hier! Zet je pijlbord omhoog. Kies het rode kruis, of de pijl naar '+dir+'. Dan weet iedereen dat ze er '+dir+' langs moeten.');rwsPulse('rwsUp');}
   function rwsTap(cx0,cy0){if(WI.st!=='work')return false;if(WI.ph!=='pick')return true;const r0=cvs.getBoundingClientRect();ndc.set((cx0-r0.left)/r0.width*2-1,-(cy0-r0.top)/r0.height*2+1);ray.setFromCamera(ndc,cam);
     const left=WI.items.filter(it=>it.state==='road'),hit=ray.intersectObjects(left.map(it=>it.hit),false)[0];if(!hit)return true;const it=left.find(q=>q.hit===hit.object);if(!it)return true;
@@ -9541,15 +9541,28 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       if(R&&R.up<.05){if(!WI.away){WI.away=1;WI.pt=0;}}
       if(WI.away){const u=Math.min(1,WI.pt/1.2);WI.cones.forEach((c,i)=>{c.position.y=u*u*10;c.rotation.y+=dt*6;});if(H)H.g.visible=u<.5;if(u>=1){WI.away=0;rwsFinish();}return;}
       if(WI.hintT>12){WI.hintT=0;rwsPulse('rwsUp');say('Tik op de knop met het bord om het pijlbord omlaag te doen.');}}}
-  function rwsTowStart(){const h=WI.h,r=WI.r,[cx,cz]=[WI.cars[0].position.x,WI.cars[0].position.z];let tw=null;try{tw=K.vpVeh?build(()=>K.vpVeh(null,'tow',5.2)):null;}catch(e){tw=null;}if(!tw||!tw.children.length)tw=build(K.MK[2]);
-    const m=WI.m,aC=(cx-m[0])*h[0]+(cz-m[1])*h[1],s0=[m[0]+h[0]*48-r[0]*LI,m[1]+h[1]*48-r[1]*LI],stop=[m[0]+h[0]*(aC+3.2)-r[0]*LI,m[1]+h[1]*(aC+3.2)-r[1]*LI];tw.position.set(s0[0],.27,s0[1]);tw.rotation.y=Math.atan2(-h[0],-h[1]);rwsAdd(tw);WI.tow={g:tw,s:'in',t:0,s0,stop};}
-  function rwsTowTick(dt){const W=WI.tow;if(!W)return;W.t+=dt;const g=W.g,h=WI.h;
-    if(W.s==='in'){const dx=W.stop[0]-g.position.x,dz=W.stop[1]-g.position.z,dd=Math.hypot(dx,dz),sp=Math.min(9,1+dd*.6);if(dd<.15){W.s='load';W.t=0;W.c0=WI.cars[0].position.clone();W.r0=WI.cars[0].rotation.y;tone(240,.5,'sawtooth',.04);}else{g.position.x+=dx/dd*sp*dt;g.position.z+=dz/dd*sp*dt;}return;}
-    if(W.s==='load'){const u=Math.min(1,W.t/2.4),e=u*u*(3-2*u),c=WI.cars[0];const tgt=new T.Vector3(0,1.25,-2.1);g.updateMatrixWorld(true);g.localToWorld(tgt);c.position.lerpVectors(W.c0,tgt,e);c.position.y=W.c0.y+(tgt.y-W.c0.y)*e+Math.sin(u*Math.PI)*.8;c.rotation.y=W.r0+(g.rotation.y-W.r0)*e;c.scale.setScalar(1-.15*e);
-      if(u>=1){g.attach(c);W.s='go';W.t=0;say('De kapotte auto staat op de takelwagen. Daar gaat hij!');}return;}
-    if(W.s==='go'){const sp=Math.min(9,W.t*3);g.position.x-=h[0]*sp*dt;g.position.z-=h[1]*sp*dt;const c2=WI.cars[1];if(c2&&W.t>1.2){c2.rotation.y+=((WI.yaw)-c2.rotation.y)*Math.min(1,dt*2);c2.position.x+=h[0]*Math.min(8,(W.t-1.2)*3)*dt;c2.position.z+=h[1]*Math.min(8,(W.t-1.2)*3)*dt;}
-      (WI.ppl||[]).forEach(P=>{P.g.visible=W.t<2.5;});
-      if(W.t>6){g.visible=false;if(c2)c2.visible=false;WI.ph='down';WI.pt=0;WI.hintT=0;rwsPulse('rwsUp');say('De weg is weer vrij! Zet nu het pijlbord omlaag, dan halen we de pionnen weg.');}}}
+  /* takelwagen: komt van achteren over de vrije strook, voegt in voor de kapotte auto, rijdt achteruit,
+     tilt de voorkant van de auto op (wielliftsysteem) en sleept hem weg. De tweede auto rijdt eerst zelf weg. */
+  function rwsTowStart(){const h=WI.h,r=WI.r,m=WI.m,c=WI.cars[0];let tw=null;try{tw=K.vpVeh?build(()=>K.vpVeh(null,'tow',5.2)):null;}catch(e){tw=null;}if(!tw||!tw.children.length)tw=build(K.MK[2]);
+    const AL=(x,z)=>(x-m[0])*h[0]+(z-m[1])*h[1],LT=(x,z)=>(x-m[0])*r[0]+(z-m[1])*r[1];
+    const lo=WI.lo||LI,lp=lo>(LI+LA)/2?LI:LA,aA=AL(c.position.x,c.position.z),cf=[Math.sin(c.rotation.y),Math.cos(c.rotation.y)],aF=aA+(cf[0]*h[0]+cf[1]*h[1])*2.2;
+    const [px,pz]=truckPose(),aT=AL(px,pz);tw.userData.a=aT-50;tw.position.set(m[0]+h[0]*(aT-50)+r[0]*lp,.27,m[1]+h[1]*(aT-50)+r[1]*lp);tw.rotation.y=WI.yaw;rwsAdd(tw);
+    const c2=WI.cars[1];WI.tow={g:tw,s:'in',t:0,lo,lp,aA,aF,a:aT-50,aStop:aA+14,c2:c2?{g:c2,v:0,t:0}:null};}
+  function rwsTowTick(dt){const W=WI.tow;if(!W)return;W.t+=dt;const g=W.g,h=WI.h,r=WI.r,m=WI.m;
+    const P=(a,l)=>[m[0]+h[0]*a+r[0]*l,m[1]+h[1]*a+r[1]*l],ss=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);};
+    // tweede auto: draait recht en rijdt weg
+    const C2=W.c2;if(C2&&C2.g.visible){C2.t+=dt;if(C2.t>.8){C2.v=Math.min(7,C2.v+dt*3);const y=C2.g.rotation.y,dy=Math.atan2(Math.sin(WI.yaw-y),Math.cos(WI.yaw-y));C2.g.rotation.y+=dy*Math.min(1,dt*1.6*Math.min(1,C2.v/3));C2.g.position.x+=Math.sin(C2.g.rotation.y)*C2.v*dt;C2.g.position.z+=Math.cos(C2.g.rotation.y)*C2.v*dt;if(C2.t>9)C2.g.visible=false;}}
+    if(W.s==='in'){const rem=W.aStop-W.a,sp=Math.max(1.2,Math.min(9,rem*.7));W.a=Math.min(W.aStop,W.a+sp*dt);const k=ss((W.a-(W.aA+4))/9),k2=ss((W.a-(W.aA+4)+.5)/9),lat=W.lp+(W.lo-W.lp)*k,dl=(W.lo-W.lp)*(k2-k)/.5;
+      const [x,z]=P(W.a,lat);g.position.set(x,.27,z);const dx=h[0]+r[0]*dl,dz=h[1]+r[1]*dl;g.rotation.y=Math.atan2(dx,dz);
+      if(W.a>=W.aStop-.01){W.s='rev';W.t=0;tone(1400,.15,'square',.05);tone(1400,.15,'square',.05,.4);}return;}
+    if(W.s==='rev'){const tgt=W.aF+2.6+.35;W.a=Math.max(tgt,W.a-1.6*dt);const [x,z]=P(W.a,W.lo);g.position.set(x,.27,z);g.rotation.y+=(WI.yaw-g.rotation.y)*Math.min(1,dt*3);if(Math.floor(W.t*2.5)!==Math.floor((W.t-dt)*2.5))tone(1400,.12,'square',.04);
+      if(W.a<=tgt+.01){W.s='hook';W.t=0;const c=WI.cars[0];c.rotation.order='YXZ';W.c0=c.position.clone();W.y0=c.rotation.y;tone(200,1.6,'sawtooth',.035);say('De takelwagen haakt de kapotte auto vast.');}return;}
+    if(W.s==='hook'){const u=ss(W.t/2.6),c=WI.cars[0];const [hx,hz]=P(W.a-2.6-2.0,W.lo),dy=Math.atan2(Math.sin(WI.yaw-W.y0),Math.cos(WI.yaw-W.y0));
+      c.position.set(W.c0.x+(hx-W.c0.x)*u,W.c0.y+.32*u,W.c0.z+(hz-W.c0.z)*u);c.rotation.set(-.13*u,W.y0+dy*u,0);
+      if(W.t>=2.7){g.attach(c);W.s='go';W.t=0;W.v=0;say('Vastgehaakt! Daar gaat de kapotte auto naar de garage.');}return;}
+    if(W.s==='go'){W.v=Math.min(7,W.v+dt*2.2);W.a+=W.v*dt;const [x,z]=P(W.a,W.lo);g.position.set(x,.27,z);
+      if(W.t>2.5)(WI.ppl||[]).forEach(Q=>{Q.g.visible=false;});
+      if(W.t>7.5){g.visible=false;if(C2)C2.g.visible=false;W.s='gone';WI.ph='down';WI.pt=0;WI.hintT=0;rwsPulse('rwsUp');say('De weg is weer vrij! Zet nu het pijlbord omlaag, dan halen we de pionnen weg.');}}}
   function taxiCall(){const n=nodes[st.ni];if(!n||n.end)return false;let gx=n.gx,gz=n.gz,d=st.d;for(let i=0;i<2+Math.floor(Math.random()*2);i++){const o=[d,LEFT(d),RIGHT(d)].filter(q=>okMv(gx,gz,q,d));if(!o.length)break;d=o[Math.floor(Math.random()*o.length)];gx+=DV[d][0];gz+=DV[d][1];}
     const o=[d,LEFT(d),RIGHT(d)].filter(q=>okMv(gx,gz,q,d)&&!(TUN&&TUN.seg(gx,gz,q)));if(!o.length)return false;d=o[Math.floor(Math.random()*o.length)];
     const r=rv(d),m=[(gx+DV[d][0]*.5)*B,(gz+DV[d][1]*.5)*B],sp=[m[0]+r[0]*(RW/2+1.8),m[1]+r[1]*(RW/2+1.8)];const np=S.level==='beginner'?1:Math.random()<.5?2:1;TX.ppl=[];
