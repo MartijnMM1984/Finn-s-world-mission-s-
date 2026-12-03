@@ -455,7 +455,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.73</div>
+    <div id="ver">v11.74</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5518,7 +5518,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.73</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.74</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6403,7 +6403,7 @@ function charHuman(o){o=o||{};const T=THREE;const F=['female-a','female-b','fema
 let QL=null;function qlib(){if(QL===null){try{QL=mkQLib(THREE,JSON.parse(document.getElementById('qData').textContent),JSON.parse(document.getElementById('copData').textContent));}catch(e){console.warn(e);QL=false;}}return QL;}
 const Q_M=['m_Casual','m_Casual2','m_Beach','m_Suit','m_Worker','m_Farmer','m_Adventurer','m_Punk'],Q_F=['f_Casual','f_Formal','f_Suit','f_Punk','f_Adventurer','f_Worker'];
 function qHuman(o){const L=qlib();if(!L)return null;const fem=o.female!=null?o.female:(o.hairStyle==='long'||o.hairStyle==='bun'||o.hairStyle==='pig'||o.hairStyle==='ponytail');
-  const key=o.role==='cop'?'cop':o.role==='boef'&&L.keys.indexOf('b_Boef')>=0?'b_Boef':o.mom?'a_Mom':o.nurse?'f_Casual':(fem?Q_F:Q_M)[Math.floor(Math.random()*(fem?Q_F:Q_M).length)];const C=L.make(key,{tex:['a','b','c'][Math.floor(Math.random()*3)],alias:o.alias||(o.role==='boef'?{'holding-both':'HandsUp'}:null)||(o.mom?{crouch:'Clapping','pick-up':'Clapping','emote-yes':'Idle_Neutral'}:null)});const T=THREE,g=C.g;
+  const key=o.key&&L.keys.indexOf(o.key)>=0?o.key:o.role==='cop'?'cop':o.role==='boef'&&L.keys.indexOf('b_Boef')>=0?'b_Boef':o.mom?'a_Mom':o.nurse?'f_Casual':(fem?Q_F:Q_M)[Math.floor(Math.random()*(fem?Q_F:Q_M).length)];const C=L.make(key,{tex:['a','b','c'][Math.floor(Math.random()*3)],alias:o.alias||(o.role==='boef'?{'holding-both':'HandsUp'}:null)||(o.mom?{crouch:'Clapping','pick-up':'Clapping','emote-yes':'Idle_Neutral'}:null)});const T=THREE,g=C.g;
   const d=()=>{const x=new T.Object3D();x.visible=false;g.add(x);return x;};const arm=()=>({sh:d(),el:d(),hn:C.AR.hn});
   const H=Object.assign(C,{hips:d(),torso:d(),head:d(),L:{th:d(),kn:d()},R:{th:d(),kn:d()},AL:arm(),AR:arm(),ch:false,ph:Math.random()*6,base:.92});H.legs=[H.L.th,H.R.th];H.arms=[H.AL.sh,H.AR.sh];g.userData.h=H;return H;}
 function human(o){if((o&&o.old)||!ASSETS||!ASSETS.ok)return humanOld(o);if(!(o&&(o.child||o.keep))){const H=qHuman(o||{});if(H)return H;}return charHuman(o);}
@@ -8045,10 +8045,10 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const key=c.ax==='z'?c.line+','+k0:k0+','+c.line,L=TL.get(key);if(!L||dist<-.2||dist>14)return null;const sg=yieldK.has(key)?'r':tlState(L,c.ax);
     if(sg==='r'||(sg==='a'&&dist>2.5))return dist;return null;}
   function stepTraffic(dt){const [tx,tz]=truckPose();stepTrains(dt,tx,tz);cityClouds.follow(tx,tz,dt);if(nSky)nSky.follow(tx,tz);if(lampLights.length){st.lampT=(st.lampT||0)-dt;if(st.lampT<=0){st.lampT=.35;const fx=tx+st.hx*8,fz=tz+st.hz*8;lampPts.map(q=>[q,(q[0]-fx)**2+(q[1]-fz)**2]).sort((a,b)=>a[1]-b[1]).slice(0,lampLights.length).forEach(([q],i)=>lampLights[i].position.set(q[0],4.7,q[1]));}}skyC.upd(dt,st.t,tx,tz);if(st.honk>0)st.honk-=dt;
-    traffic.forEach(c=>{if(tkClosed){const [qx,qz]=carPos(c);if(Math.hypot(qx-endP.x,qz-endP.z)<55||!c.g.visible){respawn(c);return;}}let want=c.v,pBlk=false;const [x,z]=carPos(c),[hx,hz]=carHead(c);if(HELF&&HL.site&&!c.ev&&Math.hypot(x-HL.site[0],z-HL.site[1])<26){respawn(c);return;}if(RWSF&&WI.site&&!c.ev&&Math.hypot(x-WI.site[0],z-WI.site[1])<WI.rad){respawn(c);return;}
+    traffic.forEach(c=>{if(tkClosed){const [qx,qz]=carPos(c);if(Math.hypot(qx-endP.x,qz-endP.z)<55||!c.g.visible){respawn(c);return;}}let want=c.v,pBlk=false;const [x,z]=carPos(c),[hx,hz]=carHead(c);if(HELF&&HL.site&&!c.ev&&Math.hypot(x-HL.site[0],z-HL.site[1])<26){respawn(c);return;}
       const near=(ox,oz,r)=>{const dx=ox-x,dz=oz-z,f=dx*hx+dz*hz,s=Math.abs(dx*hz-dz*hx);return f>0&&f<r&&s<2.6;};
       {const rx=x-tx,rz=z-tz,ahead=rx*st.hx+rz*st.hz,lat=Math.abs(rx*st.hz-rz*st.hx),same=hx*st.hx+hz*st.hz;let offT=0;const HR=st.honk>0?24:0,EMG=lstate.S||lstate.Z||st.sirT>0;
-        const myL=(st.lo||LI)>(LI+LA)/2?1:0;if(EMG&&same>.7&&ahead>-5&&ahead<34+HR&&lat<RW/2+2&&c.lane===myL){offT=c.lane?LI-LA:LA-LI;if(ahead<14)want=Math.min(want,c.v*.6);}
+        const myL=(st.lo||LI)>(LI+LA)/2?1:0;if(RWSF&&WI.st==='work'&&same>.7&&ahead>-60&&ahead<40&&lat<RW/2+2&&c.lane===myL){offT=c.lane?LI-LA:LA-LI;if(ahead<-6&&Math.abs(c.off||0)<1.2)want=Math.min(want,c.v*.5);}else if(EMG&&same>.7&&ahead>-5&&ahead<34+HR&&lat<RW/2+2&&c.lane===myL){offT=c.lane?LI-LA:LA-LI;if(ahead<14)want=Math.min(want,c.v*.6);}
         else if(EMG&&same<-.7&&ahead>-4&&ahead<36&&lat<RW+2&&!c.lane){offT=LA-LI;want=Math.min(want,4);}
         else if(Math.abs(same)<.3){const d=rx*st.hz-rz*st.hx,toward=d*(hx*st.hz-hz*st.hx)<0,ad=Math.abs(d);
           const TLh=(truck.userData.kenney?3.6:2.6)*VS;if(toward&&ahead>-TLh-3&&ahead<45){if(ad>RW/2+.5&&ad<34)want=Math.min(want,Math.max(0,(ad-RW/2-2)*.9));else if(ad<=RW/2+.5)want=Math.max(want,c.v*1.3);}}
@@ -9465,14 +9465,21 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   function rwsFlip(){const m=WI.m;WI.obj.forEach(o=>{o.position.x=2*m[0]-o.position.x;o.position.z=2*m[1]-o.position.z;o.rotation.y+=Math.PI;});const d=(DV.indexOf(WI.h)+2)%4;WI.h=DV[d];WI.r=rv(d);WI.yaw+=Math.PI;WI.L0=[m[0]+WI.r[0]*LI,m[1]+WI.r[1]*LI];WI.site=[m[0]-WI.h[0]*10,m[1]-WI.h[1]*10];}
   function rwsArrive(D){if(D.k==='rws'&&WI.st==='call'){WI.st='near';return true;}return false;}
   function rwsStop(){WI.st='work';WI.ph='board';WI.pt=0;WI.hintT=0;st.hold=99;st.v=0;
-    say(WI.kind==='rommel'?'Stop! Daar ligt het. Zet eerst je pijlbord omhoog met de knop, dan ziet het verkeer je!':'Stop hier! Zet je pijlbord omhoog en kies het rode kruis. Dan weet iedereen dat de weg dicht is!');rwsPulse('rwsUp');}
+    const lo=st.lo||LI,dl=lo-LI,outer=lo>(LI+LA)/2;if(Math.abs(dl)>.05){WI.obj.forEach(o=>{if((WI.ppl||[]).some(P=>P.g===o))return;o.position.x+=WI.r[0]*dl;o.position.z+=WI.r[1]*dl;});WI.L0=[WI.L0[0]+WI.r[0]*dl,WI.L0[1]+WI.r[1]*dl];}
+    // rechterstrook: verkeer gaat links langs (pijl links); linkerstrook: verkeer gaat rechts langs (pijl rechts). De werkman loopt aan de veilige kant.
+    WI.need=outer?1:0;WI.side=outer?1:-1;const dir=outer?'links':'rechts';
+    say(WI.kind==='rommel'?'Stop! Daar ligt het. Zet je pijlbord omhoog en kies de pijl naar '+dir+', dan rijdt het verkeer er '+dir+' langs!':'Stop hier! Zet je pijlbord omhoog. Kies het rode kruis, of de pijl naar '+dir+'. Dan weet iedereen dat ze er '+dir+' langs moeten.');rwsPulse('rwsUp');}
   function rwsTap(cx0,cy0){if(WI.st!=='work')return false;if(WI.ph!=='pick')return true;const r0=cvs.getBoundingClientRect();ndc.set((cx0-r0.left)/r0.width*2-1,-(cy0-r0.top)/r0.height*2+1);ray.setFromCamera(ndc,cam);
     const left=WI.items.filter(it=>it.state==='road'),hit=ray.intersectObjects(left.map(it=>it.hit),false)[0];if(!hit)return true;const it=left.find(q=>q.hit===hit.object);if(!it)return true;
-    if(WI.job){tone(300,.08,'triangle',.05);return true;}it.state='go';it.ring.visible=false;WI.job={it,s:'go',t:0};tone(880,.08,'sine',.08);return true;}
-  function rwsMan(){const H=human({top:'#ff7a12',pants:'#2b3240',skin:rnd(['#f0c39b','#c98f63','#8d5a3b']),hair:'#5a3a1a',brow:'#3a2a1a',hairStyle:'short',shoes:'#222',keep:true});const [px,pz]=truckPose();
-    H.g.position.set(px+WI.r[0]*1.3+WI.h[0]*.6,.26,pz+WI.r[1]*1.3+WI.h[1]*.6);H.g.rotation.y=WI.yaw;H.ph=0;rwsAdd(H.g);return H;}
+    if(WI.job){tone(300,.08,'triangle',.05);return true;}it.state='go';it.ring.visible=false;WI.job={it,s:'go',t:0,wp:rwsPath(it,true)};tone(880,.08,'sine',.08);return true;}
+  function rwsMan(){const H=human({key:'m_Worker',female:false});const [px,pz]=truckPose(),sd=WI.side;
+    H.g.position.set(px+WI.r[0]*1.4*sd+WI.h[0]*.6,.26,pz+WI.r[1]*1.4*sd+WI.h[1]*.6);H.g.rotation.y=WI.yaw;H.ph=0;rwsAdd(H.g);return H;}
+  // looproute langs de kant van de rijstrook, zodat de werkman niet door de spullen loopt
+  function rwsPath(it,go){const [px,pz]=truckPose(),h=WI.h,r=WI.r,sd=WI.side,ip=it.g.position,aI=(ip.x-px)*h[0]+(ip.z-pz)*h[1],lI=(ip.x-px)*r[0]+(ip.z-pz)*r[1];
+    const C=(a,l)=>[px+h[0]*a+r[0]*l,pz+h[1]*a+r[1]*l],lane=sd*2.3,near=lI+sd*1.25;
+    return go?[C(1.5,lane),C(aI,lane),C(aI,near)]:[C(aI,lane),C(-1.2,lane),C(-3.2,sd*1.35)];}
   function rwsWalk(H,tx,tz,dt,sp){const dx=tx-H.g.position.x,dz=tz-H.g.position.z,dd=Math.hypot(dx,dz);if(dd<.12)return true;const s=Math.min(dd,sp*dt);H.g.position.x+=dx/dd*s;H.g.position.z+=dz/dd*s;H.g.rotation.y=Math.atan2(dx,dz);return false;}
-  function rwsCones(){const [px,pz]=truckPose(),h=WI.h,r=WI.r;WI.cones=[];for(let i=0;i<5;i++){const c=rwsCone();const a=4.2+i*3.2,l=-1.5+i*.8;c.userData.p=[px-h[0]*a+r[0]*l,pz-h[1]*a+r[1]*l];c.userData.dl=i*.35;c.position.set(c.userData.p[0],9,c.userData.p[1]);c.visible=false;rwsAdd(c);WI.cones.push(c);}}
+  function rwsCones(){const [px,pz]=truckPose(),h=WI.h,r=WI.r;WI.cones=[];for(let i=0;i<5;i++){const c=rwsCone();const a=4.2+i*3.2,l=(-1.5+i*.8)*WI.side;c.userData.p=[px-h[0]*a+r[0]*l,pz-h[1]*a+r[1]*l];c.userData.dl=i*.35;c.position.set(c.userData.p[0],9,c.userData.p[1]);c.visible=false;rwsAdd(c);WI.cones.push(c);}}
   function rwsFinish(){const prize=WI.kind==='rommel'?3:4;S.coins+=prize;save();coinUI();st.done+=prize;$('dcoins').textContent=st.done;sfx.win();
     say(WI.kind==='rommel'?'Goed gedaan, weginspecteur Finn! De weg is weer schoon en veilig.':'Goed gedaan, weginspecteur Finn! Iedereen is veilig en de weg is weer open.');dmsg('De weg is weer veilig!',2000);
     WI.obj.forEach(o=>{if(o.parent)o.parent.remove(o);});WI.obj=[];WI.items=[];WI.cones=[];WI.cars=[];WI.ppl=[];WI.man=null;WI.job=null;WI.tow=null;WI.site=null;WI.st='idle';WI.ph=null;WI.t=0;WI.wait=10+Math.random()*8;
@@ -9487,9 +9494,9 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
         if(lat<4&&al<=11&&al>-2&&DV[st.d]===WI.h)rwsStop();
         else if(lat>=4||al<-20){if(!NAV.on&&!NAV.pend){NAV.pend={k:'rws',ic:'⚠️',col:'#ffb300',x:WI.L0[0],z:WI.L0[1],gx:Math.round(WI.m[0]/B-WI.h[0]*.5),gz:Math.round(WI.m[1]/B-WI.h[1]*.5),d:DV.indexOf(WI.h),arr:''};WI.st='call';}}}return;}
     if(WI.st!=='work')return;st.hold=99;st.v=0;WI.pt+=dt;WI.hintT+=dt;
-    if(WI.ph==='board'){const okM=WI.kind==='rommel'||R.mode<=2;if(R&&R.up>.95&&okM){WI.ph='cones';WI.pt=0;rwsPulse(null);lstate.Z=true;lightsUI();rwsCones();say(WI.kind==='rommel'?'Goed zo! Kijk, de pionnen komen achter de auto.':'Prima! Nu zetten we de weg af met pionnen.');return;}
-      if(R&&R.up>.95&&!okM&&WI.hintT>2){WI.hintT=-6;rwsPulse('rwsImg');say('Tik op de knop met het plaatje, tot je het rode kruis of een pijl ziet.');}
-      else if(WI.hintT>12){WI.hintT=0;rwsPulse(R&&R.tgt>.5?'rwsImg':'rwsUp');say(R&&R.tgt>.5?'Kies het rode kruis of een pijl met de knop eronder.':'Tik op de knop met het bord, dan klapt het pijlbord omhoog.');}return;}
+    if(WI.ph==='board'){const okM=R&&(R.mode===WI.need||(WI.kind==='ongeluk'&&R.mode===2));if(R&&R.up>.95&&okM){WI.ph='cones';WI.pt=0;rwsPulse(null);lstate.Z=true;lightsUI();rwsCones();say(WI.kind==='rommel'?'Goed zo! Kijk, de pionnen komen achter de auto.':'Prima! Nu zetten we de weg af met pionnen.');return;}
+      if(R&&R.up>.95&&!okM&&WI.hintT>2){WI.hintT=-6;rwsPulse('rwsImg');say('Tik op de knop met het plaatje, tot je de pijl naar '+(WI.need?'links':'rechts')+' ziet.');}
+      else if(WI.hintT>12){WI.hintT=0;rwsPulse(R&&R.tgt>.5?'rwsImg':'rwsUp');say(R&&R.tgt>.5?'Kies de pijl naar '+(WI.need?'links':'rechts')+' met de knop eronder.':'Tik op de knop met het bord, dan klapt het pijlbord omhoog.');}return;}
     if(WI.ph==='cones'){let all=true;WI.cones.forEach(c=>{const u=Math.min(1,Math.max(0,(WI.pt-c.userData.dl)/.45));if(u>0&&!c.visible){c.visible=true;tone(520+WI.cones.indexOf(c)*90,.07,'triangle',.07);}c.position.y=9*(1-u)*(1-u);if(u<1)all=false;});
       if(all&&WI.pt>2.4){WI.ph=WI.kind==='rommel'?'pick':'tow';WI.pt=0;WI.man=rwsMan();
         if(WI.kind==='rommel')say('Tik nu op de spullen op de weg. De weginspecteur raapt ze op en legt ze in de auto!');
@@ -9499,19 +9506,19 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       if(!J){if(H)hPose(H,'idle',H.ph,dt);if(WI.items.every(it=>it.state==='bed')){WI.ph='down';WI.pt=0;WI.hintT=0;rwsPulse('rwsUp');say('Alles is opgeruimd! Zet nu het pijlbord weer omlaag.');}
         else if(WI.hintT>14){WI.hintT=0;say('Tik op de spullen die nog op de weg liggen.');}return;}
       WI.hintT=0;const it=J.it,ip=it.g.position;
-      if(J.s==='go'){const dx=ip.x-H.g.position.x,dz=ip.z-H.g.position.z,dd=Math.hypot(dx,dz);if(dd>.95){rwsWalk(H,ip.x-dx/dd*.9,ip.z-dz/dd*.9,dt,3.4);hPose(H,'run',H.ph,dt);}else{J.s='lift';J.t=0;H.g.rotation.y=Math.atan2(dx,dz);}}
+      if(J.s==='go'){if(J.wp.length){if(rwsWalk(H,J.wp[0][0],J.wp[0][1],dt,3.2))J.wp.shift();hPose(H,'run',H.ph,dt);}else{J.s='lift';J.t=0;H.g.rotation.y=Math.atan2(ip.x-H.g.position.x,ip.z-H.g.position.z);}}
       else if(J.s==='lift'){J.t+=dt;hPose(H,'idle',H.ph,dt);if(J.t>.45){H.g.attach(it.g);it.g.position.set(0,1.75,.25);it.g.rotation.set(0,Math.PI/2,0);it.g.scale.setScalar(it.k==='matras'?.55:.8);J.s='back';tone(700,.08,'triangle',.07);}}
-      else if(J.s==='back'){const bx=px-WI.h[0]*3.1+WI.r[0]*.4,bz=pz-WI.h[1]*3.1+WI.r[1]*.4;hPose(H,'carry',H.ph,dt);if(rwsWalk(H,bx,bz,dt,2.8)){J.s='drop';J.t=0;H.g.rotation.y=WI.yaw;}}
-      else if(J.s==='drop'){J.t+=dt;hPose(H,'carry',0,dt);if(J.t>.4){truck.attach(it.g);const n=WI.items.filter(q=>q.state==='bed').length;it.g.position.set((n-1)*.45,1.0,-1.25+((n%2)?.25:-.2));it.g.rotation.set(0,n*.7,0);it.g.scale.setScalar(it.k==='matras'?.5:it.k==='tak'?.45:.62);it.state='bed';WI.job=null;sfx.pop();tone(990,.07,'sine',.07,.08);
+      else if(J.s==='back'){if(!J.wb)J.wb=rwsPath(it,false);hPose(H,'carry',H.ph,dt);if(J.wb.length){if(rwsWalk(H,J.wb[0][0],J.wb[0][1],dt,2.6))J.wb.shift();}else{J.s='drop';J.t=0;H.g.rotation.y=Math.atan2(-WI.r[0]*WI.side,-WI.r[1]*WI.side);}}
+      else if(J.s==='drop'){J.t+=dt;hPose(H,'carry',0,dt);if(J.t>.4){truck.attach(it.g);it.g.updateMatrixWorld(true);const n=WI.items.filter(q=>q.state==='bed').length;it.g.position.set((n-1)*.45,1.0,-1.25+((n%2)?.25:-.2));it.g.rotation.set(0,n*.7,0);it.g.scale.setScalar(it.k==='matras'?.5:it.k==='tak'?.45:.62);it.state='bed';WI.job=null;sfx.pop();tone(990,.07,'sine',.07,.08);
           const left=WI.items.filter(q=>q.state==='road').length;if(left)say(rnd(['Goed zo! Nog eentje.','Super! Tik op het volgende.','Netjes in de auto!']));}}
       return;}
     if(WI.ph==='tow'){if(H)hPose(H,'point',H.ph,dt);rwsTowTick(dt);return;}
-    if(WI.ph==='down'){if(H){const [px,pz]=truckPose();if(!rwsWalk(H,px+WI.r[0]*1.3+WI.h[0]*.6,pz+WI.r[1]*1.3+WI.h[1]*.6,dt,2.6))hPose(H,'walk',H.ph,dt);else{hPose(H,'idle',H.ph,dt);}}
+    if(WI.ph==='down'){if(H){const [px,pz]=truckPose();if(!rwsWalk(H,px+WI.r[0]*1.4*WI.side+WI.h[0]*.6,pz+WI.r[1]*1.4*WI.side+WI.h[1]*.6,dt,2.6))hPose(H,'walk',H.ph,dt);else{hPose(H,'idle',H.ph,dt);}}
       if(R&&R.up<.05){if(!WI.away){WI.away=1;WI.pt=0;}}
       if(WI.away){const u=Math.min(1,WI.pt/1.2);WI.cones.forEach((c,i)=>{c.position.y=u*u*10;c.rotation.y+=dt*6;});if(H)H.g.visible=u<.5;if(u>=1){WI.away=0;rwsFinish();}return;}
       if(WI.hintT>12){WI.hintT=0;rwsPulse('rwsUp');say('Tik op de knop met het bord om het pijlbord omlaag te doen.');}}}
   function rwsTowStart(){const h=WI.h,r=WI.r,[cx,cz]=[WI.cars[0].position.x,WI.cars[0].position.z];let tw=null;try{tw=K.vpVeh?build(()=>K.vpVeh(null,'tow',5.2)):null;}catch(e){tw=null;}if(!tw||!tw.children.length)tw=build(K.MK[2]);
-    const s0=[WI.L0[0]+h[0]*48-r[0]*2*LI,WI.L0[1]+h[1]*48-r[1]*2*LI],stop=[cx+h[0]*3.2-r[0]*(2*LI+.4),cz+h[1]*3.2-r[1]*(2*LI+.4)];tw.position.set(s0[0],.27,s0[1]);tw.rotation.y=Math.atan2(-h[0],-h[1]);rwsAdd(tw);WI.tow={g:tw,s:'in',t:0,s0,stop};}
+    const m=WI.m,aC=(cx-m[0])*h[0]+(cz-m[1])*h[1],s0=[m[0]+h[0]*48-r[0]*LI,m[1]+h[1]*48-r[1]*LI],stop=[m[0]+h[0]*(aC+3.2)-r[0]*LI,m[1]+h[1]*(aC+3.2)-r[1]*LI];tw.position.set(s0[0],.27,s0[1]);tw.rotation.y=Math.atan2(-h[0],-h[1]);rwsAdd(tw);WI.tow={g:tw,s:'in',t:0,s0,stop};}
   function rwsTowTick(dt){const W=WI.tow;if(!W)return;W.t+=dt;const g=W.g,h=WI.h;
     if(W.s==='in'){const dx=W.stop[0]-g.position.x,dz=W.stop[1]-g.position.z,dd=Math.hypot(dx,dz),sp=Math.min(9,1+dd*.6);if(dd<.15){W.s='load';W.t=0;W.c0=WI.cars[0].position.clone();W.r0=WI.cars[0].rotation.y;tone(240,.5,'sawtooth',.04);}else{g.position.x+=dx/dd*sp*dt;g.position.z+=dz/dd*sp*dt;}return;}
     if(W.s==='load'){const u=Math.min(1,W.t/2.4),e=u*u*(3-2*u),c=WI.cars[0];const tgt=new T.Vector3(0,1.25,-2.1);g.updateMatrixWorld(true);g.localToWorld(tgt);c.position.lerpVectors(W.c0,tgt,e);c.position.y=W.c0.y+(tgt.y-W.c0.y)*e+Math.sin(u*Math.PI)*.8;c.rotation.y=W.r0+(g.rotation.y-W.r0)*e;c.scale.setScalar(1-.15*e);
