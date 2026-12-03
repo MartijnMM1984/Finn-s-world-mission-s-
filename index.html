@@ -456,7 +456,7 @@ body.mapview #drive .dhud{z-index:8;pointer-events:none}body.mapview #cspeed,bod
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.78</div>
+    <div id="ver">v11.79</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5519,7 +5519,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.78</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.79</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -5956,11 +5956,15 @@ g.userData.kenney=true;g.userData.roofY=g.userData.size[1];g.userData.monster=tr
   const taxiV=()=>{const g=(typeof ASSETS!=='undefined'&&ASSETS&&ASSETS.ok&&vpL())?vpVeh(null,'taxi',4.4):null;return g||taxiR();};
   /* weginspecteur van Rijkswaterstaat: Ford pick-up met zwaailichten en een pijlbord dat omhoog klapt */
   function rwsF(){const g=new T.Group(),hold=new T.Group();hold.rotation.y=-Math.PI/2;hold.position.y=1.03;g.add(hold);
-    const RL=window.rwsLib&&window.rwsLib(T),put=()=>{const o=RL.make();if(o)hold.add(o);};if(RL){if(RL.src)put();else RL.wait.push(put);}
+    // knipperlichten: dunne lampjes die precies op de koplampen en achterlichten liggen (plek bepaald met een straal op het model)
+    const IM=[1,-1].map(k=>{const m=new T.MeshStandardMaterial({color:lin('#c0600c'),emissive:lin('#ff5a00'),emissiveIntensity:.05,roughness:.2,metalness:.1,side:T.DoubleSide});if(IL)IL[k>0?'L':'R'].push(m);return {k,m};});
+    const lamps=o=>{g.updateMatrixWorld(true);const sides=[];o.traverse(m=>{if(m.isMesh){sides.push([m.material,m.material.side]);m.material.side=T.DoubleSide;}});const rc=new T.Raycaster(),inv=new T.Matrix4().copy(g.matrixWorld).invert(),nm=new T.Matrix3();
+      const spot=(x,y,z,dz,w,h,mat)=>{const or=g.localToWorld(new T.Vector3(x,y,z)),dir=new T.Vector3(0,0,dz).transformDirection(g.matrixWorld);rc.set(or,dir);const hit=rc.intersectObject(o,true)[0];if(!hit)return;
+        const p=hit.point.clone().applyMatrix4(inv);const pl=new T.Mesh(new T.PlaneGeometry(w,h),mat);pl.position.copy(p);pl.position.z-=dz*.02;if(dz>0)pl.rotation.y=Math.PI;g.add(pl);};
+      IM.forEach(({k,m})=>{spot(k*.69,.745,4,-1,.15,.055,m);spot(k*.755,.74,-4,1,.06,.1,m);});sides.forEach(([m,sd])=>m.side=sd);};
+    const RL=window.rwsLib&&window.rwsLib(T),put=()=>{const o=RL.make();if(o){hold.add(o);try{lamps(o);}catch(e){console.warn("lamps",e);}}};if(RL){if(RL.src)put();else RL.wait.push(put);}
     const tx=tex(1024,128,(x,W,H)=>{x.fillStyle='#1d2a4a';x.font='900 84px Arial';x.textAlign='center';x.fillText('WEGINSPECTEUR',W/2,96);});
     [-1,1].forEach(k=>{const p=new T.Mesh(new T.PlaneGeometry(1.6,.2),new T.MeshStandardMaterial({map:tx,transparent:true,roughness:.4,polygonOffset:true,polygonOffsetFactor:-4}));p.position.set(k*1.013,.92,.15);p.rotation.y=k*Math.PI/2;g.add(p);});
-    // knipperlichten voor en achter
-    [-1,1].forEach(k=>{ind(g,.24,.09,.1,k*.8,.99,2.44);ind(g,.12,.2,.08,k*.9,1.12,-2.27);});
     // zwaailichtbalk op het dak
     box(g,1.3,.06,.28,BLACK,0,1.5,.25);for(let i=0;i<4;i++)light(g,.26,.12,.24,-.45+i*.3,1.58,.25,'#ff9a1a','#3a2000',i%2);
     // pijlbord: rek op de laadbak, het bord klapt van plat (rijden) naar rechtop (werken)
