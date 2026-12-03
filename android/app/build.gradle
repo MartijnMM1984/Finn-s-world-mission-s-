@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'nl.mk.finnworld'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'nl.mk.finnworld'
+        minSdk 24
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('BUILD_NR') ?: '1')
+        versionName '1.' + (System.getenv('BUILD_NR') ?: '0')
+    }
+    signingConfigs {
+        release {
+            storeFile file('../finn-app.jks')
+            storePassword 'finnworld-mk'
+            keyAlias 'finn'
+            keyPassword 'finnworld-mk'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
