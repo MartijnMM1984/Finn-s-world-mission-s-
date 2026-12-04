@@ -470,7 +470,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v11.96 beta</div>
+    <div id="ver">v11.97 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -5536,7 +5536,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v11.96 beta</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div><div class="snote" style="font-size:11px;opacity:.7">Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v11.97 beta</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div><div class="snote" style="font-size:11px;opacity:.7">Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -7156,7 +7156,7 @@ function startCity(m){const MV={on:!!m.mapView,yaw:Math.PI*.25,pitch:.9,D:300,tx
       if(gx<gx1+RR&&!(gz>=gz0&&gz<=gz1&&gx>=gx0&&gx<gx1)&&!(XS.length&&(gx===gx0-1||gx===gE)&&gz>=gz0&&gz<=gz1&&!xRoad('z',(gx+.5)*B,gz)))rRoads.push({x:(gx+.5)*B,z:gz*B,y:.02,r:Math.PI/2});
       if(gx<gx1+RR&&gz<gz1+RR&&!inBlk(gx,gz)){const cx=(gx+.5)*B,cz=(gz+.5)*B;rBlocks.push({x:cx,z:cz,y:.13});
         if(RAILS&&(gz===gz0-1||gz===gz1||gx===gx0-1||gx===gE)){if(WRLD&&gx===gE&&gz>=gz0&&gz<gz1){trkInd.push([cx,cz]);rBlocks.pop();railGrass(cx,cz,false,true);continue;}if(WRLD&&nearStn(cx+B*.3,cz+B*.3))continue;rBlocks.pop();{const ax=(gz===gz0-1||gz===gz1),az=(gx===gx0-1||gx===gE);railGrass(cx,cz,ax,az);
-          for(let k=0;k<8;k++){let tx,tz,ok=false;for(let q=0;q<10&&!ok;q++){tx=cx+(Math.random()-.5)*(B-RW-5);tz=cz+(Math.random()-.5)*(B-RW-5);ok=(!ax||Math.abs(tz-cz)>6)&&(!az||Math.abs(tx-cx)>6)&&!(WRLD&&tz-TR_.zN>2&&Math.abs(tx-140)<165);}if(!ok)continue;const s=.85+Math.random()*.55;rTrunk.push({x:tx,z:tz,y:1.2*s,sx:s,sy:s,sz:s});const cr={x:tx,z:tz,y:3.4*s,sx:s*1.15,sy:s,sz:s*1.15,c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])};rCrown.push(cr);RAILTREES.push(cr);}
+          for(let k=0;k<8;k++){let tx,tz,ok=false;for(let q=0;q<10&&!ok;q++){tx=cx+(Math.random()-.5)*(B-RW-5);tz=cz+(Math.random()-.5)*(B-RW-5);ok=(!ax||Math.abs(tz-cz)>6)&&(!az||Math.abs(tx-cx)>6)&&!(ax!==az&&(ax?(gz===gz0-1?tz>cz:tz<cz):(gx===gx0-1?tx>cx:tx<cx)))&&!(WRLD&&tz-TR_.zN>2&&Math.abs(tx-140)<165);}if(!ok)continue;const s=.85+Math.random()*.55;rTrunk.push({x:tx,z:tz,y:1.2*s,sx:s,sy:s,sz:s});const cr={x:tx,z:tz,y:3.4*s,sx:s*1.15,sy:s,sz:s*1.15,c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])};rCrown.push(cr);RAILTREES.push(cr);}
           if(WRLD&&!(ax&&az)&&Math.random()<.55)RAILBENCH.push([cx,cz,ax,az]);}continue;}
         const ring=Math.max(gx<gx0?gx0-gx:gx>=gx1?gx-gx1+1:0,gz<gz0?gz0-gz:gz>=gz1?gz-gz1+1:0);
         if(RAILS&&ring>=2&&Math.random()<.3&&outerInd.length<10){outerInd.push([cx,cz]);continue;}
@@ -7167,6 +7167,12 @@ function startCity(m){const MV={on:!!m.mapView,yaw:Math.PI*.25,pitch:.9,D:300,tx
           else if(!CANDY&&window.bldLib&&window.bldLib(T)&&Math.random()<.7){/* villawijkje: vier vrijstaande huizen met de voorkant naar de weg */
             [[0,1,0],[0,-1,Math.PI]].forEach(([nx,nz,r])=>[-1,1].forEach(k=>{const hk=Math.random()<.5?'House1':'House2',sz=window.bldLib(T).size(hk),S=2.2,dz=Math.min(1,9/(sz[2]*S)),d=IN-4-sz[2]*S*dz/2;rHse.push({k:hk,x:cx+k*5.4,z:cz+nz*d,r,s:S,sz:dz});}));}
           else{const hh=8+Math.random()*8,c=rnd(cols2);[-1,1].forEach(k=>rBld.push({x:cx,z:cz+k*4.6*KB,y:hh/2,sx:16.5*KB,sy:hh,sz:6.8*KB,c,r:0}));}}}}
+    /* bomenrij tussen de stad en het spoor (waar vroeger de afgesloten weggetjes waren) */
+    if(RAILS&&XS.length){const xW=(gx0-.5)*B,xE=(gx1+.5)*B,zS=(gz0-.5)*B,zN=(gz1+.5)*B;
+      const tree=(x,z)=>{if(XS.some(X=>Math.hypot(x-X.cx,z-X.cz)<17))return;if(TUN&&Math.abs(x-TUN.X)<14&&z>TUN.Z0-8&&z<TUN.Z1+8)return;if(nearStn(x,z))return;if(trkInd.some(([a,b])=>Math.abs(x-a)<B/2&&Math.abs(z-b)<B/2))return;
+        const s=.85+Math.random()*.5;rTrunk.push({x,z,y:1.2*s,sx:s,sy:s,sz:s});const cr={x,z,y:3.4*s,sx:s*1.15,sy:s,sz:s*1.15,c:rnd(['#4fae45','#5cbc4e','#46a03c','#3f9a3a'])};rCrown.push(cr);RAILTREES.push(cr);};
+      const row=(a0,a1,f)=>{[9.3,13].forEach((d,ri)=>{for(let a=a0+ri*3.6;a<=a1;a+=7.2)f(a+(Math.random()-.5)*1.6,d+(Math.random()-.5)*.8);});};
+      row(xW+24,xE-24,(a,d)=>{tree(a,zS+d);tree(a,zN-d);});row(zS+24,zN-24,(a,d)=>{tree(xW+d,a);if(!TRN)tree(xE-d,a);});}
     if(FREE){const OB=SITES.filter(q=>Math.abs(q.destBlock[0])>(gx1+.5)*B||Math.abs(q.destBlock[1])>(gz1+.5)*B).map(q=>q.destBlock),inOB=(x,z)=>OB.some(b=>Math.abs(x-b[0])<B/2-4&&Math.abs(z-b[1])<B/2-4);
       [rBld,rHse,rTrunk,rCrown,rPark,rPond].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inOB(a[i].x,a[i].z))a.splice(i,1);});[outerInd,outerMills].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inOB(a[i][0],a[i][1]))a.splice(i,1);});}
     if(ZOO){[rRoads,rJunc,rBlocks,rBld,rHse,rTrunk,rCrown,rPark,rPond].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inZoo(a[i].x,a[i].z))a.splice(i,1);});[outerInd,outerMills].forEach(a=>{for(let i=a.length-1;i>=0;i--)if(inZoo(a[i][0],a[i][1]))a.splice(i,1);});}
@@ -7773,9 +7779,28 @@ function startCity(m){const MV={on:!!m.mapView,yaw:Math.PI*.25,pitch:.9,D:300,tx
   nodes.forEach(n=>{if(!n.decide)return;n.blocked.forEach(o=>{const g=new T.Group();g.position.set(n.gx*B+DV[o][0]*(RW/2+2),0,n.gz*B+DV[o][1]*(RW/2+2));g.rotation.y=Math.atan2(DV[o][0],DV[o][1]);scene.add(g);
     [-4.2,4.2].forEach(x=>{box(g,.15,1.2,.15,TRIM,x,.6,0);box(g,.6,.1,.6,BLACK,x,.05,0);K.light(g,.2,.2,.2,x,1.35,0,'#ff9a1a','#3a2000');});box(g,8.8,.45,.1,stripeM,0,.95,0);
     [-2.5,0,2.5].forEach(x=>K.cone3(g,x,0,1.2,1.5));});});
+  const CORN={};
   const tunL=[];for(let gx=gx0;gx<=gx1;gx++)for(let gz=gz0;gz<=gz1;gz++)for(let o=0;o<4;o++){if(inC(gx+DV[o][0],gz+DV[o][1]))continue;if(TUN&&gx===TUN.gx&&gz===gz1)continue;if(!FREE&&gx===0&&gz<=gz0+1&&o===2)continue;if(XS.some(X=>X.ax==='z'?(gx===X.line&&((X.out<0&&o===2&&gz===gz0)||(X.out>0&&o===0&&gz===gz1))):(gz===X.line&&((X.out<0&&o===3&&gx===gx0)||(X.out>0&&o===1&&gx===gx1)))))continue;
+    if(XS.length){const nx=gx+DV[o][0],nz=gz+DV[o][1];if(nx<gx0||nx>gx1||nz<gz0||nz>gz1){const k=gx+','+gz;(CORN[k]=CORN[k]||[]).push(o);continue;}}
     const g=new T.Group();g.position.set(gx*B+DV[o][0]*(RW/2+1.2),0,gz*B+DV[o][1]*(RW/2+1.2));g.rotation.y=Math.atan2(DV[o][0],DV[o][1]);scene.add(g);
     [-4.2,4.2].forEach(x=>{box(g,.15,1.2,.15,TRIM,x,.6,0);box(g,.6,.1,.6,BLACK,x,.05,0);});box(g,8.8,.45,.1,stripeM,0,.95,0);}
+  /* hoeken langs het spoor: een nette bocht (gras in de buitenhoek + gebogen strepen) in plaats van een kruispunt met slagbomen */
+  Object.keys(CORN).forEach(k=>{const os=CORN[k];if(os.length!==2)return;const [gx,gz]=k.split(',').map(Number),d1=DV[os[0]],d2=DV[os[1]];if(d1[0]*d2[0]+d1[1]*d2[1]!==0)return;
+    const sx=d1[0]+d2[0],sz=d1[1]+d2[1],cx=gx*B-sx*RW/2,cz=gz*B-sz*RW/2,W2=(u,v,y)=>[cx+u*sx,y,cz+v*sz];
+    // gras: vierkant min een kwart cirkel met straal RW, als plaatje met randje
+    const sh=new T.Shape();sh.moveTo(RW,0);sh.lineTo(RW+.01,RW+.01);sh.lineTo(0,RW);sh.absarc(0,0,RW,Math.PI/2,0,true);
+    const eg=new T.ExtrudeGeometry(sh,{depth:.24,bevelEnabled:false,curveSegments:24}),pa=eg.attributes.position;for(let i=0;i<pa.count;i++){const p=W2(pa.getX(i),pa.getY(i),.02+pa.getZ(i));pa.setXYZ(i,p[0],p[1],p[2]);}
+    const ua=eg.attributes.uv;for(let i=0;i<ua.count;i++)ua.setXY(i,ua.getX(i)/15,ua.getY(i)/15);eg.computeVertexNormals();
+    const gm=new T.Mesh(eg,new T.MeshStandardMaterial({map:gT,roughness:.95,side:T.DoubleSide}));gm.receiveShadow=true;scene.add(gm);
+    // stoeprand langs de bocht
+    {const pos=[],idx=[];const N=24;for(let i=0;i<=N;i++){const a=Math.PI/2*i/N;[RW-.35,RW].forEach(rr=>{const p=W2(Math.cos(a)*rr,Math.sin(a)*rr,.27);pos.push(...p);});if(i){const q=i*2;idx.push(q-2,q-1,q,q-1,q+1,q);}}
+      const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(pos,3));ge.setIndex(idx);ge.computeVertexNormals();scene.add(new T.Mesh(ge,new T.MeshStandardMaterial({color:lin('#c9ccd2'),roughness:.9,side:T.DoubleSide})));}
+    // strepen: dubbele middenstreep en twee onderbroken lijnen
+    const LM=new T.MeshBasicMaterial({color:NIGHT?0xb8bcc4:0xf2f2f2,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),pos=[],idx=[];let n=0;
+    const arc=(r0,r1,a0,a1)=>{const N=Math.max(2,Math.ceil((a1-a0)*r1/.5));for(let i=0;i<=N;i++){const a=a0+(a1-a0)*i/N;pos.push(...W2(Math.cos(a)*r0,Math.sin(a)*r0,.035),...W2(Math.cos(a)*r1,Math.sin(a)*r1,.035));if(i){const q=n+i*2;idx.push(q-2,q-1,q,q-1,q+1,q);}}n+=(N+1)*2;};
+    [RW/2-.5,RW/2+.21].forEach(r0=>arc(r0,r0+.29,0,Math.PI/2));
+    [RW/4,RW*3/4].forEach(rm=>{const L=Math.PI/2*rm,per=4.36,dash=2.18;for(let t=per/2-dash/2;t<L-.3;t+=per){arc(rm-.17,rm+.17,t/rm,Math.min(L,t+dash)/rm);}});
+    const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(pos,3));ge.setIndex(idx);scene.add(new T.Mesh(ge,LM));});
   /* vrij rijden: één doorlopende heuvel rondom het grote gebied */
   if(WRLD){const R0=15,L=2*(EXT*B+34),off=EXT*B+RW/2+R0+2,HM=STD(NIGHT?'#2c5a2a':'#5fb04c',{roughness:1}),hg=new T.CylinderGeometry(R0,R0,L,22,1);
     [[0,1],[0,-1],[1,0],[-1,0]].forEach(([dx,dz])=>{const m=new T.Mesh(hg,HM);if(dz)m.rotation.z=Math.PI/2;else m.rotation.x=Math.PI/2;m.scale.set(1,1,1);m.position.set(dx*off,-4.5,dz*off);m.receiveShadow=true;scene.add(m);});
@@ -8527,8 +8552,8 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   const xStripeM=new T.MeshStandardMaterial({map:xStripeT,roughness:.5});
   const xCrossT=tex(128,32,(q,w,h)=>{q.fillStyle='#e02a20';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.fillRect(4,4,w-8,h-8);});
   if(XS.length){const AM=STD('#5b5f66',{roughness:.9});const stub=(x,z,alongZ)=>{if(TUN&&Math.abs(x-TUN.X)<B*.6&&Math.abs(z-gz1*B)<B*.6)return;const b2=box(scene,alongZ?RW:7.6,.04,alongZ?7.6:RW,AM,x,.02,z,{ns:true});b2.receiveShadow=true;};
-    for(let g2=gx0;g2<=gx1;g2++){if(!xRoad('x',(gz0-.5)*B,g2))stub(g2*B,gz0*B-8.8,true);if(!xRoad('x',(gz1+.5)*B,g2))stub(g2*B,gz1*B+8.8,true);}
-    for(let g2=gz0;g2<=gz1;g2++){if(!xRoad('z',(gx0-.5)*B,g2))stub(gx0*B-8.8,g2*B,false);if(!TRN&&!xRoad('z',(gx1+.5)*B,g2))stub(gx1*B+8.8,g2*B,false);}}
+    if(false)for(let g2=gx0;g2<=gx1;g2++){if(!xRoad('x',(gz0-.5)*B,g2))stub(g2*B,gz0*B-8.8,true);if(!xRoad('x',(gz1+.5)*B,g2))stub(g2*B,gz1*B+8.8,true);}
+    if(false)for(let g2=gz0;g2<=gz1;g2++){if(!xRoad('z',(gx0-.5)*B,g2))stub(gx0*B-8.8,g2*B,false);if(!TRN&&!xRoad('z',(gx1+.5)*B,g2))stub(gx1*B+8.8,g2*B,false);}}
   XS.forEach(X=>{const roadZ=X.ax==='z';X.closed=false;X.ang=1.45;X.bell=0;X.lm=[];
     const pl=box(scene,roadZ?RW+.6:6.2,.1,roadZ?6.2:RW+.6,STD('#4a4f57',{roughness:.85}),X.cx,.05,X.cz,{ns:true});pl.receiveShadow=true;
     [-1,1].forEach(k=>{const h=roadZ?[0,k]:[k,0],r=[-h[1],h[0]];
