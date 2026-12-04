@@ -27,13 +27,13 @@ import java.util.Locale;
 /**
  * Finn World Mission's als Android-app.
  * - Opent het spel van GitHub Pages, dus updates van het spel komen er vanzelf in.
- * - Eerst het M|K productions-logo (eigen scherm), daarna de openingsplaat van het spel.
+ * - Bij het opstarten alleen de openingsplaat van het spel (zwart tot de pagina er is).
  * - De ingebouwde browser van Android kan niet praten; de stem loopt daarom via Android zelf (FinnTTS).
  */
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
     static final String URL = "https://martijnmm1984.github.io/Finn-s-world-mission-s-/";
     static final String HOST = "martijnmm1984.github.io";
-    static final long LOGO_MIN_MS = 2300;
+    static final long LOGO_MIN_MS = 0;
 
     WebView web;
     ImageView logo;
@@ -79,16 +79,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         });
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // eigen opstartscherm: gouden M|K productions-logo op zwart
+        // zwart scherm tot de openingsplaat van het spel zichtbaar is (geen logo meer)
         logo = new ImageView(this);
         logo.setBackgroundColor(Color.BLACK);
-        logo.setImageResource(R.drawable.mk_logo);
-        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        int pad = (int) (getResources().getDisplayMetrics().widthPixels * 0.14f);
-        logo.setPadding(pad, 0, pad, 0);
-        logo.setAlpha(0f);
         root.addView(logo, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        logo.animate().alpha(1f).setDuration(450).start();
 
         setContentView(root);
         ui.postDelayed(() -> { logoDone = true; tryHideLogo(); }, LOGO_MIN_MS);
@@ -104,7 +98,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     void tryHideLogo() {
         if (!pageReady || !logoDone || logo == null || logo.getVisibility() != View.VISIBLE) return;
-        logo.animate().alpha(0f).setDuration(450).withEndAction(() -> logo.setVisibility(View.GONE)).start();
+        logo.animate().alpha(0f).setDuration(250).withEndAction(() -> logo.setVisibility(View.GONE)).start();
     }
 
     @Override
