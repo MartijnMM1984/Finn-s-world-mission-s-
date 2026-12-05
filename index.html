@@ -477,7 +477,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.02 beta</div>
+    <div id="ver">v12.03 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><button class="buy" id="shopBuy" hidden></button></div>
@@ -4916,23 +4916,32 @@ function vAll(){return vdb().then(db=>new Promise(res=>{const out=[];const q=db.
 const b2u=b=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.readAsDataURL(b);});
 async function vExport(){try{const all=await vAll();if(!all.length){VREC.msg='Er zijn nog geen opnames om te bewaren.';openRec();return;}
   const items=[];for(const [k,b] of all)items.push({k,t:b.type||'audio/webm',d:await b2u(b)});
-  const txt=JSON.stringify({app:'finn-stem',v:1,made:new Date().toISOString(),items});const name='finn-stem-backup.json';const file=new File([txt],name,{type:'application/json'});
+  const txt=JSON.stringify({app:'finn-stem',v:1,made:new Date().toISOString(),mute:S.mute||[],items});const name='finn-stem-backup.json';
+  if(window.FinnTTS&&window.FinnTTS.saveFile){window.__finnSaved=ok=>{VREC.msg=ok?'Backup met '+items.length+' zinnen is bewaard. Stuur dit bestand naar Claude, dan komt jouw stem op elke telefoon.':'De backup is niet bewaard.';openRec();};window.FinnTTS.saveFile(name,txt);VREC.msg='Kies waar je de backup wilt bewaren...';openRec();return;}
+  const file=new File([txt],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Finn stem backup'});VREC.msg=items.length+' zinnen in de backup gezet.';openRec();return;}catch(e){if(e&&e.name==='AbortError'){return;}}}
   const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   VREC.msg='Backup met '+items.length+' zinnen is gedownload ('+name+'). Stuur dit bestand naar de andere telefoon.';openRec();}catch(e){VREC.msg='De backup maken lukte niet.';openRec();}}
 async function vImport(file){try{const j=JSON.parse(await file.text());if(!j||j.app!=='finn-stem'||!Array.isArray(j.items))throw 0;let n=0;
   for(const it of j.items){if(!it||!it.k||!it.d)continue;const bin=atob(it.d),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);if(await vPut(it.k,new Blob([arr],{type:it.t||'audio/webm'})))n++;}
+  if(Array.isArray(j.mute)){S.mute=j.mute.slice();save();}
   VREC.msg=n+' zinnen zijn teruggezet. Finn hoort nu weer jouw stem.';}catch(e){VREC.msg='Dit bestand is geen stem-backup van het spel.';}openRec();}
 function vMute(on){window.VMUTE=!!on;try{if(on)hush();A();if(master&&ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(on?0:1,ac.currentTime);}}catch(e){}}
 try{new MutationObserver(()=>{const sh=document.getElementById('sheet');if(sh&&sh.hidden&&window.VMUTE){vMute(false);try{vRecStop();vMicOff();}catch(e){}}}).observe(document.getElementById('sheet'),{attributes:true,attributeFilter:['hidden']});}catch(e){}
+/* stem van GitHub: stem.json naast het spel (een backup die Martijn heeft gemaakt). Eigen opnames op deze telefoon gaan voor. */
+VREC.rem={};
+(function(){try{if(!/^https?:/.test(location.protocol))return;fetch('stem.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||j.app!=='finn-stem'||!Array.isArray(j.items))return;
+  j.items.forEach(it=>{if(it&&it.k&&it.d)VREC.rem[it.k]='data:'+(it.t||'audio/webm')+';base64,'+it.d;});
+  if(Array.isArray(j.mute)&&j.made&&S.stemMade!==j.made){S.mute=j.mute.slice();S.stemMade=j.made;save();}}).catch(()=>{});}catch(e){}})();
+function vHas(k){return VREC.keys.has(k)||!!VREC.rem[k];}
 function vStop(){if(VREC.audio){try{VREC.audio.pause();}catch(e){}VREC.audio=null;}}
-function vPlay(k){vStop();return vGet(k).then(b=>{if(!b)return false;const u=VREC.urls[k]||(VREC.urls[k]=URL.createObjectURL(b));const a=new Audio(u);VREC.audio=a;a.play().catch(()=>{});return true;});}
+function vPlay(k){vStop();if(!VREC.keys.has(k)&&VREC.rem[k]){const a=new Audio(VREC.rem[k]);VREC.audio=a;a.play().catch(()=>{});return Promise.resolve(true);}return vGet(k).then(b=>{if(!b)return false;const u=VREC.urls[k]||(VREC.urls[k]=URL.createObjectURL(b));const a=new Audio(u);VREC.audio=a;a.play().catch(()=>{});return true;});}
 const PCAT={};PHRASES.forEach(([t,c])=>{PCAT[VKEY(t)]=c;});
 function vCtx(){try{const d=document.getElementById('drive');if(d&&!d.hidden&&d.classList.contains('washing'))return 'Wasstraat';if(CT&&M[cur]){const w=M[cur].who;return w==='Machinist'?'Trein':w==='Boef'?'Politie en boef':w;}}catch(e){}return 'Garage en menu';}
 function vHeard(t){const k=VKEY(t);if(!k)return;S.heardCat=S.heardCat||{};if(!PCAT[k])S.heardCat[k]=vCtx();S.heard=(S.heard||[]).filter(x=>VKEY(x)!==k);S.heard.unshift(String(t).trim());if(S.heard.length>300)S.heard.length=300;clearTimeout(vHeard.tm);vHeard.tm=setTimeout(()=>{try{save();}catch(e){}},1500);}
 function vOff(t){return !!(S.mute&&S.mute.length&&S.mute.includes(VKEY(t)));}
 function say(t){if(!S.sound)return;if(vOff(t)){try{vHeard(t);}catch(e){}return;}try{vHeard(t);}catch(e){}
-  if(S.myVoice!==false&&VREC.keys.has(VKEY(t))){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}vPlay(VKEY(t));return;}
+  if(S.myVoice!==false&&vHas(VKEY(t))){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}vPlay(VKEY(t));return;}
   vStop();try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';const v=bestVoice();if(v)u.voice=v;u.rate=1;u.pitch=1.05;u.onerror=e=>{if(e&&e.error==='not-allowed')window.__speechBlocked=true;};window.__utt=u;
   setTimeout(()=>{try{if(s.paused)s.resume();s.speak(u);}catch(e){}},80);}catch(e){}}
 window.__finnPause=function(){try{hush();}catch(e){}try{musicStop();}catch(e){}try{engStop();}catch(e){}try{if(typeof ac!=='undefined'&&ac&&ac.suspend)ac.suspend();}catch(e){}};
@@ -5547,13 +5556,13 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <div class="srow"><button class="sbtn sdanger${sure?' sure':''}" data-reset="${sure?2:1}">${sure?'Ja, wis alles':'Spel resetten'}</button>${sure?'<button class="sbtn" data-cancel>Nee, toch niet</button>':''}</div>
     </div><div class="sset"><div class="slab">Zelf inspreken</div><div class="snote">Spreek de zinnen van het spel zelf in. Dan hoort Finn jouw stem in plaats van de computerstem.</div>
     <div class="srow"><button class="sbtn" data-openrec>Zinnen inspreken${VREC.keys.size?' ('+VREC.keys.size+' klaar)':''}</button></div>
-    <div class="snote" style="margin-top:8px">Versie v12.02 beta</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div><div class="snote" style="font-size:11px;opacity:.7">Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0</div></div>`;$('sheet').hidden=false;}
+    <div class="snote" style="margin-top:8px">Versie v12.03 beta</div><div class="snote" style="font-size:11px;opacity:.7">Tekening van Sanne: Vecteezy.com</div><div class="snote" style="font-size:11px;opacity:.7">Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
 function vList(){const seen=new Set(),out=[];[...(S.heard||[]),...PHRASES.map(p=>p[0])].forEach(t=>{const k=VKEY(t);if(!k||seen.has(k))return;seen.add(k);out.push(t);});const g={};out.forEach(t=>{const c=vCat(t);(g[c]=g[c]||[]).push(t);});return [...VCATS,...Object.keys(g).filter(c=>!VCATS.includes(c))].filter(c=>g[c]).flatMap(c=>g[c]);}
-function openRec(){vMute(true);$('sheetKick').textContent='Instellingen';$('sheetTitle').textContent='Zelf inspreken';const all=vList();VREC.list=VREC.filt==='todo'?all.filter(t=>!VREC.keys.has(VKEY(t))):all;
-  const done=all.filter(t=>VREC.keys.has(VKEY(t))).length;
+function openRec(){vMute(true);$('sheetKick').textContent='Instellingen';$('sheetTitle').textContent='Zelf inspreken';const all=vList();VREC.list=VREC.filt==='todo'?all.filter(t=>!vHas(VKEY(t))):all;
+  const done=all.filter(t=>vHas(VKEY(t))).length;
   $('mlist').innerHTML=`<div class="sset"><div class="snote">Druk op de rode microfoon en lees de zin voor. Druk nog een keer om te stoppen. Muziek en geluiden staan uit zolang je hier bent. Onder elk kopje staan de zinnen die Finn het laatst gehoord heeft bovenaan.</div>
     ${VREC.msg?`<div class="vmsg">${VREC.msg}</div>`:''}
     <div class="vtop"><button class="sbtn" data-vback>Terug</button><button class="sbtn${S.myVoice!==false?' sure':''}" data-vtog>Mijn stem: ${S.myVoice!==false?'aan':'uit'}</button>
@@ -5561,7 +5570,7 @@ function openRec(){vMute(true);$('sheetKick').textContent='Instellingen';$('shee
     <button class="sbtn" data-vexp>Backup maken</button><button class="sbtn" data-vimp>Backup terugzetten</button><input type="file" id="vImpF" accept=".json,application/json" hidden></div>
     <div class="snote"><b>${done}</b> van de ${all.length} zinnen ingesproken.</div>
     ${(S.mute&&S.mute.length)?`<div class="snote"><b>${S.mute.length}</b> ${S.mute.length===1?'zin staat':'zinnen staan'} uit en ${S.mute.length===1?'wordt':'worden'} niet uitgesproken. <button class="sbtn" data-unmute>Alles weer aan</button></div>`:`<div class="snote">Met het luidsprekertje zet je een zin uit: die wordt dan niet meer uitgesproken in het spel.</div>`}
-    ${VREC.list.map((t,i)=>{const h=VREC.keys.has(VKEY(t)),c=vCat(t),hd=i===0||vCat(VREC.list[i-1])!==c;const cn=hd?VREC.list.filter(x=>vCat(x)===c):null;return (hd?`<div class="vcat">${c}<span>${cn.filter(x=>VREC.keys.has(VKEY(x))).length}/${cn.length}</span></div>`:'')+`<div class="vrow${h?' has':''}${vOff(t)?' muted':''}${VREC.idx===i&&VREC.rec?' on':''}" data-vi="${i}"><div class="vtx">${t.replace(/</g,'&lt;')}</div><button class="vbtn rec" data-rec="${i}" aria-label="Opnemen">${VREC.idx===i&&VREC.rec?STOPI:MICI}</button><button class="vbtn" data-play="${i}" aria-label="Afspelen" ${h?'':'disabled'}>${PLAYI}</button><button class="vbtn" data-del="${i}" aria-label="Wissen" ${h?'':'disabled'}>${DELI}</button><button class="vbtn mute${vOff(t)?' off':''}" data-mute="${i}" aria-label="${vOff(t)?'Zin weer aanzetten':'Zin uitzetten'}">${vOff(t)?MUTEI:SPKI}</button></div>`;}).join('')}</div>`;
+    ${VREC.list.map((t,i)=>{const h=vHas(VKEY(t)),loc=VREC.keys.has(VKEY(t)),c=vCat(t),hd=i===0||vCat(VREC.list[i-1])!==c;const cn=hd?VREC.list.filter(x=>vCat(x)===c):null;return (hd?`<div class="vcat">${c}<span>${cn.filter(x=>vHas(VKEY(x))).length}/${cn.length}</span></div>`:'')+`<div class="vrow${h?' has':''}${vOff(t)?' muted':''}${VREC.idx===i&&VREC.rec?' on':''}" data-vi="${i}"><div class="vtx">${t.replace(/</g,'&lt;')}</div><button class="vbtn rec" data-rec="${i}" aria-label="Opnemen">${VREC.idx===i&&VREC.rec?STOPI:MICI}</button><button class="vbtn" data-play="${i}" aria-label="Afspelen" ${h?'':'disabled'}>${PLAYI}</button><button class="vbtn" data-del="${i}" aria-label="Wissen" ${loc?'':'disabled'}>${DELI}</button><button class="vbtn mute${vOff(t)?' off':''}" data-mute="${i}" aria-label="${vOff(t)?'Zin weer aanzetten':'Zin uitzetten'}">${vOff(t)?MUTEI:SPKI}</button></div>`;}).join('')}</div>`;
   $('sheet').hidden=false;}
 function vMicOff(){if(VREC.stream){VREC.stream.getTracks().forEach(t=>t.stop());VREC.stream=null;}}
 function vRecStop(){clearTimeout(VREC.timer);if(VREC.rec&&VREC.rec.state!=='inactive'){try{VREC.rec.stop();}catch(e){}}}

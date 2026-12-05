@@ -13,7 +13,13 @@ import android.speech.tts.UtteranceProgressListener;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -36,6 +42,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     static final long LOGO_MIN_MS = 0;
 
     WebView web;
+    PermissionRequest micReq;
+    ValueCallback<Uri[]> fileCb;
+    String saveText;
+    volatile boolean weg = false; // even naar een kiesscherm van Android (niet afsluiten)
     ImageView logo;
     TextToSpeech tts;
     volatile boolean ttsOk = false;
@@ -63,7 +73,28 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         s.setUseWideViewPort(true);
         s.setUserAgentString(s.getUserAgentString() + " FinnWorldApp/" + appVersie());
         web.addJavascriptInterface(new Spraak(), "FinnTTS");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            // microfoon voor 'Zelf inspreken'
+            @Override public void onPermissionRequest(final PermissionRequest req) {
+                ui.post(() -> {
+                    boolean mic = false;
+                    for (String r : req.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) mic = true;
+                    if (!mic) { req.deny(); return; }
+                    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    } else { micReq = req; requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 7); }
+                });
+            }
+            // bestand kiezen voor 'Backup terugzetten'
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams fp) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                try { Intent i = new Intent(Intent.ACTION_GET_CONTENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("*/*");
+                    weg = true; startActivityForResult(Intent.createChooser(i, "Kies de backup"), 21); }
+                catch (Exception e) { weg = false; fileCb = null; return false; }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -114,6 +145,35 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         });
     }
 
+    void jsRaw(String code) { ui.post(() -> { if (web != null) web.evaluateJavascript(code, null); }); }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        weg = false;
+        if (req == 21) {
+            Uri[] r = null;
+            if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
+            if (fileCb != null) fileCb.onReceiveValue(r);
+            fileCb = null;
+        } else if (req == 22) {
+            boolean ok = false;
+            if (res == RESULT_OK && data != null && data.getData() != null && saveText != null) {
+                try (OutputStream o = getContentResolver().openOutputStream(data.getData())) { o.write(saveText.getBytes(StandardCharsets.UTF_8)); ok = true; }
+                catch (Exception e) { ok = false; }
+            }
+            saveText = null;
+            jsRaw("window.__finnSaved&&window.__finnSaved(" + ok + ")");
+        }
+    }
+
+    @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        if (req == 7 && micReq != null) {
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) micReq.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+            else micReq.deny();
+            micReq = null;
+        }
+    }
+
     void js(String ev, String id) {
         final String code = "window.__finnTtsEv&&window.__finnTtsEv('" + ev + "','" + (id == null ? "" : id.replace("'", "")) + "')";
         ui.post(() -> { if (web != null) web.evaluateJavascript(code, null); });
@@ -134,6 +194,15 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             } catch (Exception e) { js("end", id); }
         }
         @JavascriptInterface public void cancel() { if (tts != null) tts.stop(); }
+        /** Backup bewaren: Android laat je kiezen waar (Downloads, Drive, ...). */
+        @JavascriptInterface public void saveFile(String name, String text) {
+            saveText = text;
+            ui.post(() -> {
+                try { Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("application/json");
+                    i.putExtra(Intent.EXTRA_TITLE, name); weg = true; startActivityForResult(i, 22); }
+                catch (Exception e) { weg = false; saveText = null; jsRaw("window.__finnSaved&&window.__finnSaved(false)"); }
+            });
+        }
         @JavascriptInterface public boolean speaking() { return tts != null && tts.isSpeaking(); }
     }
 
@@ -157,7 +226,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     @Override protected void onPause() { super.onPause(); stil(); }
     @Override protected void onResume() { super.onResume(); if (web != null) { web.onResume(); web.resumeTimers(); } }
     // Verlaat je de app (thuisknop, andere app, scherm uit), dan sluit hij helemaal af.
-    @Override protected void onStop() { super.onStop(); if (!isChangingConfigurations() && !isFinishing()) stopHelemaal(); }
+    @Override protected void onStop() { super.onStop(); if (!weg && !isChangingConfigurations() && !isFinishing()) stopHelemaal(); }
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }
     @Override protected void onDestroy() {
         if (tts != null) tts.shutdown();
