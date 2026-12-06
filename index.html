@@ -487,6 +487,16 @@ body.uiTiles .tlev{display:flex}
 .tlev .tl{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:0;background:transparent;font:800 13px/1 var(--body);color:#4a5a76}
 .tlev .tl svg{width:11px;height:11px}
 .tlev .tl[aria-pressed="true"]{background:#fff;color:#0f1d3a;box-shadow:0 2px 8px rgba(15,29,58,.16)}
+/* knoppen bovenaan naast het logo, zodat er onder het logo ruimte is */
+#menu .topbar{top:calc(16px + env(safe-area-inset-top))}
+#menu #coinChip{top:calc(16px + env(safe-area-inset-top))}
+#walkBtn{top:calc(72px + env(safe-area-inset-top))}
+body.uiTiles #menu::before{height:calc(176px + env(safe-area-inset-top))}
+#tilesUI{top:calc(176px + env(safe-area-inset-top))}
+.tlev{left:8px!important;right:8px!important;top:calc(124px + env(safe-area-inset-top))!important;flex-wrap:nowrap}
+.tlev .tl{font-size:12.5px!important;padding:7px 9px!important;white-space:nowrap;flex:0 1 auto;min-width:0}
+.flogo{margin-top:10px}
+.tcard.walk .img{height:124px}.tcard.walk .img img{max-height:124px}
 </style>
 </head>
 <body>
@@ -552,9 +562,9 @@ window.SpeechSynthesisUtterance=U;})();</script>
       <button class="roundbtn" id="setBtn" aria-label="Instellingen"><svg viewBox="0 0 40 40"><path d="M17 4 h6 l1 5 a12 12 0 0 1 4 2 l5-2 3 5-4 3a12 12 0 0 1 0 5l4 3-3 5-5-2a12 12 0 0 1-4 2l-1 5h-6l-1-5a12 12 0 0 1-4-2l-5 2-3-5 4-3a12 12 0 0 1 0-5l-4-3 3-5 5 2a12 12 0 0 1 4-2z" fill="#fff"/><circle cx="20" cy="20" r="5.5" fill="rgba(15,29,58,.9)"/></svg></button>
     </div>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
-    <div class="title"><div class="flogo" aria-label="Finn op missie"><i></i><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
+    <div class="title"><div class="flogo" aria-label="Finn op missie"><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.38 beta</div>
+    <div id="ver">v12.39 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><div class="wlab">Stuur <small>voor alle voertuigen</small></div><div class="wrow" id="shopWheels"></div><button class="buy" id="shopBuy" hidden></button></div><div id="shopWpv" hidden></div>
@@ -5557,6 +5567,13 @@ function thumbRenderer(){if(TR3)return TR3;const T=THREE,c=document.createElemen
   try{rd=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});}catch(e){return null;}if(!rd.getContext())return null;
   rd.setPixelRatio(1);rd.setSize(720,300,false);rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.LinearToneMapping;
   TR3={rd,c};return TR3;}
+/* het echte ziekenhuis (zelfde model als in de stad) voor de plaatjes in de missielijst */
+let HOSPG=null,HOSPRY=.3;function hospModel(T){try{if(!HOSPG){const HD=JSON.parse(document.getElementById('hospData').textContent),dec=(b64,A)=>{const b=atob(b64),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return new A(u.buffer);};
+    const I=dec(HD.p,Int16Array),UQ=dec(HD.u,Uint16Array),Pa=new Float32Array(I.length),Ua=new Float32Array(UQ.length);for(let k=0;k<I.length;k++)Pa[k]=(HD.mn[k%3]+I[k]/32767*HD.sc)*5;for(let k=0;k<UQ.length;k++)Ua[k]=UQ[k]/65535;
+    const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(Pa,3));ge.setAttribute('uv',new T.BufferAttribute(Ua,2));ge.computeVertexNormals();
+    const tx=new T.TextureLoader().load(HD.tex,()=>{HOSPG.ok=1;});tx.magFilter=T.NearestFilter;tx.minFilter=T.NearestFilter;tx.encoding=T.sRGBEncoding;tx.generateMipmaps=false;
+    HOSPG={ge,m:new T.MeshStandardMaterial({map:tx,roughness:.8,flatShading:true}),ok:0};}
+  const hm=new T.Mesh(HOSPG.ge,HOSPG.m);hm.castShadow=true;hm.receiveShadow=true;return hm;}catch(e){console.warn('hosp',e);return null;}}
 function thumbScene(id){const T=THREE,K=kit(),{lin,STD,PAINT,PL,BLACK,TRIM,CHROME,box,cyl,sph,rb,add,tex,build,cone3}=K;
   const scene=new T.Scene(),R=TR3.rd;
   scene.background=tex(4,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5fb2ff');g.addColorStop(.7,'#bfe3ff');g.addColorStop(1,'#e8f6ff');x.fillStyle=g;x.fillRect(0,0,W,H);});
@@ -5599,13 +5616,9 @@ function thumbScene(id){const T=THREE,K=kit(),{lin,STD,PAINT,PL,BLACK,TRIM,CHROM
     const kz=new T.Group();kz.position.set(-1.2,0,-8.2);scene.add(kz);box(kz,12.5,6.6,6,PAINT('#7a5a3c'),0,3.3,0);box(kz,12.9,.45,6.4,PL('#4a3b2c'),0,6.8,0);
     box(kz,4.4,4.5,.2,STD('#2a2d33',{roughness:.8}),-3.2,2.25,3.05);box(kz,4.4,4.5,.2,STD('#5a4632',{roughness:.8}),3.2,2.25,3.05);
     veh(5,-2.2,1.85);cam.position.set(5.5,5,13);at=[-.8,2.6,-2.5];}
-  else if(id==='vrij-amb'){[...scene.children].forEach(o=>{if(o.position&&o.position.z<-4&&Math.abs(o.position.x)<12)scene.remove(o);});
-    const kz=new T.Group();kz.position.set(-1.2,0,-8.2);scene.add(kz);box(kz,12.5,6.6,6,PAINT('#f2f4f7'),0,3.3,0);box(kz,12.9,.45,6.4,PL('#1f8a44'),0,6.8,0);
-    box(kz,4.4,4.5,.2,STD('#2a2d33',{roughness:.8}),-3.2,2.25,3.05);box(kz,4.4,4.5,.2,STD('#cfd3da',{metalness:.5,roughness:.4}),3.2,2.25,3.05);
-    for(let y=.4;y<4.5;y+=.4)box(kz,4.4,.05,.05,STD('#9aa0aa'),3.2,y,3.17,{ns:true});
-    const sT=tex(512,96,(x,W,H)=>{x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle='#1f8a44';x.font='900 66px Arial';x.textAlign='center';x.fillText('AMBULANCE',W/2,74);});
-    add(kz,new T.PlaneGeometry(6.4,1.1),new T.MeshStandardMaterial({map:sT,roughness:.5}),0,5.55,3.06,{ns:true});box(kz,2.1,9.5,2.1,PAINT('#1f8a44'),5.4,4.75,-1.6);
-    veh(6,-2.2,1.85);cam.position.set(5.5,5,13);at=[-.8,2.6,-2.5];}
+  else if(id==='vrij-amb'){[...scene.children].forEach(o=>{if(o.position&&o.position.z<-4&&Math.abs(o.position.x)<24)scene.remove(o);});
+    const hm=hospModel(T);if(hm){const hg=new T.Group();hg.position.set(2,0,-19);hg.rotation.y=HOSPRY;hg.add(hm);scene.add(hg);}
+    veh(6,-3.5,1.85);cam.position.set(9,5.2,21);at=[-.5,7.6,-12];cam.fov=42;}
   else if(id==='vrij-pol'){[...scene.children].forEach(o=>{if(o.position&&o.position.z<-4&&Math.abs(o.position.x)<12)scene.remove(o);});
     const kz=new T.Group();kz.position.set(-1.2,0,-8.2);scene.add(kz);box(kz,12.5,6.6,6,PAINT('#2b4fa8'),0,3.3,0);box(kz,12.9,.45,6.4,PL('#e9e2d5'),0,6.8,0);
     box(kz,4.4,4.5,.2,STD('#2a2d33',{roughness:.8}),-3.2,2.25,3.05);box(kz,4.4,4.5,.2,STD('#cfd3da',{metalness:.5,roughness:.4}),3.2,2.25,3.05);
@@ -5715,7 +5728,8 @@ function cardPic(src,yaw){try{const T=THREE;if(!thumbRenderer())return null;cons
     bb.max.y=Math.min(bb.max.y,1.6);const c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()),r=Math.max(sz.x,sz.y,sz.z);
     const cam=new T.PerspectiveCamera(30,1,.01,100);cam.position.set(c.x+r*.9,c.y+r*.4,c.z+r*1.9);cam.lookAt(c);rd.setSize(240,240,false);rd.render(sc,cam);u=TR3.c.toDataURL('image/png');rd.setSize(720,300,false);}
   finally{if(par)par.add(src);else sc.remove(src);src.position.copy(p0);src.rotation.y=r0;src.visible=vis;}return u;}catch(e){console.warn(e);return null;}}
-function thumbFor(id0){{const mm=M[MID(id0)];if(mm&&mm.noT3)return null;}const id=id0,KEY=id0+(S.night?'#n':'');if(THUMB[KEY])return THUMB[KEY];if(NO3D||!window.THREE||!G3)return null;if(!thumbRenderer()){NO3D=true;return null;}
+setTimeout(()=>{if(window.THREE)hospModel(THREE);},1500);
+function thumbFor(id0){if(id0==='vrij-amb'&&window.THREE&&!(HOSPG&&HOSPG.ok)){hospModel(THREE);return null;}{const mm=M[MID(id0)];if(mm&&mm.noT3)return null;}const id=id0,KEY=id0+(S.night?'#n':'');if(THUMB[KEY])return THUMB[KEY];if(NO3D||!window.THREE||!G3)return null;if(!thumbRenderer()){NO3D=true;return null;}
   try{const {scene,cam}=thumbScene(id);if(S.night)nightThumb(scene);TR3.rd.toneMappingExposure=S.night?.6:1;TR3.rd.render(scene,cam);TR3.rd.toneMappingExposure=1;THUMB[KEY]=TR3.c.toDataURL('image/jpeg',.86);
     scene.traverse(o=>{if(o.geometry)o.geometry.dispose();});return THUMB[KEY];}catch(e){console.warn(e);return null;}}
 function preThumbs(){const ids=[];VALL.forEach(v=>{if(v.missions.length>1)v.missions.forEach(id=>{if(!M[MID(id)].city||G3)ids.push(id);});});let i=0;
@@ -5744,7 +5758,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <button class="sitm" data-reset="${sure?2:1}"><span class="sic" style="background:#e8453c"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stx"><b>${sure?'Weet je het zeker?':'Spel resetten'}</b><small>${sure?'Tik nog een keer om alle sterren en missies te wissen':'Wist alle sterren en gehaalde missies'}</small></span>${sure?'':CHV}</button>
     ${sure?'<div class="ssure"><button class="vpill sdel" data-reset="2">Ja, wis alles</button><button class="vpill" data-cancel>Nee, toch niet</button></div>':''}
   </div>
-  <div class="sfoot">Versie v12.38 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
+  <div class="sfoot">Versie v12.39 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',BKUPI='<svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',BKDNI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',CHKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
