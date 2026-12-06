@@ -477,6 +477,16 @@ body.uiTiles #menu .picker,body.uiTiles .varr{display:none}
 #walkBtn:active{transform:translateY(3px)}
 body.uiTiles #walkBtn,body.shopping #walkBtn{display:none}
 .tcard .lab,.tcard .tst{z-index:2}.tcard .img{z-index:1;width:54%}
+.overlay{z-index:20}
+/* vlakken: kop staat vast, alleen de lijst schuift */
+body.uiTiles #menu::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(206px + env(safe-area-inset-top));background:linear-gradient(#bfe2ff,#dcecff);z-index:5;box-shadow:0 6px 14px rgba(15,29,58,.10)}
+#tilesUI{top:calc(206px + env(safe-area-inset-top));padding:12px 14px 30px}
+.tlev{position:absolute;z-index:6;left:64px;right:8px;width:auto;top:calc(154px + env(safe-area-inset-top));margin:0;display:none;justify-content:center;background:none;box-shadow:none;padding:0}
+.tlev .tl{background:rgba(255,255,255,.55)!important;margin:0 2px;padding:7px 9px!important}.tlev .tl[aria-pressed="true"]{background:#fff!important}
+body.uiTiles .tlev{display:flex}
+.tlev .tl{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:0;background:transparent;font:800 13px/1 var(--body);color:#4a5a76}
+.tlev .tl svg{width:11px;height:11px}
+.tlev .tl[aria-pressed="true"]{background:#fff;color:#0f1d3a;box-shadow:0 2px 8px rgba(15,29,58,.16)}
 </style>
 </head>
 <body>
@@ -544,7 +554,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="flogo" aria-label="Finn op missie"><i></i><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.36 beta</div>
+    <div id="ver">v12.38 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><div class="wlab">Stuur <small>voor alle voertuigen</small></div><div class="wrow" id="shopWheels"></div><button class="buy" id="shopBuy" hidden></button></div><div id="shopWpv" hidden></div>
@@ -552,7 +562,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <button id="walkBtn" aria-label="Lopen met Finn"><span class="wimg"></span><span class="wft"><svg viewBox="0 0 40 40"><g fill="#1d2a4a"><ellipse cx="14" cy="13" rx="5" ry="7.5"/><ellipse cx="26" cy="25" rx="5" ry="7.5"/></g></svg></span></button>
     <button class="varr" id="vPrev" aria-label="Vorige auto"><svg viewBox="0 0 24 24"><path d="M15 4.5L7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="varr" id="vNext" aria-label="Volgende auto"><svg viewBox="0 0 24 24"><path d="M9 4.5L16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div id="tilesUI" hidden><div class="tlev" id="tlev"></div><div class="tlist" id="tlist"></div></div>
+    <div class="tlev" id="tlev"></div><div id="tilesUI" hidden><div class="tlist" id="tlist"></div></div>
     <div class="picker pad" id="picker">
       <div class="vname" id="vname"></div>
       <div class="vdots" id="vdots"></div>
@@ -5734,7 +5744,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <button class="sitm" data-reset="${sure?2:1}"><span class="sic" style="background:#e8453c"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stx"><b>${sure?'Weet je het zeker?':'Spel resetten'}</b><small>${sure?'Tik nog een keer om alle sterren en missies te wissen':'Wist alle sterren en gehaalde missies'}</small></span>${sure?'':CHV}</button>
     ${sure?'<div class="ssure"><button class="vpill sdel" data-reset="2">Ja, wis alles</button><button class="vpill" data-cancel>Nee, toch niet</button></div>':''}
   </div>
-  <div class="sfoot">Versie v12.36 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
+  <div class="sfoot">Versie v12.38 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',BKUPI='<svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',BKDNI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',CHKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6458,15 +6468,16 @@ function init3D(){
   G3.resize=resize;window.addEventListener('resize',resize);resize();
   /* losse 3D-plaatjes (zonder achtergrond) van de voertuigen en Finn, voor het vlakken-startscherm */
   G3.snap=(list)=>{let sr;try{sr=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});}catch(e){return null;}if(!sr.getContext())return null;
-    sr.setPixelRatio(1);const W=640,H=420;sr.setSize(W,H,false);sr.outputEncoding=rd.outputEncoding;sr.toneMapping=rd.toneMapping;sr.toneMappingExposure=rd.toneMappingExposure;sr.setClearColor(0,0);
+    sr.setPixelRatio(1);const W=960,H=620;sr.setSize(W,H,false);sr.outputEncoding=rd.outputEncoding;sr.toneMapping=rd.toneMapping;sr.toneMappingExposure=rd.toneMappingExposure;sr.setClearColor(0,0);
     const sc=new T.PerspectiveCamera(26,W/H,.1,200),bg=scene.background,fg=scene.fog,out=[];scene.background=null;scene.fog=null;
     const cut=c2=>{const x=c2.getContext('2d'),d=x.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let xx=0;xx<W;xx+=2){if(d[(y*W+xx)*4+3]>20){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}}
       if(x1<=x0)return null;x0=Math.max(0,x0-4);y0=Math.max(0,y0-4);x1=Math.min(W,x1+5);y1=Math.min(H,y1+5);const o=document.createElement('canvas');o.width=x1-x0;o.height=y1-y0;o.getContext('2d').drawImage(c2,x0,y0,x1-x0,y1-y0,0,0,x1-x0,y1-y0);return o.toDataURL('image/png');};
-    try{for(const it of list){const g=(it==='boy'||it==='head')?(GB&&GB.g):vs[it];if(!g){out.push(null);continue;}g.updateMatrixWorld(true);const keep=new Set();g.traverse(o=>keep.add(o));const hid=[];
+    try{for(const it of list){const g=(it==='boy'||it==='head')?(GB&&GB.g):vs[it];if(!g){out.push(null);continue;}const gbv=GB&&GB.g.visible,bdv=GB&&GB.badge&&GB.badge.visible;if(GB&&g!==GB.g)GB.g.visible=false;if(GB&&GB.badge)GB.badge.visible=false;g.updateMatrixWorld(true);const keep=new Set();g.traverse(o=>keep.add(o));const hid=[];
       scene.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints||o.isLine)&&!keep.has(o)&&o.visible){hid.push(o);o.visible=false;}});
       const s=g.scale.x||1;if(it==='head'){sc.fov=22;sc.position.copy(g.localToWorld(new T.Vector3(.3/s,1.3/s,1.9/s)));sc.lookAt(g.localToWorld(new T.Vector3(0,1.16/s,0)));}else if(it==='boy'){sc.fov=24;sc.position.copy(g.localToWorld(new T.Vector3(.6/s,1.2/s,5.2/s)));sc.lookAt(g.localToWorld(new T.Vector3(0,.78/s,0)));}
-      else{const bb=new T.Box3().setFromObject(g),L=bb.getSize(new T.Vector3()).length();sc.fov=26;const k=L*.95/s;sc.position.copy(g.localToWorld(new T.Vector3(.62*k,.3*k,.72*k)));sc.lookAt(bb.getCenter(new T.Vector3()));}
-      sc.updateProjectionMatrix();sr.render(scene,sc);hid.forEach(o=>o.visible=true);
+      else{/* hele voertuig in beeld: afstand uit de omhullende bol, kijkrichting schuin van voren */const bb=new T.Box3().setFromObject(g),R=bb.getSize(new T.Vector3()).length()/2,ce=bb.getCenter(new T.Vector3());sc.fov=24;sc.aspect=W/H;
+        const o0=g.localToWorld(new T.Vector3(0,0,0)),dir=g.localToWorld(new T.Vector3(.62,.3,.72)).sub(o0).normalize(),vh=sc.fov*Math.PI/360,hh=Math.atan(Math.tan(vh)*sc.aspect),d=R/Math.sin(Math.min(vh,hh))*1.02;sc.position.copy(ce).addScaledVector(dir,d);sc.lookAt(ce);}
+      sc.updateProjectionMatrix();sr.render(scene,sc);hid.forEach(o=>o.visible=true);if(GB){GB.g.visible=gbv;if(GB.badge)GB.badge.visible=bdv;}
       const c2=document.createElement('canvas');c2.width=W;c2.height=H;c2.getContext('2d').drawImage(sr.domElement,0,0);out.push(cut(c2));}}
     catch(e){console.warn('snap',e);}
     scene.background=bg;scene.fog=fg;try{sr.dispose();sr.forceContextLoss();}catch(e){}return out;};
@@ -9546,7 +9557,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();A();b.remove();helLoad();};$('drive').appendChild(b);}
 
   /* ---- lopen met Finn: parkeerplaats met de voertuigen van de zijmissies ---- */
-  const WLK={on:false,x:0,z:0,h:0,v:0,fwd:0,stk:0,ph:0,boy:null,cars:[],busy:false,t:0,lastSay:0};
+  const WBH=1.95;const WLK={on:false,x:0,z:0,h:0,v:0,fwd:0,stk:0,ph:0,boy:null,cars:[],busy:false,t:0,lastSay:0};
   const inPlot=(x,z)=>WLOTS.some(L=>Math.abs(x-L.c[0])<(B-RW)/2&&Math.abs(z-L.c[1])<(B-RW)/2);
   function walkTiles(){if(walkTiles.t)return walkTiles.t;const cv=document.createElement('canvas');cv.width=cv.height=512;const q=cv.getContext('2d');q.fillStyle=NIGHT?'#3e3c39':'#625d57';q.fillRect(0,0,512,512);
     const TONES=NIGHT?[[92,89,85],[98,90,82],[86,84,82]]:[[150,144,135],[160,146,130],[138,134,128],[146,136,124]];
@@ -9589,23 +9600,26 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const hs=WRC.intersectObjects(S,true);if(hs.some(wHitOk))return true;}}return false;}
   function walkGround(x,z){const S=walkSolid(true);WRC.set(_wv.set(x,(WLK.gy||0)+1.1,z),new T.Vector3(0,-1,0));WRC.near=0;WRC.far=3;const hs=WRC.intersectObjects(S,true).filter(wHitOk);for(const h of hs){if(h.point.y<(WLK.gy||0)+.75)return h.point.y;}return null;}
   function walkHud(){const d=document.createElement('div');d.id='walkHud';d.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:7';
-    d.innerHTML=`<div id="wStk" style="position:absolute;right:18px;bottom:calc(30px + env(safe-area-inset-bottom));width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#34496f,#141d33);border:4px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:auto;touch-action:none">
-        <svg viewBox="0 0 40 30" style="position:absolute;left:89px;top:8px;width:32px"><path d="M20 4 L36 26 H4 Z" fill="#3ec46d"/></svg><svg viewBox="0 0 40 30" style="position:absolute;left:93px;bottom:10px;width:24px"><path d="M20 26 L34 6 H6 Z" fill="#ff8a1a"/></svg>
-        <svg viewBox="0 0 30 40" style="position:absolute;left:10px;top:85px;width:24px"><path d="M4 20 L24 4 V36 Z" fill="#8fd3ff"/></svg><svg viewBox="0 0 30 40" style="position:absolute;right:10px;top:85px;width:24px"><path d="M26 20 L6 4 V36 Z" fill="#8fd3ff"/></svg>
-        <div id="wStkK" style="position:absolute;left:65px;top:65px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#ffc21a 45%,#d08a00);border:3px solid #fff;box-shadow:0 8px 14px rgba(0,0,0,.5)"></div></div>`;
+    /* rechthoekige bediening over de hele breedte: vinger omhoog = lopen (verder = rennen), omlaag = achteruit, opzij = draaien */
+    d.innerHTML=`<div id="wStk" style="position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));height:150px;border-radius:28px;background:linear-gradient(#34496f,#141d33);border:4px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:auto;touch-action:none">
+        <svg viewBox="0 0 40 30" style="position:absolute;left:50%;margin-left:-15px;top:8px;width:30px"><path d="M20 4 L36 26 H4 Z" fill="#3ec46d"/></svg><svg viewBox="0 0 40 30" style="position:absolute;left:50%;margin-left:-11px;bottom:8px;width:22px"><path d="M20 26 L34 6 H6 Z" fill="#ff8a1a"/></svg>
+        <svg viewBox="0 0 30 40" style="position:absolute;left:14px;top:50%;margin-top:-16px;width:24px"><path d="M4 20 L24 4 V36 Z" fill="#8fd3ff"/></svg><svg viewBox="0 0 30 40" style="position:absolute;right:14px;top:50%;margin-top:-16px;width:24px"><path d="M26 20 L6 4 V36 Z" fill="#8fd3ff"/></svg>
+        <div id="wStkK" style="position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#ffc21a 45%,#d08a00);border:3px solid #fff;box-shadow:0 8px 14px rgba(0,0,0,.5);pointer-events:none;will-change:transform"></div></div>`;
     $('drive').appendChild(d);
     const stk=$('wStk'),sk=$('wStkK');let sd=false;
-    const sset=e=>{const r=stk.getBoundingClientRect();let v=(e.clientX-(r.left+r.width/2))/(r.width*.36),w=(e.clientY-(r.top+r.height/2))/(r.height*.36);const l=Math.hypot(v,w);if(l>1){v/=l;w/=l;}WLK.stk=v;WLK.fwd=-w;sk.style.left=(65+v*62)+'px';sk.style.top=(65+w*62)+'px';};
+    const sset=e=>{const r=stk.getBoundingClientRect(),hx=Math.min(r.width/2-44,150),hy=r.height/2-36;let v=(e.clientX-(r.left+r.width/2))/hx,w=(e.clientY-(r.top+r.height/2))/hy;v=Math.max(-1,Math.min(1,v));w=Math.max(-1,Math.min(1,w));
+      WLK.stk=v;WLK.fwd=-w;sk.style.transform=`translate(${v*hx}px,${w*hy}px)`;};
     stk.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();A();sd=true;try{stk.setPointerCapture(e.pointerId);}catch(_){}sset(e);});stk.addEventListener('pointermove',e=>{if(sd){e.stopPropagation();sset(e);}});
-    ['pointerup','pointercancel','lostpointercapture'].forEach(t2=>stk.addEventListener(t2,e=>{sd=false;e.stopPropagation();WLK.stk=0;WLK.fwd=0;sk.style.left='65px';sk.style.top='65px';}));}
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t2=>stk.addEventListener(t2,e=>{sd=false;e.stopPropagation();WLK.stk=0;WLK.fwd=0;sk.style.transform='';}));}
+  /* Finn in loopmodus: groter, zodat hij bij de mensen en huizen in de stad past (voorbijgangers zijn 1,8 m) */
   function walkCam(){const fx=Math.sin(WLK.h),fz=Math.cos(WLK.h),gy=WLK.gy||0;
   /* camera niet in een muur of boom: van Finn naar de camera kijken; staat er iets tussen, dan gaat de camera
      dichterbij en hoger (meer van bovenaf), zodat je Finn altijd goed ziet */
-  const cpos=k=>[WLK.x-fx*(.4+7.1*k),gy+7.4-3.6*k,WLK.z-fz*(.4+7.1*k)];
-  const f=(WLK.cf||0)+1;WLK.cf=f;if(f%3===0&&typeof walkSolid==='function'){const o=new T.Vector3(WLK.x,gy+1.4,WLK.z),S=walkSolid(true);let best=0;
+  const Z=WBH/1.35,cpos=k=>[WLK.x-fx*(.4+7.1*k)*Z,gy+(7.4-3.6*k)*Z,WLK.z-fz*(.4+7.1*k)*Z];
+  const f=(WLK.cf||0)+1;WLK.cf=f;if(f%3===0&&typeof walkSolid==='function'){const o=new T.Vector3(WLK.x,gy+1.7,WLK.z),S=walkSolid(true);let best=0;
     for(const k of [1,.8,.62,.46,.32,.18]){const c=cpos(k),d=new T.Vector3(c[0]-o.x,c[1]-o.y,c[2]-o.z),L=d.length();d.normalize();WRC.set(o,d);WRC.near=0;WRC.far=L+.7;if(!WRC.intersectObjects(S,true).some(wHitOk)){best=k;break;}}WLK.cdT=best;}
   const t=WLK.cdT==null?1:WLK.cdT;WLK.cd=WLK.cd==null?t:WLK.cd+(t-WLK.cd)*(t<WLK.cd?.25:.05);const k=WLK.cd,c=cpos(k);
-  return [new T.Vector3(c[0],c[1],c[2]),new T.Vector3(WLK.x+fx*(1.2+2.8*k),gy+.9+.2*k,WLK.z+fz*(1.2+2.8*k))];}
+  return [new T.Vector3(c[0],c[1],c[2]),new T.Vector3(WLK.x+fx*(1.2+2.8*k)*Z,gy+(.9+.2*k)*Z,WLK.z+fz*(1.2+2.8*k)*Z)];}
   function walkSync(){st.x=WLK.x;st.z=WLK.z;st.lo=0;st.loV=0;st.hx=Math.sin(WLK.h);st.hz=Math.cos(WLK.h);st.v=WLK.v;}
   function walkTick(dt,t){if(!WLK.on)return;WLK.t+=dt;
     if(!WLK.busy){const f=WLK.fwd||0,vt=f>.12?(f-.12)/.88*5.6:f<-.25?-1.4:0;WLK.v+=(vt-WLK.v)*Math.min(1,dt*4);const tu=Math.abs(WLK.stk)>.15?WLK.stk:0;WLK.h-=tu*2.2*dt*(WLK.v<0?-1:1);
@@ -9620,7 +9634,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       for(const c of WLK.cars){const dx=WLK.x-c.p[0],dz=WLK.z-c.p[1],d=c.train?(Math.abs(dx*c.e[0]+dz*c.e[1])<3.4&&Math.abs(dx*c.sd[0]+dz*c.sd[1])<8):Math.hypot(dx,dz)<c.r;if(d){walkEnter(c);break;}}
       if(WLK.tgt){const dx=WLK.tgt[0]-WLK.x,dz=WLK.tgt[1]-WLK.z;if(Math.hypot(dx,dz)<16){WLK.tgt=null;}}}
     else{WLK.v=0;WLK.rs=0;}
-    {const sv=WLK.rs==null?WLK.v:WLK.rs;WLK.ph+=sv*dt*3.1;var a=Math.min(1,Math.abs(sv)/5.6);}if(WLK.boy){boyPose(WLK.boy,WLK.ph,a,0,t);{if(!WLK.gt||WLK.t-WLK.gt>.08||Math.abs(WLK.v)>.01){WLK.gt=WLK.t;const g=walkGround(WLK.x,WLK.z);if(g!=null)WLK.gy=(WLK.gy==null?g:WLK.gy+(g-WLK.gy)*Math.min(1,dt*14));}}WLK.boy.g.position.set(WLK.x,(WLK.gy||0)+.01,WLK.z);WLK.boy.g.rotation.y=WLK.h;}
+    {const sv=WLK.rs==null?WLK.v:WLK.rs;WLK.ph+=sv*dt*3.1*1.35/WBH;var a=Math.min(1,Math.abs(sv)/5.6);}if(WLK.boy){boyPose(WLK.boy,WLK.ph,a,0,t);{if(!WLK.gt||WLK.t-WLK.gt>.08||Math.abs(WLK.v)>.01){WLK.gt=WLK.t;const g=walkGround(WLK.x,WLK.z);if(g!=null)WLK.gy=(WLK.gy==null?g:WLK.gy+(g-WLK.gy)*Math.min(1,dt*14));}}WLK.boy.g.position.set(WLK.x,(WLK.gy||0)+.01,WLK.z);WLK.boy.g.rotation.y=WLK.h;}
     WLK.cars.forEach((c,i)=>{c.spr.position.y=6.4+Math.sin(t*2.2+i)*.25;});
     if(WLK.arw){WLK.arw.visible=!!WLK.tgt&&!WLK.busy;if(WLK.tgt){WLK.arw.position.set(WLK.x,2.35+Math.sin(t*4)*.08,WLK.z);WLK.arw.rotation.y=Math.atan2(WLK.tgt[0]-WLK.x,WLK.tgt[1]-WLK.z);}}walkSync();}
   function walkGo(D){WLK.tgt=[D.x,D.z];say(rnd([`Daar gaan we heen! Volg de gele pijl naar ${D.nm}.`,`Goed idee! Volg de gele pijl naar ${D.nm}.`]));}
@@ -9636,7 +9650,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     setTimeout(()=>{f.remove();const i=MID(c.id);if(i>=0)startMission(i);},1500);}
   function walkStart(){WLK.solid=null;WLK.gy=null;WLK.cd=null;WLK.cdT=null;WLK.on=true;const [px,pz]=truckPose();WLK.x=px+1;WLK.z=pz;WLK.h=Math.PI/2;if(WALKRET){WLK.x=WALKRET.x;WLK.z=WALKRET.z;WLK.h=WALKRET.h;WLK.back=true;WALKRET=null;}walkLot();
     {const g=new T.Group(),m=new T.MeshBasicMaterial({color:0xffc21a});const sh=new T.Shape();sh.moveTo(0,1.1);sh.lineTo(.75,.1);sh.lineTo(.28,.1);sh.lineTo(.28,-.8);sh.lineTo(-.28,-.8);sh.lineTo(-.28,.1);sh.lineTo(-.75,.1);sh.closePath();
-      const ag=new T.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:false});ag.rotateX(Math.PI/2);const a=new T.Mesh(ag,m);a.scale.setScalar(.7);g.add(a);g.visible=false;scene.add(g);WLK.arw=g;}const R=makeBoy(1.35);if(R){WLK.boy=R;scene.add(R.g);}walkSync();}
+      const ag=new T.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:false});ag.rotateX(Math.PI/2);const a=new T.Mesh(ag,m);a.scale.setScalar(.7);g.add(a);g.visible=false;scene.add(g);WLK.arw=g;}const R=makeBoy(WBH);if(R){WLK.boy=R;scene.add(R.g);}walkSync();}
   function helHud(){const d=document.createElement('div');d.id='heliHud';d.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:7';
     d.innerHTML=`<div id="hCol" style="position:absolute;left:16px;bottom:calc(28px + env(safe-area-inset-bottom));width:92px;height:270px;border-radius:28px;background:linear-gradient(#2c3f63,#16223a);border:4px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:auto;touch-action:none">
         <svg viewBox="0 0 40 30" style="position:absolute;left:26px;top:8px;width:40px"><path d="M20 4 L34 24 H6 Z" fill="#3ec46d"/></svg><svg viewBox="0 0 40 30" style="position:absolute;left:26px;bottom:8px;width:40px"><path d="M20 26 L34 6 H6 Z" fill="#ff8a1a"/></svg>
@@ -10705,7 +10719,7 @@ window.addEventListener('keydown',e=>{if($('menu').hidden||!$('sheet').hidden)re
 function show(id){['menu','play','drive'].forEach(s=>$(s).hidden=s!==id);if(S.music&&S.sound&&!document.hidden&&(MUS.timer||(window.__song&&!window.__song.paused))){if(id==='menu')musicStart();else{songOff();musicStart();}}if(id==='menu')ambStart();else ambStop();if(id==='menu'&&G3){G3.last=performance.now();G3.resize();if(S.startUI==='tiles')tilesImgs();walkImg();}}
 function goHome(){if(WALKRET&&M[cur]&&M[cur].id!=='vrij-lopen'){const i=MID('vrij-lopen');if(i>=0){startMission(i);return;}}WALKRET=null;stopAll();hush();musicDuck(1);updateMenu();show('menu');}
 function coinUI(){document.querySelectorAll('.coinNum').forEach(e=>e.textContent=S.coins);}
-function renderLevels(){const tl=$('tlev');$('levels').innerHTML=Object.keys(LVL).map(k=>{const n=LVL[k].stars,rows=n===3?[2,1]:[n];return `<button class="lvl" data-l="${k}" aria-pressed="${S.level===k}" aria-label="${LVL[k].name}"><span class="md">${rows.map(c=>`<span class="r">${Array(c).fill(`<svg viewBox="-12 -12 24 24">${star(0,0,10,'#ffd23a')}</svg>`).join('')}</span>`).join('')}</span><span class="l">${LVL[k].name}</span></button>`;}).join('');if(tl)tl.innerHTML=$('levels').innerHTML;}
+function renderLevels(){const tl=$('tlev');$('levels').innerHTML=Object.keys(LVL).map(k=>{const n=LVL[k].stars,rows=n===3?[2,1]:[n];return `<button class="lvl" data-l="${k}" aria-pressed="${S.level===k}" aria-label="${LVL[k].name}"><span class="md">${rows.map(c=>`<span class="r">${Array(c).fill(`<svg viewBox="-12 -12 24 24">${star(0,0,10,'#ffd23a')}</svg>`).join('')}</span>`).join('')}</span><span class="l">${LVL[k].name}</span></button>`;}).join('');if(tl)tl.innerHTML=Object.keys(LVL).map(k=>`<button class="tl" data-l="${k}" aria-pressed="${S.level===k}">${Array(LVL[k].stars).fill(`<svg viewBox="-12 -12 24 24">${star(0,0,10,'#ffc21a')}</svg>`).join('')}${LVL[k].name}</button>`).join('');}
 let garageNight=null;
 function nightUI(){if(garageNight)garageNight(!!S.night);if(G3setNight)G3setNight(!!S.night);const b=$('nightBtn');if(!b)return;b.innerHTML=S.night?'<svg viewBox="-15 -15 30 30"><path d="M3-10 A10 10 0 1 0 10 5 A8 8 0 1 1 3-10Z" fill="#ffe08a"/><circle cx="-7" cy="-8" r="1.3" fill="#fff"/><circle cx="9" cy="-9" r="1.1" fill="#fff"/></svg>':'<svg viewBox="-15 -15 30 30"><circle r="6" fill="#ffcf33"/>'+[0,1,2,3,4,5,6,7].map(i=>`<line x1="${(Math.cos(i*.785)*8.5).toFixed(2)}" y1="${(Math.sin(i*.785)*8.5).toFixed(2)}" x2="${(Math.cos(i*.785)*12).toFixed(2)}" y2="${(Math.sin(i*.785)*12).toFixed(2)}" stroke="#ffcf33" stroke-width="2.4" stroke-linecap="round"/>`).join('')+'</svg>';b.classList.toggle('isnight',!!S.night);document.body.classList.toggle('night',!!S.night);b.setAttribute('aria-pressed',String(!!S.night));}
 function updateMenu(){coinUI();renderLevels();vehLabel();nightUI();if(S.startUI==='tiles')tilesRender();}
