@@ -497,6 +497,47 @@ body.uiTiles #menu::before{height:calc(176px + env(safe-area-inset-top))}
 .tlev .tl{font-size:12.5px!important;padding:7px 9px!important;white-space:nowrap;flex:0 1 auto;min-width:0}
 .flogo{margin-top:10px}
 .tcard.walk .img{height:124px}.tcard.walk .img img{max-height:124px}
+
+/* ===== vlakken: winkel en animaties ===== */
+body.shopping #tilesUI,body.shopping .tlev,body.uiTiles.shopping #menu::before{display:none!important}
+.tcard .tgo{top:34%}
+.tcard .tshop{position:absolute;right:12px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:3}
+.tcard .tshop svg{width:24px;height:24px}.tcard .tshop:active{transform:translateY(2px)}
+/* binnenkomen: de vlakken stuiteren een voor een binnen */
+.tlist.in .tcard{animation:tIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.tlist.in .tcard:nth-child(2){animation-delay:.08s}.tlist.in .tcard:nth-child(3){animation-delay:.16s}.tlist.in .tcard:nth-child(4){animation-delay:.24s}.tlist.in .tcard:nth-child(5){animation-delay:.32s}
+@keyframes tIn{from{opacity:0;transform:translateX(60px) scale(.9)}to{opacity:1;transform:none}}
+/* auto's staan stationair te trillen en veren een beetje */
+.tcard .img img{animation:tIdle 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.tcard:nth-child(2) .img img{animation-delay:-.7s}.tcard:nth-child(3) .img img{animation-delay:-1.4s}.tcard:nth-child(4) .img img{animation-delay:-2s}
+@keyframes tIdle{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-.6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-1px) rotate(.4deg)}}
+.tcard.walk .img img{animation:tWave 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes tWave{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg) translateY(-3px)}40%{transform:rotate(2deg)}60%{transform:rotate(-1deg) translateY(-2px)}}
+/* zwaailicht-gloed achter de auto */
+.tcard .tlit{position:absolute;right:120px;top:6px;width:120px;height:60px;border-radius:50%;filter:blur(14px);opacity:0;z-index:0;animation:tLit 1s steps(1) infinite;pointer-events:none}
+.tcard:nth-child(1) .tlit{--c1:#4d8bff;--c2:#ff3b3b}.tcard:nth-child(2) .tlit{--c1:#4d8bff;--c2:#7fb2ff}.tcard:nth-child(3) .tlit{--c1:#4d8bff;--c2:#9fd0ff}.tcard:nth-child(4) .tlit{--c1:#ffb000;--c2:#ffe27a}.tcard.walk .tlit{display:none}
+@keyframes tLit{0%{opacity:.75;background:var(--c1)}25%{opacity:0}50%{opacity:.75;background:var(--c2)}75%{opacity:0}}
+/* de strepen schuiven langzaam */
+.tcard .pat{background-size:51px 51px;animation:tPat 6s linear infinite}
+@keyframes tPat{to{background-position:51px 0}}
+/* afspelen-knop ademt */
+.tcard .tgo{animation:tPulse 1.8s ease-in-out infinite}
+@keyframes tPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* tikken: de auto rijdt het vlak uit */
+.tcard.go .img img{animation:tGo .45s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes tGo{0%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(1deg)}100%{transform:translateX(160%) scale(.9);opacity:0}}
+/* logo: FINN veert, het lintje wiebelt af en toe */
+.flogo b{animation:fBob 3.2s ease-in-out infinite}
+@keyframes fBob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
+.flogo span{animation:fWig 5s ease-in-out infinite}
+@keyframes fWig{0%,84%,100%{transform:rotate(-3deg)}88%{transform:rotate(3deg) scale(1.06)}92%{transform:rotate(-6deg)}96%{transform:rotate(-1deg)}}
+/* wolkjes drijven door de kop */
+body.uiTiles #menu .title::before,body.uiTiles #menu .title::after{content:'';position:absolute;top:calc(36px + env(safe-area-inset-top));width:84px;height:26px;border-radius:20px;background:#fff;opacity:.85;box-shadow:22px -10px 0 4px #fff,-20px -4px 0 -2px #fff;z-index:5;animation:fCloud 38s linear infinite;pointer-events:none}
+body.uiTiles #menu .title::after{top:calc(98px + env(safe-area-inset-top));width:60px;height:18px;opacity:.7;animation-duration:52s;animation-delay:-26s}
+@keyframes fCloud{from{left:-120px}to{left:calc(100% + 40px)}}
+body.uiTiles #menu .title{z-index:6}body.uiTiles #menu .flogo{position:relative;z-index:7}
+@media (prefers-reduced-motion:reduce){.tlist.in .tcard,.tcard .img img,.tcard .tlit,.tcard .pat,.tcard .tgo,.flogo b,.flogo span,body.uiTiles #menu .title::before,body.uiTiles #menu .title::after{animation:none!important}}
+body.uiTiles #menu .topbar,body.uiTiles #menu #coinChip{z-index:9}
 </style>
 </head>
 <body>
@@ -566,7 +607,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="flogo" aria-label="Finn op missie"><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.44 beta</div>
+    <div id="ver">v12.45 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><div class="wlab">Stuur <small>voor alle voertuigen</small></div><div class="wrow" id="shopWheels"></div><button class="buy" id="shopBuy" hidden></button></div><div id="shopWpv" hidden></div>
@@ -5776,7 +5817,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <button class="sitm" data-reset="${sure?2:1}"><span class="sic" style="background:#e8453c"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stx"><b>${sure?'Weet je het zeker?':'Spel resetten'}</b><small>${sure?'Tik nog een keer om alle sterren en missies te wissen':'Wist alle sterren en gehaalde missies'}</small></span>${sure?'':CHV}</button>
     ${sure?'<div class="ssure"><button class="vpill sdel" data-reset="2">Ja, wis alles</button><button class="vpill" data-cancel>Nee, toch niet</button></div>':''}
   </div>
-  <div class="sfoot">Versie v12.44 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
+  <div class="sfoot">Versie v12.45 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',BKUPI='<svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',BKDNI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',CHKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6467,7 +6508,7 @@ function init3D(){
   let heli=null,heliT=4+Math.random()*8;
   function stepOutside(dt,t){carT-=dt;if(carT<=0&&cars.length<5){spawnCar();carT=2.5+Math.random()*4.5;}
     for(let i=cars.length-1;i>=0;i--){const c=cars[i];const sp=c.v*(GL.rainOn?.75:1);c.g.position.x+=c.dir*sp*dt;if(Math.abs(c.g.position.x)>62){OUT.remove(c.g);cars.splice(i,1);}}
-    trainT-=dt;if(!train&&trainT<=0)spawnTrainG();if(train){train.g.position.x-=train.v*dt;if(!train.honk&&train.g.position.x<30){train.honk=true;try{if(S.sound!==false){const h=hornStart('trein');setTimeout(()=>h&&h.stop(),600);}}catch(e){}}
+    trainT-=dt;if(!train&&trainT<=0)spawnTrainG();if(train){train.g.position.x-=train.v*dt;if(!train.honk&&train.g.position.x<30){train.honk=true;try{if(S.sound!==false&&S.startUI!=='tiles'){const h=hornStart('trein');setTimeout(()=>h&&h.stop(),600);}}catch(e){}}
       if(train.g.position.x+train.len< -80){OUT.remove(train.g);train=null;trainT=22+Math.random()*20;}}
     heliT-=dt;if(!heli&&heliT<=0){const H=heliM();H.g.scale.setScalar(1.1);world.add(H.g);const dir=Math.random()<.5?1:-1;heli={H,dir,x:dir>0?-55:55,y:9.5+Math.random()*1.5,z:-34-Math.random()*6};H.g.rotation.y=dir>0?Math.PI/2:-Math.PI/2;}
     if(heli){heli.x+=heli.dir*9*dt;heli.H.g.position.set(heli.x,heli.y+Math.sin(t*1.3)*.4,heli.z);heli.H.rot.rotation.y+=dt*28;if(heli.H.tr)heli.H.tr.rotation.x+=dt*30;heli.H.bcn.visible=Math.floor(t*2)%2===0;
@@ -10733,14 +10774,16 @@ $('walkBtn').onclick=()=>{A();const i=MID('vrij-lopen');if(i>=0){tone(660,.08,'s
 $('vPrev').onclick=()=>{A();sfx.pop();selectVeh(S.veh-1);};$('vNext').onclick=()=>{A();sfx.pop();selectVeh(S.veh+1);};
 /* ---------- startscherm: showroom (standaard) of grote vlakken (instellingen) ---------- */
 let TIMG=null;function tilesDirty(){TIMG=null;}
-function tilesRender(){const L=$('tlist');if(!L)return;const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+function tilesRender(){const L=$('tlist');if(!L)return;const BRUSH='<svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.8 7.8-6-6z" fill="#ffc21a" stroke="#1d2a4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.7 11.3l6 6-1.6 1.6c-1.4 1.4-3.6 1.6-5.2.5L3 21l.9-3.2c-.9-1.6-.7-3.6.6-4.9z" fill="#e8412f" stroke="#1d2a4a" stroke-width="1.6" stroke-linejoin="round"/></svg>';const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
   const wi=MID('vrij-lopen');
-  L.innerHTML=VEH.map((v,i)=>`<button class="tcard" data-tv="${i}" style="background:${v.tint}"><span class="pat"></span><span class="lab">${v.team==='Rijkswaterstaat'?v.name:v.team}</span><span class="tst">${vStarHTML(vStars(v))}</span><span class="img">${TIMG&&TIMG[i]?`<img src="${TIMG[i]}" alt="">`:`<svg viewBox="-110 -80 240 140">${v.f()}</svg>`}</span><span class="tgo">${PLAY}</span></button>`).join('')
+  L.innerHTML=VEH.map((v,i)=>`<button class="tcard" data-tv="${i}" style="background:${v.tint}"><span class="pat"></span><span class="lab">${v.team==='Rijkswaterstaat'?v.name:v.team}</span><span class="tst">${vStarHTML(vStars(v))}</span><span class="tlit"></span><span class="img">${TIMG&&TIMG[i]?`<img src="${TIMG[i]}" alt="">`:`<svg viewBox="-110 -80 240 140">${v.f()}</svg>`}</span><span class="tgo">${PLAY}</span>${typeof shopN==='function'?`<span class="tshop" data-ts="${i}" role="button" aria-label="Winkel">${BRUSH}</span>`:''}</button>`).join('')
    +(wi>=0?`<button class="tcard walk" data-tw="1" style="background:linear-gradient(135deg,#3fbf5f,#23803c)"><span class="pat"></span><span class="lab">Lopen</span><span class="img">${TIMG&&TIMG[VEH.length]?`<img src="${TIMG[VEH.length]}" alt="">`:'<svg viewBox="0 0 40 40"><g fill="#fff"><ellipse cx="14" cy="14" rx="5" ry="7.5"/><ellipse cx="26" cy="24" rx="5" ry="7.5"/></g></svg>'}</span><span class="tgo">${PLAY}</span></button>`:'');}
 function tilesImgs(){if(TIMG||S.startUI!=='tiles')return;if(!G3||!G3.snap){setTimeout(tilesImgs,1000);return;}setTimeout(()=>{if(TIMG||S.startUI!=='tiles'||$('menu').hidden)return;const r=G3.snap([...VEH.map((_,i)=>i),'boy']);if(r){const ok=r.slice(0,VEH.length).every(x=>x)&&r[VEH.length];TIMG=r;tilesRender();if(!ok){TIMG=null;setTimeout(tilesImgs,1500);}}},350);}
 let WIMG=null;function walkImg(){if(WIMG)return;if(!G3||!G3.snap){setTimeout(walkImg,1000);return;}setTimeout(()=>{if(WIMG||$('menu').hidden)return;const r=G3.snap(['head']);if(r&&r[0]){WIMG=r[0];$('walkBtn').querySelector('.wimg').style.backgroundImage=`url(${WIMG})`;}else setTimeout(walkImg,1500);},600);}
-function applyUI(){walkImg();const t=S.startUI==='tiles';document.body.classList.toggle('uiTiles',t);$('tilesUI').hidden=!t;if(t){tilesRender();tilesImgs();}if(G3&&G3.resize)G3.resize();}
-$('tlist').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(b){A();const i=+b.dataset.tv;S.veh=i;save();vehLabel();if(G3)G3.target=-i*Math.PI*2/NV;openVeh(i);return;}
+function applyUI(){walkImg();const t=S.startUI==='tiles';if(t){const L=$('tlist');if(L){L.classList.remove('in');void L.offsetWidth;L.classList.add('in');}}document.body.classList.toggle('uiTiles',t);$('tilesUI').hidden=!t;if(t){tilesRender();tilesImgs();}if(G3&&G3.resize)G3.resize();}
+$('tlist').addEventListener('click',e=>{const sh=e.target.closest('[data-ts]');if(sh){e.stopPropagation();A();const i=+sh.dataset.ts;S.veh=i;save();vehLabel();if(G3){G3.target=-i*Math.PI*2/NV;}setTimeout(()=>shopOpen(),G3?350:0);return;}
+  const b=e.target.closest('[data-tv]');if(b){if(b.classList.contains('go'))return;A();const i=+b.dataset.tv;S.veh=i;save();vehLabel();if(G3)G3.target=-i*Math.PI*2/NV;
+    /* de auto rijdt het vlak uit, daarna de missies */try{const v=VEH[i];if(v.snd==='siren'||v.snd)tone(880,.08,'square',.05);}catch(_){}b.classList.add('go');setTimeout(()=>{openVeh(i);setTimeout(()=>b.classList.remove('go'),900);},360);return;}
   if(e.target.closest('[data-tw]')){A();const i=MID('vrij-lopen');if(i>=0){tone(660,.08,'sine',.1);startMission(i);}}});
 $('tlev').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;A();S.level=b.dataset.l;save();renderLevels();sfx.pop();say(LVL[S.level].name);});
 /* ---------- winkel ---------- */
@@ -10786,7 +10829,7 @@ function coinUI(){document.querySelectorAll('.coinNum').forEach(e=>e.textContent
 function renderLevels(){const tl=$('tlev');$('levels').innerHTML=Object.keys(LVL).map(k=>{const n=LVL[k].stars,rows=n===3?[2,1]:[n];return `<button class="lvl" data-l="${k}" aria-pressed="${S.level===k}" aria-label="${LVL[k].name}"><span class="md">${rows.map(c=>`<span class="r">${Array(c).fill(`<svg viewBox="-12 -12 24 24">${star(0,0,10,'#ffd23a')}</svg>`).join('')}</span>`).join('')}</span><span class="l">${LVL[k].name}</span></button>`;}).join('');if(tl)tl.innerHTML=Object.keys(LVL).map(k=>`<button class="tl" data-l="${k}" aria-pressed="${S.level===k}">${Array(LVL[k].stars).fill(`<svg viewBox="-12 -12 24 24">${star(0,0,10,'#ffc21a')}</svg>`).join('')}${LVL[k].name}</button>`).join('');}
 let garageNight=null;
 function nightUI(){if(garageNight)garageNight(!!S.night);if(G3setNight)G3setNight(!!S.night);const b=$('nightBtn');if(!b)return;b.innerHTML=S.night?'<svg viewBox="-15 -15 30 30"><path d="M3-10 A10 10 0 1 0 10 5 A8 8 0 1 1 3-10Z" fill="#ffe08a"/><circle cx="-7" cy="-8" r="1.3" fill="#fff"/><circle cx="9" cy="-9" r="1.1" fill="#fff"/></svg>':'<svg viewBox="-15 -15 30 30"><circle r="6" fill="#ffcf33"/>'+[0,1,2,3,4,5,6,7].map(i=>`<line x1="${(Math.cos(i*.785)*8.5).toFixed(2)}" y1="${(Math.sin(i*.785)*8.5).toFixed(2)}" x2="${(Math.cos(i*.785)*12).toFixed(2)}" y2="${(Math.sin(i*.785)*12).toFixed(2)}" stroke="#ffcf33" stroke-width="2.4" stroke-linecap="round"/>`).join('')+'</svg>';b.classList.toggle('isnight',!!S.night);document.body.classList.toggle('night',!!S.night);b.setAttribute('aria-pressed',String(!!S.night));}
-function updateMenu(){coinUI();renderLevels();vehLabel();nightUI();if(S.startUI==='tiles')tilesRender();}
+function updateMenu(){coinUI();renderLevels();vehLabel();nightUI();if(S.startUI==='tiles'){tilesRender();tilesImgs();}}
 function soundUI(){$('soundBtn').innerHTML=`<svg viewBox="0 0 30 30"><path d="M5 11 H10 L17 5 V25 L10 19 H5 Z" fill="#fff"/>${S.sound?'<path d="M21 10 Q25 15 21 20 M24 7 Q30 15 24 23" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>':'<path d="M21 11 L28 19 M28 11 L21 19" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'}</svg>`;$('soundBtn').classList.toggle('off',!S.sound);
   $('musicBtn').innerHTML=`<svg viewBox="0 0 30 30"><path d="M11 22 V7 L24 4 V19" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="8" cy="22" r="3.6" fill="#fff"/><circle cx="21" cy="19" r="3.6" fill="#fff"/>${S.music?'':'<path d="M4 4 L26 26" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>'}</svg>`;$('musicBtn').classList.toggle('off',!S.music);}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;A();S.level=b.dataset.l;save();renderLevels();sfx.pop();say(LVL[S.level].name);});
