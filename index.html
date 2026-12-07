@@ -473,7 +473,8 @@ body.uiTiles #menu .picker,body.uiTiles .varr{display:none}
 .sseg button.on{border-color:#2f7bff;background:#eaf2ff;color:#1a5fd6}
 .sseg button svg{width:54px;height:40px}
 #walkBtn{position:absolute;right:12px;top:calc(150px + env(safe-area-inset-top));z-index:6;width:62px;height:62px;border-radius:50%;border:3px solid #ffc21a;background:#bfe3ff;padding:0;box-shadow:0 4px 0 rgba(15,29,58,.3);-webkit-tap-highlight-color:transparent}
-#walkBtn .wimg{position:absolute;inset:0;border-radius:50%;background:#bfe3ff center 30%/cover no-repeat}
+#walkBtn .wimg{position:absolute;inset:0;border-radius:50%;background:#bfe3ff center 30%/cover no-repeat;overflow:hidden}
+#walkBtn .wimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0}#walkBtn .wimg img.on{opacity:1}
 #walkBtn .wft{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:#ffc21a;border:2px solid #fff;display:grid;place-items:center}#walkBtn .wft svg{width:18px;height:18px}
 #walkBtn:active{transform:translateY(3px)}
 body.uiTiles #walkBtn,body.shopping #walkBtn{display:none}
@@ -570,6 +571,22 @@ body.night .tcard .tlit{opacity:1;mix-blend-mode:screen}
 body.night .tcard .tlit{animation-name:tLitN!important}
 @keyframes tLitN{0%,100%{opacity:0}30%{opacity:1}60%{opacity:.1}}
 body.night.uiTiles #menu .title::before,body.night.uiTiles #menu .title::after{opacity:.18!important}
+/* ===== garage-startscherm strakker: naam onder de auto, kleinere niveaus en Speel-knop ===== */
+#menu .picker{gap:6px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#menu .vname{font-size:clamp(19px,5.4vw,23px)!important;padding:4px 18px 5px!important;border-radius:18px!important;box-shadow:0 3px 0 #1d2a4a!important}
+#menu .vname .vst svg{width:16px;height:16px}
+.vdots{margin-top:0}.vdots b{width:9px;height:9px}.vdots b.on{width:22px}
+#menu .levels{gap:16px!important;margin-top:2px!important}
+#menu .lvl{gap:3px!important;font-size:12px!important}
+#menu .lvl .md{width:44px!important;height:44px!important;border-width:3px!important;box-shadow:0 3px 0 #cfd6e1,0 6px 12px rgba(15,29,58,.12)!important}
+#menu .lvl .md svg{width:12px!important;height:12px!important}
+#menu .lvl[aria-pressed="true"] .md{width:52px!important;height:52px!important;box-shadow:0 3px 0 #d99400,0 8px 16px rgba(240,165,0,.3)!important}
+#menu .lvl[aria-pressed="true"] .md svg{width:15px!important;height:15px!important}
+#menu .lvl .l{font-size:12px!important;padding:3px 9px!important}
+#menu .prow{gap:12px;margin-top:2px}
+#menu .go{height:54px!important;font-size:clamp(21px,6vw,25px)!important;max-width:250px!important}
+#shopBtn{width:52px;height:52px;box-shadow:0 4px 0 #b97800,0 8px 16px rgba(240,165,0,.3)}#shopBtn svg{width:31px;height:31px}
+#ver{bottom:calc(3px + env(safe-area-inset-bottom))!important;font-size:10px!important}
 </style>
 </head>
 <body>
@@ -639,7 +656,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="flogo" aria-label="Finn op missie"><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.56 beta</div>
+    <div id="ver">v12.57 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><div class="wlab">Stuur <small>voor deze auto</small></div><div class="wrow" id="shopWheels"></div><button class="buy" id="shopBuy" hidden></button></div><div id="shopWpv" hidden></div>
@@ -5853,7 +5870,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <button class="sitm" data-reset="${sure?2:1}"><span class="sic" style="background:#e8453c"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stx"><b>${sure?'Weet je het zeker?':'Spel resetten'}</b><small>${sure?'Tik nog een keer om alle sterren en missies te wissen':'Wist alle sterren en gehaalde missies'}</small></span>${sure?'':CHV}</button>
     ${sure?'<div class="ssure"><button class="vpill sdel" data-reset="2">Ja, wis alles</button><button class="vpill" data-cancel>Nee, toch niet</button></div>':''}
   </div>
-  <div class="sfoot">Versie v12.56 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
+  <div class="sfoot">Versie v12.57 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',BKUPI='<svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',BKDNI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',CHKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -6581,19 +6598,23 @@ function init3D(){
     const sc=new T.PerspectiveCamera(26,W/H,.1,200),bg=scene.background,fg=scene.fog,out=[];scene.background=null;scene.fog=null;
     const bbx=c2=>{const x=c2.getContext('2d'),d=x.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let xx=0;xx<W;xx+=2){if(d[(y*W+xx)*4+3]>20){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}}return x1>x0?[x0,y0,x1,y1]:null;};
     const cut=(c2,bx)=>{bx=bx||bbx(c2);if(!bx)return null;let [x0,y0,x1,y1]=bx;x0=Math.max(0,x0-4);y0=Math.max(0,y0-4);x1=Math.min(W,x1+5);y1=Math.min(H,y1+5);const o=document.createElement('canvas');o.width=x1-x0;o.height=y1-y0;o.getContext('2d').drawImage(c2,x0,y0,x1-x0,y1-y0,0,0,x1-x0,y1-y0);const wp=o.toDataURL('image/webp',.92);return wp.indexOf('data:image/webp')===0?wp:o.toDataURL('image/png');};
-    let HG=null;try{for(const it of list){const isB=it==='boy'||it==='head'||/^f\d/.test(it);if(isB&&GB&&typeof boyPose==='function'){const fr=/^f\d/.test(it)?WFR[+it.slice(1)]:null;boyPose(GB,0,0,fr?fr[0]:0,fr?fr[1]:0);GB.g.updateMatrixWorld(true);}
+    let HG=null,FH=null,FHm=null;try{for(const it of list){const hm=/^hd(\d)([hc]?)$/.exec(it);const isB=it==='boy'||it==='head'||!!hm||/^f\d/.test(it);if(isB&&GB&&typeof boyPose==='function'){const fr=/^f\d/.test(it)?WFR[+it.slice(1)]:null;boyPose(GB,0,0,fr?fr[0]:0,fr?fr[1]:0);
+        /* Finn-portret: hoofd een beetje opzij gedraaid (k=4 kijkt naar jou) en eventueel oogleden half/dicht */
+        if(FH&&FHm){FH.material=FHm;}if(hm){const k=+hm[1],yaw=.31+(k-4)*.1,B=GB.B;boyRw(GB,B.Neck,0,1,0,yaw*.35);boyRw(GB,B.Head,0,1,0,yaw*.65);boyRw(GB,B.Head,0,0,1,-(k-4)*.012);boyRw(GB,B.Head,1,0,0,.03);
+          if(!FH){GB.g.traverse(o=>{if(o.name==='FinnHead')FH=o;});FHm=FH&&FH.material;}}
+        GB.g.updateMatrixWorld(true);}
       if(/^hl/.test(it)){if(!HG){const BL=window.bldLib&&window.bldLib(T);if(BL&&BL.geo('H_Body')){HG=new T.Group();const b=new T.Mesh(BL.geo('H_Body'),BL.M);HG.add(b);const gg=BL.geo('H_Body#g');if(gg)HG.add(new T.Mesh(gg,new T.MeshStandardMaterial({color:0x07090d,roughness:.12,metalness:.6,side:T.DoubleSide})));
           const rot=new T.Mesh(BL.geo('H_Rotor'),BL.M);rot.position.set(0,3.62,0);HG.add(rot);const tl=new T.Mesh(BL.geo('H_Tail'),BL.M);tl.position.set(8.64,3.56,-.35);HG.add(tl);HG.userData={rot,tl};HG.position.set(0,-60,0);scene.add(HG);}}
         if(!HG){out.push(null);continue;}const k=+it.slice(2);HG.userData.rot.rotation.y=k*Math.PI/8;HG.userData.tl.rotation.z=k*1.3;HG.updateMatrixWorld(true);}
       const g=/^hl/.test(it)?HG:isB?(GB&&GB.g):vs[it];if(!g){out.push(null);continue;}const gbv=GB&&GB.g.visible,bdv=GB&&GB.badge&&GB.badge.visible;if(GB&&g!==GB.g)GB.g.visible=false;if(GB&&GB.badge)GB.badge.visible=false;g.updateMatrixWorld(true);const keep=new Set();g.traverse(o=>keep.add(o));const hid=[];
       scene.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints||o.isLine)&&!keep.has(o)&&o.visible){hid.push(o);o.visible=false;}});
-      const s=g.scale.x||1;if(/^hl/.test(it)){sc.fov=24;const ce=new T.Vector3(2.2,-58.2,0);sc.position.set(ce.x-3,ce.y+3.2,ce.z+30);sc.lookAt(ce);}else if(it==='head'){sc.fov=22;sc.position.copy(g.localToWorld(new T.Vector3(.3/s,1.3/s,1.9/s)));sc.lookAt(g.localToWorld(new T.Vector3(0,1.16/s,0)));}else if(it==='boy'||/^f\d/.test(it)){sc.fov=24;sc.position.copy(g.localToWorld(new T.Vector3(.6/s,1.2/s,5.2/s)));sc.lookAt(g.localToWorld(new T.Vector3(0,.78/s,0)));}
+      const s=g.scale.x||1;if(/^hl/.test(it)){sc.fov=24;const ce=new T.Vector3(2.2,-58.2,0);sc.position.set(ce.x-3,ce.y+3.2,ce.z+30);sc.lookAt(ce);}else if(it==='head'||/^hd/.test(it)){sc.fov=22;sc.position.copy(g.localToWorld(new T.Vector3(.3/s,1.3/s,1.9/s)));sc.lookAt(g.localToWorld(new T.Vector3(0,1.16/s,0)));}else if(it==='boy'||/^f\d/.test(it)){sc.fov=24;sc.position.copy(g.localToWorld(new T.Vector3(.6/s,1.2/s,5.2/s)));sc.lookAt(g.localToWorld(new T.Vector3(0,.78/s,0)));}
       else{/* hele voertuig in beeld: afstand uit de omhullende bol, kijkrichting schuin van voren */const bb=new T.Box3().setFromObject(g),R=bb.getSize(new T.Vector3()).length()/2,ce=bb.getCenter(new T.Vector3());sc.fov=24;sc.aspect=W/H;
         const o0=g.localToWorld(new T.Vector3(0,0,0)),dir=g.localToWorld(new T.Vector3(.62,.3,.72)).sub(o0).normalize(),vh=sc.fov*Math.PI/360,hh=Math.atan(Math.tan(vh)*sc.aspect),d=R/Math.sin(Math.min(vh,hh))*1.02;sc.position.copy(ce).addScaledVector(dir,d);sc.lookAt(ce);}
       sc.updateProjectionMatrix();sr.render(scene,sc);hid.forEach(o=>o.visible=true);if(GB){GB.g.visible=gbv;if(GB.badge)GB.badge.visible=bdv;}
-      const c2=document.createElement('canvas');c2.width=W;c2.height=H;c2.getContext('2d').drawImage(sr.domElement,0,0);const grp=/^hl/.test(it)?'h':(isB&&it!=='head')?'b':null;if(grp){out.push(null);((out.cv=out.cv||{})[grp]=out.cv[grp]||[]).push([out.length-1,c2]);}else out.push(cut(c2));}
+      const c2=document.createElement('canvas');c2.width=W;c2.height=H;c2.getContext('2d').drawImage(sr.domElement,0,0);if(hm&&hm[2]&&FH)try{finnLid(c2,FH,sc,hm[2]);}catch(e){}const grp=/^hl/.test(it)?'h':/^hd/.test(it)?'p':(isB&&it!=='head')?'b':null;if(grp){out.push(null);((out.cv=out.cv||{})[grp]=out.cv[grp]||[]).push([out.length-1,c2]);}else out.push(cut(c2));}
       /* Finn en zijn zwaaiplaatjes met precies hetzelfde kader knippen, anders schuift hij heen en weer */
-      if(out.cv){Object.values(out.cv).forEach(L2=>{let U=null;L2.forEach(([,c2])=>{const b=bbx(c2);if(b)U=U?[Math.min(U[0],b[0]),Math.min(U[1],b[1]),Math.max(U[2],b[2]),Math.max(U[3],b[3])]:b;});L2.forEach(([k,c2])=>{out[k]=cut(c2,U);});});delete out.cv;}if(HG)scene.remove(HG);}
+      if(out.cv){Object.values(out.cv).forEach(L2=>{let U=null;L2.forEach(([,c2])=>{const b=bbx(c2);if(b)U=U?[Math.min(U[0],b[0]),Math.min(U[1],b[1]),Math.max(U[2],b[2]),Math.max(U[3],b[3])]:b;});L2.forEach(([k,c2])=>{out[k]=cut(c2,U);});});delete out.cv;}if(HG)scene.remove(HG);if(FH&&FHm)FH.material=FHm;}
     catch(e){console.warn('snap',e);}
     scene.background=bg;scene.fog=fg;try{sr.dispose();sr.forceContextLoss();}catch(e){}return out;};
   function frame(now){requestAnimationFrame(frame);if($('menu').hidden)return;if(S.startUI==='tiles'&&!document.body.classList.contains('shopping')&&GB&&G3.snapOk){G3.last=now;return;}const dt=Math.max(0,Math.min(.05,(now-G3.last)/1000));G3.last=now;G3.t+=dt;const t=G3.t;
@@ -10845,7 +10866,37 @@ function tileHeli(){if(!TIMG||!TIMG[VEH.length+1+NWF])return;let h=$('tHeli');if
     if(now-lf>45){lf=now;f=(f+1)%im.length;im.forEach((m,j)=>m.classList.toggle('on',j===f));}requestAnimationFrame(step);};requestAnimationFrame(step);}
 (function heliLoop(){setTimeout(()=>{if(S.startUI==='tiles'&&!$('menu').hidden&&!document.hidden&&!document.body.classList.contains('shopping'))tileHeli();heliLoop();},16000+Math.random()*14000);})();
 function tilesImgs(){if(TIMG&&G3)G3.snapOk=1;if(TIMG||S.startUI!=='tiles')return;if(!G3||!G3.snap){setTimeout(tilesImgs,1000);return;}setTimeout(()=>{if(TIMG||S.startUI!=='tiles'||$('menu').hidden)return;const r=G3.snap([...VEH.map((_,i)=>i),'boy',...window.WFR.map((_,k)=>'f'+k),...Array.from({length:NHL},(_,k)=>'hl'+k)]);if(r){const ok=r.slice(0,VEH.length).every(x=>x)&&r[VEH.length];if(ok){TIMG=r;G3.snapOk=1;tilesRender();try{localStorage.setItem('finn-tiles',JSON.stringify({k:TKEY(),i:r}));}catch(e){}}else setTimeout(tilesImgs,1500);}},350);}
-let WIMG=null;function walkImg(){if(WIMG)return;if(!G3||!G3.snap){setTimeout(walkImg,1000);return;}setTimeout(()=>{if(WIMG||$('menu').hidden)return;const r=G3.snap(['head']);if(r&&r[0]){WIMG=r[0];$('walkBtn').querySelector('.wimg').style.backgroundImage=`url(${WIMG})`;}else setTimeout(walkImg,1500);},600);}
+/* oogleden voor het Finn-portret: de ogen worden in 3D opgezocht (via de gezichtstextuur), op het plaatje geprojecteerd en daar dichtgeschilderd */
+let FEYE=null;function finnEyes(FH){if(FEYE)return FEYE;const T=THREE,g=FH.geometry,P=g.attributes.position,U=g.attributes.uv;if(!U)return null;const EY=[[672,118,24,21],[781,103,24,21]];
+  FEYE=EY.map(([cx,cy,rx,ry])=>{const pts=[];for(let i=0;i<U.count;i++){const x=U.getX(i)*1024,y=U.getY(i)*1024;if(((x-cx)/rx)**2+((y-cy)/ry)**2<1)pts.push(new T.Vector3(P.getX(i),P.getY(i),P.getZ(i)));}if(!pts.length)return null;
+    /* losse stukjes elders op het hoofd weglaten: alleen punten dicht bij de mediaan */const med=k=>{const a=pts.map(p=>p[k]).sort((m,n)=>m-n);return a[a.length>>1];};const m=new T.Vector3(med('x'),med('y'),med('z'));const sz=Math.max(...['x','y','z'].map(k=>{const a=pts.map(p=>p[k]).sort((q,r)=>q-r);return a[Math.floor(a.length*.9)]-a[Math.floor(a.length*.1)];}));
+    return pts.filter(p=>p.distanceTo(m)<sz*1.2);});return FEYE;}
+function finnLid(c2,FH,cam,kind){const E=finnEyes(FH);if(!E)return;const x=c2.getContext('2d'),W=c2.width,H=c2.height,v=new THREE.Vector3();FH.updateMatrixWorld(true);
+  E.forEach(pts=>{if(!pts||!pts.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(p=>{v.copy(p).applyMatrix4(FH.matrixWorld).project(cam);const px=(v.x+1)/2*W,py=(1-v.y)/2*H;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);});
+    const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2*1.36+2,ry=(y1-y0)/2*1.4+2;
+    /* huidkleur: van de rand rondom het oog (donkere/witte pixels overslaan) */const cs=[];for(let a=0;a<24;a++){const an=a/24*Math.PI*2,px=Math.round(cx+Math.cos(an)*rx*1.25),py=Math.round(cy+Math.sin(an)*ry*1.25);if(px<0||py<0||px>=W||py>=H)continue;const d=x.getImageData(px,py,1,1).data;const mx=Math.max(d[0],d[1],d[2]),mn=Math.min(d[0],d[1],d[2]);if(d[3]>200&&mx>120&&mx-mn>25&&d[0]-d[1]>28&&d[1]>d[2])cs.push(d);}
+    if(!cs.length)return;const md=k=>cs.map(d=>d[k]).sort((p,q)=>p-q)[cs.length>>1],sk=[md(0),md(1),md(2)],col=a=>`rgb(${Math.round(sk[0]*a)},${Math.round(sk[1]*a)},${Math.round(sk[2]*a)})`;
+    const edge=kind==='c'?cy+ry*.18:cy-ry*.05,pad=4,tw=Math.ceil(rx*2+pad*2),th=Math.ceil(ry*2+pad*2),tc=document.createElement('canvas');tc.width=tw;tc.height=th;const t=tc.getContext('2d'),ox=cx-rx-pad,oy=cy-ry-pad;t.translate(-ox,-oy);
+    const gr=t.createLinearGradient(0,cy-ry,0,edge);gr.addColorStop(0,col(1));gr.addColorStop(1,col(.93));t.fillStyle=gr;t.beginPath();t.moveTo(cx-rx-2,cy-ry-2);t.lineTo(cx+rx+2,cy-ry-2);t.lineTo(cx+rx+2,edge-ry*.1);t.quadraticCurveTo(cx,edge+ry*(kind==='c'?.32:.22),cx-rx-2,edge-ry*.1);t.closePath();t.fill();
+    if(kind==='c'){t.fillStyle=col(.98);t.fillRect(cx-rx-2,edge,2*rx+4,ry*2);}
+    /* zachte rand: naar buiten toe doorzichtig */t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='destination-in';t.translate(tw/2,th/2);t.scale(rx,ry);const rg=t.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,'#000');rg.addColorStop(.8,'#000');rg.addColorStop(1,'rgba(0,0,0,0)');t.fillStyle=rg;t.fillRect(-2,-2,4,4);
+    x.drawImage(tc,ox,oy);
+    x.strokeStyle='rgba(60,32,22,.9)';x.lineCap='round';x.lineWidth=Math.max(2,ry*.12);x.beginPath();x.moveTo(cx-rx*.72,edge-ry*.06);x.quadraticCurveTo(cx,edge+ry*(kind==='c'?.26:.16),cx+rx*.72,edge-ry*.06);x.stroke();});}
+/* Finn kijkt af en toe naar je: hoofd rustig draaien, knipperen, en dan de andere kant op kijken */
+const NHD=9;let WIMG=null,WHD=null,WHk=1,WHbusy=false;
+function walkImg(){if(WIMG)return;if(!G3||!G3.snap){setTimeout(walkImg,1000);return;}setTimeout(()=>{if(WIMG||$('menu').hidden)return;
+  const L=[...Array.from({length:NHD},(_,k)=>'hd'+k),...[1,4,7].flatMap(k=>['hd'+k+'h','hd'+k+'c'])];const r=G3.snap(L);
+  if(r&&r.slice(0,NHD).every(Boolean)){WIMG=r[4];const w=$('walkBtn').querySelector('.wimg');w.style.backgroundImage='none';WHD={};L.forEach((n,i)=>{if(r[i])WHD[n.slice(2)]=r[i];});
+    w.innerHTML=Object.keys(WHD).map(k=>`<img data-k="${k}" src="${WHD[k]}" alt="" class="${k==='1'?'on':''}">`).join('');WHk=1;}
+  else{const r2=G3.snap(['head']);if(r2&&r2[0]){WIMG=r2[0];$('walkBtn').querySelector('.wimg').style.backgroundImage=`url(${WIMG})`;}else setTimeout(walkImg,1500);}},600);}
+function whShow(k){const w=$('walkBtn').querySelector('.wimg');if(!w)return;const t=w.querySelector(`img[data-k="${k}"]`)||w.querySelector(`img[data-k="${parseInt(k)}"]`);if(!t)return;w.querySelectorAll('img.on').forEach(m=>{if(m!==t)m.classList.remove('on');});t.classList.add('on');}
+function whSeq(steps,done){/* steps: [frame, ms] */let i=0;const go=()=>{if(i>=steps.length){done&&done();return;}const [k,ms]=steps[i++];whShow(k);setTimeout(go,ms);};go();}
+const whBlink=k=>[[k+'h',45],[k+'c',75],[k+'h',45],[k,0]];
+const whTurn=(a,b,ms)=>{const n=Math.abs(b-a),out=[];for(let j=1;j<=n;j++){const u=j/n,e=u<.5?2*u*u:1-2*(1-u)*(1-u),pu=(j-1)/n,pe=pu<.5?2*pu*pu:1-2*(1-pu)*(1-pu);out.push([String(a+Math.sign(b-a)*j),Math.max(16,Math.round(ms*(e-pe)))]);}return out;};
+function whCycle(){if(!WHD||WHbusy)return;if($('menu').hidden||document.hidden||document.body.classList.contains('uiTiles')||document.body.classList.contains('shopping'))return;WHbusy=true;
+  const from=WHk,to=from<4?7:1;const st=[...whTurn(from,4,520),['4',380],...whBlink('4'),['4',Math.random()<.5?700:450]];if(Math.random()<.35)st.push(...whBlink('4'),['4',380]);st.push(...whTurn(4,to,720),[String(to),0]);
+  whSeq(st,()=>{WHk=to;WHbusy=false;});}
+(function whLoop(){setTimeout(()=>{if(WHD&&!WHbusy&&!$('menu').hidden&&!document.hidden){if(Math.random()<.6)whCycle();else{WHbusy=true;whSeq([...whBlink(String(WHk))],()=>{WHbusy=false;});}}whLoop();},3800+Math.random()*4200);})();
 function applyUI(){walkImg();const t=S.startUI==='tiles';if(t){const L=$('tlist');if(L){L.classList.remove('in');void L.offsetWidth;L.classList.add('in');clearTimeout(L._inT);L._inT=setTimeout(()=>L.classList.remove('in'),1100);}}document.body.classList.toggle('uiTiles',t);$('tilesUI').hidden=!t;if(t){tilesRender();tilesImgs();}if(G3&&G3.resize)G3.resize();}
 $('tlist').addEventListener('click',e=>{const sh=e.target.closest('[data-ts]');if(sh){e.stopPropagation();A();const i=+sh.dataset.ts;S.veh=i;save();vehLabel();if(G3){G3.target=-i*Math.PI*2/NV;G3.rot=G3.target;}shopOpen();return;}
   const b=e.target.closest('[data-tv]');if(b){if(b.classList.contains('vroom'))return;A();const i=+b.dataset.tv;S.veh=i;save();vehLabel();if(G3)G3.target=-i*Math.PI*2/NV;
