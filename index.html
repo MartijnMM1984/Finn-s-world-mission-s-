@@ -666,7 +666,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="flogo" aria-label="Finn op missie"><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.61 beta</div>
+    <div id="ver">v12.62 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><div class="wlab">Stuur <small>voor deze auto</small></div><div class="wrow" id="shopWheels"></div><button class="buy" id="shopBuy" hidden></button></div><div id="shopWpv" hidden></div>
@@ -5881,7 +5881,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <button class="sitm" data-reset="${sure?2:1}"><span class="sic" style="background:#e8453c"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stx"><b>${sure?'Weet je het zeker?':'Spel resetten'}</b><small>${sure?'Tik nog een keer om alle sterren en missies te wissen':'Wist alle sterren en gehaalde missies'}</small></span>${sure?'':CHV}</button>
     ${sure?'<div class="ssure"><button class="vpill sdel" data-reset="2">Ja, wis alles</button><button class="vpill" data-cancel>Nee, toch niet</button></div>':''}
   </div>
-  <div class="sfoot">Versie v12.61 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
+  <div class="sfoot">Versie v12.62 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',BKUPI='<svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',BKDNI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',CHKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -8502,13 +8502,13 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   /* ---- stuurstrook: een strook op de grond die laat zien waar je heen stuurt (buigt mee met het stuur, ook achteruit) ---- */
   const STRIP=(()=>{const N=30,pos=new Float32Array((N+1)*2*3),uv=new Float32Array((N+1)*2*2),idx=[];for(let i=0;i<=N;i++){uv.set([0,i/N,1,i/N],i*4);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);
-    const tx=tex(64,256,(q,w,h)=>{q.clearRect(0,0,w,h);const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,214,40,0)');gr.addColorStop(.35,'rgba(255,214,40,.75)');gr.addColorStop(1,'rgba(255,214,40,.9)');q.fillStyle=gr;q.fillRect(6,0,w-12,h);
+    const tx=tex(64,256,(q,w,h)=>{q.clearRect(0,0,w,h);const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(90,200,255,0)');gr.addColorStop(.35,'rgba(90,200,255,.7)');gr.addColorStop(1,'rgba(90,200,255,.85)');q.fillStyle=gr;q.fillRect(6,0,w-12,h);
       q.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<4;k++){const y=h-28-k*58;q.globalAlpha=Math.max(0,1-k*.22);q.beginPath();q.moveTo(10,y+14);q.lineTo(w/2,y-6);q.lineTo(w-10,y+14);q.lineTo(w-10,y+24);q.lineTo(w/2,y+4);q.lineTo(10,y+24);q.closePath();q.fill();}q.globalAlpha=1;});
     const m=new T.MeshBasicMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});const me=new T.Mesh(g,m);me.frustumCulled=false;me.renderOrder=3;me.visible=false;scene.add(me);
     return {me,m,pos,N,op:0};})();
   function stripTick(dt){let on=false,x=0,z=0,h=0,s=1,hl=2.4,steer=0;
     if(OWN.drv&&OWN.g){x=OWN.x;z=OWN.z;h=OWN.h;s=(st.gear==='R'||OWN.v<-.3)?-1:1;hl=OWN.hl;steer=OWN.d;on=wheel.held&&Math.abs(wheel.ang)>.1;}
-    else if(st.phase==='drive'&&!TRN&&!HELF&&!MV.on){[x,z]=truckPose();h=Math.atan2(st.hx,st.hz);s=(st.gear==='R'||st.v<-.3)?-1:1;hl=(truck.userData.size?truck.userData.size[2]:4.6)*VS/2;steer=Math.max(-1,Math.min(1,wheel.ang/2.2))*.55;on=wheel.held&&Math.abs(wheel.ang)>.1;}
+    else if(st.phase==='drive'&&!TRN&&!HELF&&!MV.on){[x,z]=truckPose();h=Math.atan2(st.hx,st.hz);s=(st.gear==='R'||st.v<-.3)?-1:1;hl=FD?fdDims().hl:(truck.userData.size?truck.userData.size[2]:4.6)*VS/2;steer=FD?(st.fdD||0):Math.max(-1,Math.min(1,wheel.ang/2.2))*.55;on=wheel.held&&Math.abs(wheel.ang)>.1;}
     const S2=STRIP;S2.op+=((on?.85:0)-S2.op)*Math.min(1,dt*(on?10:4));S2.m.opacity=S2.op;S2.me.visible=S2.op>.02;if(!S2.me.visible)return;
     const L=s>0?12:9,W=1.15,k=Math.tan(steer)/2.7;let px=x+Math.sin(h)*hl*s,pz=z+Math.cos(h)*hl*s,hh=h;const ds=L/S2.N;
     for(let i=0;i<=S2.N;i++){const fx=Math.sin(hh)*s,fz=Math.cos(hh)*s,rx=fz,rz=-fx,y=(typeof gY==='function'?gY(px,pz):.02)+.06;
@@ -9403,7 +9403,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const [px,pz]=truckPose();st.camP.set(px-st.hx*4,7.5,pz-st.hz*4);st.camL.set(px+st.hx*14,1,pz+st.hz*14);
       setTimeout(()=>{if(f){f.style.opacity=0;setTimeout(()=>{f.style.transition='';},450);}},220);
       if(!st.tunSaid||Math.random()<.25){st.tunSaid=true;setTimeout(()=>{if(CT===ctl)say(rnd(['Door de tunnel! Nu ben je aan de andere kant van de stad.','Joepie, een tunnel!']));},350);}}}
-  function choose(rel){if(st.phase!=='drive'||st.turn||st.wrong>0)return;const n=nodes[st.ni];if(!n||n.end||n.pass)return;
+  function choose(rel){if(FD||st.phase!=='drive'||st.turn||st.wrong>0)return;const n=nodes[st.ni];if(!n||n.end||n.pass)return;
     const o=rel==='left'?LEFT(st.d):rel==='right'?RIGHT(st.d):st.d;
     if(!okMv(n.gx,n.gz,o,st.d)){/* vrij rijden: die kant is dicht, dan nemen we vanzelf de weg die wel open is, zodat je nooit vast komt te staan */
       if(ROAM.on){const alt=[n.decide?n.correct:null,st.d,LEFT(st.d),RIGHT(st.d)].find(q=>q!=null&&okMv(n.gx,n.gz,q,st.d));if(alt!=null){st.choice=alt;sfx.swish();dmsg('Die kant is dicht! '+(alt===st.d?'Rechtdoor!':alt===LEFT(st.d)?'Links!':'Rechts!'),1500);if(!st.dichtSaid||st.t-st.dichtSaid>15){st.dichtSaid=st.t;say('Die kant is dicht. We gaan '+(alt===st.d?'rechtdoor':alt===LEFT(st.d)?'naar links':'naar rechts')+'!');}return;}}
@@ -9411,7 +9411,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     st.choice=o;sfx.swish();tone(900,.05,'square',.05,.12);tone(900,.05,'square',.05,.42);dmsg(rel==='left'?'Links!':rel==='right'?'Rechts!':'Rechtdoor!',800);}
 
   /* stuur: vlak voor een kruispunt kies je de weg (en ga je alvast op die baan rijden), verder van een kruispunt wissel je gewoon van baan */
-  function steerAct(rel){if(OWN.drv||st.phase!=='drive')return;const R2=rel==='right';let nearJ=false;const n=nodes[st.ni];
+  function steerAct(rel){if(FD||OWN.drv||st.phase!=='drive')return;const R2=rel==='right';let nearJ=false;const n=nodes[st.ni];
     if(n&&!n.end&&!n.pass&&!st.turn&&st.wrong<=0){const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];nearJ=dist>-1&&dist<(n.decide?60:34);}
     if(nearJ)choose(rel);
     if(MONF||(nodes[st.ni]&&nodes[st.ni].end&&!ROAM.on))return;
@@ -9434,6 +9434,91 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       if(okMv(gx,gz,bk,bk)&&!(TUN&&TUN.junc&&TUN.junc(gx,gz))){nodes.splice(st.ni,0,{gx,gz,decide:false,blocked:[],inDir:st.d,pass:true});}
       else{const d=J-a0;st.x+=fx*d;st.z+=fz*d;st.v=0;if(st.t-(st.revSaid||-99)>8){st.revSaid=st.t;dmsg('Verder achteruit kan hier niet!',1300);}return;}}
     st.x+=fx*st.v*dt;st.z+=fz*st.v*dt;st.hx=fx;st.hz=fz;}
+
+  /* ================= VRIJ STUREN (alle 'vrij rijden'-missies) =================
+     De auto rijdt echt waar je hem heen stuurt. Een onzichtbare 'kruispunt-teller' houdt bij welk kruispunt je
+     neemt, zodat meldingen, de route (gele pijlen op de weg) en het kaartje gewoon blijven werken. */
+  const FD=FREE&&!TRN&&!HELF;
+  let FDdim=null;function fdDims(){if(FDdim)return FDdim;const r=truck.rotation.y,p=truck.position.clone();truck.rotation.set(0,0,0);truck.position.set(0,0,0);truck.updateMatrixWorld(true);
+    const bb=new T.Box3();truck.traverse(o=>{if(o.isMesh&&o.visible&&!(o.material&&o.material.transparent&&o.material.opacity<.3))bb.expandByObject(o);});truck.rotation.y=r;truck.position.copy(p);truck.updateMatrixWorld(true);
+    const hl=Math.max(2,Math.min(7,(bb.max.z-bb.min.z)/2)),hw=Math.max(.9,Math.min(1.6,(bb.max.x-bb.min.x)/2)),cz=(bb.max.z+bb.min.z)/2;return FDdim={hl,hw,cz,wb:Math.max(2.6,hl*1.25)};}
+  const dirOf=(x,z)=>Math.abs(x)>Math.abs(z)?(x>0?1:3):(z>0?0:2);
+  const validJ=(gx,gz)=>[0,1,2,3].some(o=>okMv(gx,gz,o,o));
+  function fdOk(x,z){if(WRLD){const E=(EXT-.25)*B;if(Math.abs(x)>E||Math.abs(z)>E)return false;}else if(!inB(Math.round(x/B),Math.round(z/B)))return false;if(typeof inLake==='function'&&inLake(x,z))return false;return true;}
+  function fdCars(x,z){const L=[];traffic.forEach(c=>{if(!c.g||!c.g.visible)return;const p=c.g.position;if(Math.abs(p.x-x)>16||Math.abs(p.z-z)>16||Math.abs(p.y-truck.position.y)>3)return;const ry=c.g.rotation.y,dm=carDims(c);L.push([p.x,p.z,Math.sin(ry),Math.cos(ry),dm[0]+.15,dm[1]+.15]);});
+    if(HE.car&&HE.car.visible){const p=HE.car.position;L.push([p.x,p.z,Math.sin(HE.yaw),Math.cos(HE.yaw),2.4,1.1]);}return L;}
+  const _fdN=new T.Vector3(),fdHitOk=h=>{if(!wHitOk(h))return false;/* hellingen en de weg zelf zijn geen muur */if(h.face&&_fdN.copy(h.face.normal).transformDirection(h.object.matrixWorld).y>.45)return false;let q=h.object;while(q){if(TK2.trl&&q===TK2.trl)return false;if(q===STRIP.me||q===ROUTE.me)return false;q=q.parent;}return true;};
+  function fdRay(x0,z0,x1,z1,gy){const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz);if(L<1e-4)return false;const S2=walkSolid();for(const hh of [.5,1.1]){WRC.set(_wv.set(x0,gy+hh,z0),_wd.set(dx/L,0,dz/L));WRC.near=0;WRC.far=L+.35;if(WRC.intersectObjects(S2,true).some(fdHitOk))return true;}return false;}
+  function fdBlocked(nx,nz,nh,s){const D2=fdDims(),fx=Math.sin(nh),fz=Math.cos(nh),rx=fz,rz=-fx,hl=D2.hl,hw=D2.hw,P=(a,b)=>[nx+fx*a+rx*b,nz+fz*a+rz*b];
+    const all=[P(hl,hw),P(hl,-hw),P(-hl,hw),P(-hl,-hw)];if(!all.every(q=>fdOk(q[0],q[1])))return 'rand';
+    const tr=fdCars(nx,nz).filter(q=>!walkIn(q,st.x,st.z)),mid=[P(s*hl,hw*.9),P(s*hl,0),P(s*hl,-hw*.9),P(s*hl*.5,hw),P(s*hl*.5,-hw),P(0,hw),P(0,-hw)];if(mid.some(q=>walkHit(tr,q[0],q[1])))return 'auto';
+    if(ownPpl().some(p=>{const dx=p.x-nx,dz=p.z-nz;return Math.abs(dx*fx+dz*fz)<hl+.4&&Math.abs(dx*rx+dz*rz)<hw+.35;}))return 'mens';
+    const h0=Math.atan2(st.hx,st.hz),ofx=Math.sin(h0),ofz=Math.cos(h0),orx=ofz,orz=-ofx,OP=(a,b)=>[st.x+ofx*a+orx*b,st.z+ofz*a+orz*b],gy=truck.position.y;
+    for(const b of [hw*.9,0,-hw*.9]){const o=OP(s*hl*.7,b),n=P(s*hl+s*.15,b);if(fdRay(o[0],o[1],n[0],n[1],gy))return 'muur';}return null;}
+  /* stuurhulp: als je het stuur loslaat trekt de auto zich rustig recht op de weg, op de rechterbaan */
+  function fdAssist(h,v){const ah=Math.round(h/(Math.PI/2))*(Math.PI/2);let dh=Math.atan2(Math.sin(ah-h),Math.cos(ah-h));if(Math.abs(dh)>.95)return 0;
+    const d=dirOf(Math.sin(ah),Math.cos(ah)),jx=Math.round(st.x/B),jz=Math.round(st.z/B),inBox=Math.abs(st.x-jx*B)<RW/2+1&&Math.abs(st.z-jz*B)<RW/2+1;
+    if(!inBox&&Math.abs(dh)<.45){const rr=DV[RIGHT(d)],lx=DV[d][0]?st.x:jx*B,lz=DV[d][0]?jz*B:st.z,off=Math.abs(DV[d][0]?st.z-lz:st.x-lx);
+      if(off<RW/2+2.5){const tx=lx+rr[0]*LI,tz=lz+rr[1]*LI,e=(tx-st.x)*rr[0]+(tz-st.z)*rr[1];dh=Math.atan2(Math.sin(ah-Math.max(-.22,Math.min(.22,e*.1))-h),Math.cos(ah-Math.max(-.22,Math.min(.22,e*.1))-h));}}
+    return Math.max(-.42,Math.min(.42,Math.atan(-dh*fdDims().wb/(Math.max(v,2.5)*.75))));}
+  function fdNext(gx,gz,out){return freeNode(gx+DV[out][0],gz+DV[out][1],out);}
+  function fdResync(gx,gz,out){st.d=out;st.choice=null;
+    if(!ROAM.on&&tgtN&&endP&&nodes.some(q=>q.end)){const p=planPath({gx,gz},out);nodes.length=0;st.ni=0;if(p){nodes.push(...p,{end:true});}else{nodes.push(fdNext(gx,gz,out),{end:true});}return;}
+    nodes.length=0;st.ni=0;nodes.push(fdNext(gx,gz,out));if(ROAM.on&&NAV.on&&NAV.D){if(!navStart(NAV.D)){NAV.on=false;}}}
+  function fdPass(gx,gz,inD,out){const n=nodes[st.ni];st.choice=null;
+    if(n&&!n.end&&n.gx===gx&&n.gz===gz){st.d=out;afterNode(n,out,inD);if(st.wrong>0){st.wrong=0;fdResync(gx,gz,out);}}else fdResync(gx,gz,out);}
+  function fdTrack(){const jx=Math.round(st.x/B),jz=Math.round(st.z/B),inBox=Math.abs(st.x-jx*B)<RW/2+.4&&Math.abs(st.z-jz*B)<RW/2+.4;
+    if(inBox&&!st.fdJ&&validJ(jx,jz)){st.fdJ={gx:jx,gz:jz,side:dirOf(st.x-jx*B,st.z-jz*B)};}
+    else if(!inBox&&st.fdJ){const J=st.fdJ;st.fdJ=null;if(Math.abs(st.x-J.gx*B)>B*.75||Math.abs(st.z-J.gz*B)>B*.75)return;const out=dirOf(st.x-J.gx*B,st.z-J.gz*B);
+      if(out===J.side)fdResync(J.gx,J.gz,out);else fdPass(J.gx,J.gz,(J.side+2)%4,out);st.fdTd=out;return;}
+    if(!inBox&&Math.abs(st.v)>1.2){const h=Math.atan2(st.hx,st.hz)+(st.v<0?Math.PI:0),td=dirOf(Math.sin(h),Math.cos(h));
+      if(st.fdTd!=null&&td===(st.fdTd+2)%4){const a=DV[st.fdTd],gx=a[0]>0?Math.ceil(st.x/B-1e-3):a[0]<0?Math.floor(st.x/B+1e-3):Math.round(st.x/B),gz=a[1]>0?Math.ceil(st.z/B-1e-3):a[1]<0?Math.floor(st.z/B+1e-3):Math.round(st.z/B);if(validJ(gx,gz))fdResync(gx,gz,td);}
+      st.fdTd=td;}}
+  function fdStep(dt){if(st.hold>0){st.hold-=dt;st.v=0;return;}
+    if(st.lo){const [px,pz]=truckPose();st.x=px;st.z=pz;st.lo=0;st.loV=0;}st.turn=null;st.wrong=0;
+    const D2=fdDims();
+    if(st.fdPark){const P=st.fdPark;P.t+=dt;const u=Math.min(1,P.t/1.1),e=u*u*(3-2*u);st.x=P.x0+(P.x1-P.x0)*e;st.z=P.z0+(P.z1-P.z0)*e;const hh=P.h0+Math.atan2(Math.sin(P.h1-P.h0),Math.cos(P.h1-P.h0))*e;st.hx=Math.sin(hh);st.hz=Math.cos(hh);st.v=Math.max(0,(1-u)*3);
+      if(u>=1){st.fdPark=null;const [nx,nz]=nodePos(nodes[st.ni]);st.d=endP.d;st.hx=DV[endP.d][0];st.hz=DV[endP.d][1];st.x=nx;st.z=nz;st.lo=SH+LO;st.v=0;arrive();}return;}
+    const G=st.gear||'D',h=Math.atan2(st.hx,st.hz);
+    let sg=0;if(wheel.held)sg=Math.max(-1,Math.min(1,wheel.ang/2.2))*.55;else if(st.v>.8&&G==='D')sg=fdAssist(h,st.v);
+    st.fdD=(st.fdD||0)+(sg-(st.fdD||0))*Math.min(1,dt*(wheel.held?8:4));
+    let tv=G==='D'?LV.v*(st.gas?1.55:1)*(1-.45*Math.min(1,Math.abs(st.fdD)/.5)):G==='R'?-Math.min(4.5,Math.max(3,LV.v*.5)):0;
+    const sgn=(tv<0||st.v<-.1)?-1:1,fx=Math.sin(h)*sgn,fz=Math.cos(h)*sgn,[qx,qz]=[st.x,st.z],TLb=D2.hl;
+    st.fdWhy='';if(sgn>0||tv<0){let lim=Math.abs(tv);
+      traffic.forEach(c=>{if(!c.g.visible||Math.abs(c.g.position.y-truck.position.y)>2)return;const [cx,cz]=carPos(c),rx=cx-qx,rz=cz-qz,ah=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);const [chx,chz]=carHead(c),cL=Math.max(2.2,(c.len||4.4)/2),dF=Math.abs(chx*fx+chz*fz),dS=Math.abs(chx*fz-chz*fx),cw=dS*cL+dF*1.15;
+        /* alleen netjes afstand houden achter auto's die dezelfde kant op rijden (of afslaan); overstekend verkeer wacht zelf op jou */if(chx*fx+chz*fz<.6&&!c.tn)return;
+        if(ah>0&&lt<D2.hw+.5+cw){const gap=ah-TLb-dF*cL-dS*1.15-.9,l2=gap<=0?0:Math.sqrt(gap*2*8);if(l2<lim){lim=l2;st.fdWhy='auto '+cx.toFixed(0)+','+cz.toFixed(0);}}});
+      WBLK.forEach(([bx,bz,zz])=>{const rx=bx-qx,rz=bz-qz,ah=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);if(ah>0&&ah<40&&lt<D2.hw+2.2){const gap=ah-TLb-(zz?3:2),l2=gap<=0?0:Math.sqrt(gap*2*8);if(l2<lim){lim=l2;st.fdWhy=(zz?'zebra ':'blk ')+bx.toFixed(0)+','+bz.toFixed(0);}}});
+      if(XS.length&&sgn>0){let xw=false;XS.forEach(X=>{if(!(X.closed||X.ang<1.3))return;const rdX=X.ax==='x';if(rdX?Math.abs(fx)<.6:Math.abs(fz)<.6)return;if((rdX?Math.abs(st.z-X.cz):Math.abs(st.x-X.cx))>RW/2+2)return;const ah=rdX?(X.cx-st.x)*fx:(X.cz-st.z)*fz,gap=ah-TLb-6;if(ah<0||gap<-3||gap>40)return;xw=true;lim=Math.min(lim,gap<=0?0:Math.sqrt(gap*2*8));});
+        if(xw&&!st.xsSaid){st.xsSaid=true;say('Stop! De slagbomen gaan dicht, er komt een trein aan. Even wachten!');dmsg('Trein!',1400);}else if(!xw)st.xsSaid=false;}
+      tv=Math.sign(tv)*Math.min(Math.abs(tv),lim);}
+    const dec=Math.abs(tv)<Math.abs(st.v)||tv*st.v<0;st.v+=(tv-st.v)*Math.min(1,dt*(dec?4.2:(RAIN?1.6:2.2)));if(tv===0&&Math.abs(st.v)<.05)st.v=0;
+    if(Math.abs(st.v)>.001){const nh=h-(st.v/D2.wb)*Math.tan(st.fdD)*dt,nx=st.x+Math.sin(nh)*st.v*dt,nz=st.z+Math.cos(nh)*st.v*dt,bl=fdBlocked(nx,nz,nh,st.v>0?1:-1);
+      if(!bl){st.x=nx;st.z=nz;st.hx=Math.sin(nh);st.hz=Math.cos(nh);st.fdStk=0;}
+      else{/* staat een auto al een tijdje tegen ons aan te wachten (en wij op hem)? dan rijdt hij stilletjes weg */if(bl==='auto'||bl==='muur'){st.fdStk=(st.fdStk||0)+dt;if(st.fdStk>3){st.fdStk=0;const sgn2=st.v>=0?1:-1;let best=null,bd=1e9;traffic.forEach(c=>{if(!c.g.visible)return;const [cx,cz]=carPos(c),rx=cx-st.x,rz=cz-st.z,ah=(rx*Math.sin(nh)+rz*Math.cos(nh))*sgn2,dd=Math.hypot(rx,rz);if(ah>-1&&dd<D2.hl+7&&c.cur<.5&&dd<bd){bd=dd;best=c;}});if(best)respawn(best);}}
+        if(Math.abs(st.v)>2&&st.t-(st.fdBump||-9)>.7){st.fdBump=st.t;tone(110,.14,'sawtooth',.08);tone(78,.2,'square',.06,.05);}st.v=0;
+        if(st.t-(st.fdBs||-99)>10){st.fdBs=st.t;say(bl==='mens'?'Pas op, daar loopt iemand!':bl==='rand'?'Hier houdt de wereld op. Draai maar om!':G==='R'?'Achter je staat iets. Zet de hendel omhoog en rij vooruit.':'Oei, daar staat iets! Zet de hendel naar beneden en rij achteruit.');}}}
+    st.d=dirOf(st.hx,st.hz);
+    if(G==='R'&&st.v<-.3){st.fdBp=(st.fdBp||0)-dt;if(st.fdBp<=0){st.fdBp=.75;tone(1180,.13,'square',.045);}}else st.fdBp=0;
+    fdTrack();
+    /* aankomen bij een melding: in de buurt van de plek (goede kant op) parkeert de auto zichzelf netjes */
+    const n=nodes[st.ni];if(n&&n.end&&endP){const rr=DV[RIGHT(endP.d)],Px=endP.x+rr[0]*LO,Pz=endP.z+rr[1]*LO,dd=Math.hypot(Px-st.x,Pz-st.z),hd=st.hx*DV[endP.d][0]+st.hz*DV[endP.d][1];
+      if(dd<11&&hd>.55&&st.v>=0){st.fdPark={t:0,x0:st.x,z0:st.z,x1:Px,z1:Pz,h0:Math.atan2(st.hx,st.hz),h1:Math.atan2(DV[endP.d][0],DV[endP.d][1])};}
+      else if(dd<16&&hd<-.3&&st.t-(st.fdTurnSaid||-99)>12){st.fdTurnSaid=st.t;say('Je bent er bijna, maar je staat de verkeerde kant op. Rij een rondje, volg de gele pijlen!');}}}
+  /* gele pijlen op de weg: de route naar de melding of naar waar je op het kaartje hebt getikt */
+  const ROUTE=(()=>{const MX=600,pos=new Float32Array(MX*2*3),uv=new Float32Array(MX*2*2),idx=[];for(let i=0;i<MX-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);g.setDrawRange(0,0);
+    const tx=tex(64,128,(q,w,h)=>{q.clearRect(0,0,w,h);q.fillStyle='rgba(255,205,20,.7)';q.fillRect(6,0,w-12,h);q.fillStyle='rgba(255,255,255,.95)';q.beginPath();q.moveTo(12,h*.78);q.lineTo(w/2,h*.38);q.lineTo(w-12,h*.78);q.lineTo(w-12,h*.98);q.lineTo(w/2,h*.58);q.lineTo(12,h*.98);q.closePath();q.fill();});
+    tx.wrapT=T.RepeatWrapping;const m=new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});const me=new T.Mesh(g,m);me.frustumCulled=false;me.renderOrder=2;me.visible=false;scene.add(me);return {me,m,tx,pos,uv,MX,t:0};})();
+  function routeTick(dt){const R2=ROUTE;R2.tx.offset.y-=dt*.9;const show=FD&&st.phase==='drive'&&!st.fdPark&&nodes&&nodes[st.ni]&&(!ROAM.on||NAV.on);R2.me.visible=!!show;if(!show)return;R2.t-=dt;if(R2.t>0)return;R2.t=.25;
+    const pts=[[st.x+st.hx*fdDims().hl,st.z+st.hz*fdDims().hl]];let prevD=null;
+    for(let k=st.ni;k<nodes.length&&pts.length<40;k++){const q=nodes[k];if(q.end){const rr=DV[RIGHT(endP.d)];pts.push([endP.x+rr[0]*LO,endP.z+rr[1]*LO]);break;}pts.push([q.gx*B,q.gz*B]);}
+    if(pts.length<2){R2.me.visible=false;return;}
+    /* rechterbaan: elk stuk een klein beetje naar rechts */const seg=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,rx=-dz/L,rz=dx/L,o=(i===0||(nodes[st.ni+i]&&nodes[st.ni+i].end))?0:LI;seg.push([[a[0]+rx*o,a[1]+rz*o],[b[0]+rx*o,b[1]+rz*o]]);}
+    const P2=[seg[0][0]];seg.forEach((sg2,i)=>{P2.push(sg2[1]);if(seg[i+1])P2.push(seg[i+1][0]);});
+    let n2=0,acc=0;const W=1.5,add2=(x,z,dx,dz)=>{if(n2>=R2.MX)return;const L=Math.hypot(dx,dz)||1,rx=-dz/L*W/2,rz=dx/L*W/2,y=gY(x,z)+.05;R2.pos.set([x-rx,y,z-rz,x+rx,y,z+rz],n2*6);R2.uv.set([0,acc/2.6,1,acc/2.6],n2*4);n2++;};
+    for(let i=0;i<P2.length-1;i++){const a=P2[i],b=P2[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);if(L<.05)continue;const N2=Math.max(1,Math.ceil(L/1.5));for(let j=0;j<N2;j++){const u=j/N2;add2(a[0]+dx*u,a[1]+dz*u,dx,dz);acc+=L/N2;}if(i===P2.length-2)add2(b[0],b[1],dx,dz);}
+    const g=R2.me.geometry;g.setDrawRange(0,Math.max(0,(n2-1)*6));g.attributes.position.needsUpdate=true;g.attributes.uv.needsUpdate=true;}
 
   function stepDrive(dt){if(st.hold>0){st.hold-=dt;st.v=0;return;}const G=st.gear||'D';if(st.lcT>0)st.lcT-=dt;if(G==='R'||st.v<-.01){reverseStep(dt,G);return;}const n=nodes[st.ni],target=G==='N'?0:LV.v*(st.gas?1.55:1);
     if(st.turn){const tr=st.turn;tr.phi=Math.min(Math.PI/2,tr.phi+Math.max(st.v,4)*dt/TR);const a=tr.phi,o=DV[tr.o],i=DV[tr.i];
@@ -9556,6 +9641,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     if(tp==='pointercancel'){st.pd=null;st.lookHold=false;return;}
     if(tp!=='pointerup'||!st.pd)return;st.lookHold=false;st.lookT=0;if(st.pd.look){st.pd=null;return;}const dx=e.clientX-st.pd.x,dy=e.clientY-st.pd.y;st.pd=null;A();
     if(st.phase==='drive'&&RWSF&&WI.st==='work'){if(Math.abs(dx)<20&&Math.abs(dy)<20)rwsTap(e.clientX,e.clientY);return;}
+    if(st.phase==='drive'&&FD)return;
     if(st.phase==='drive'){if(Math.abs(dx)<18&&Math.abs(dy)<18){const n=nodes[st.ni];let pend=false;if(n&&n.decide&&st.choice==null&&!st.turn){const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];pend=dist<TR+30;}
       if(pend||MONF)choose('straight');else{// tik rechts of links van de wagen: van rijstrook wisselen
         const [qx,qz]=truckPose(),v=new T.Vector3(qx,1,qz).project(cam),r=cvs.getBoundingClientRect(),sx=r.left+(v.x+1)/2*r.width,R=e.clientX>sx;
@@ -10534,14 +10620,14 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   if(mmC){const op=ev=>{ev.preventDefault();ev.stopPropagation();mapOpen();};mmC.addEventListener('pointerdown',op);}
   function frame(now){if(!st.run)return;requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.05,(now-st.last)/1000));st.last=now;if(MAPON)return;if(MV.on){mvFrame(dt,now);return;}st.t+=dt;const t=st.t;st.sirT=lstate.S?1:Math.max(0,(st.sirT||0)-dt);if(!st.startSir&&!ROAM.on&&st.phase==='drive'&&st.v>1.5){st.startSir=true;st.sirT=2.4;sfx.siren();}
     try{
-    if(st.phase==='drive')stepDrive(dt);
+    if(st.phase==='drive'){if(FD)fdStep(dt);else stepDrive(dt);}routeTick(dt);
     if(HELF)heliTick(dt,t);if(WALKF)walkTick(dt,t);stripTick(dt);
     {const gv=!TRN&&!HELF&&!MV.on&&(st.phase==='drive'||OWN.drv);if(gEl.hidden===gv)gEl.hidden=!gv;}
     if(TRN&&TRAIN)trainStep(dt,t);
     navTick();if(AR.on)arenaTick(dt,t);if(BOEFF)boefTick(dt,t);if(HE.on)heistTick(dt,t);if(FREE)hospTick(dt,t);if(WRLD)lakeTick(dt,t);if(TAXF)taxiTick(dt,t);if(TRKF)trkTick(dt,t);if(RWSF)rwsTick(dt,t);if(PC.on)pcTick(dt,t);
     if(NAV.on&&ROAM.on&&st.phase==='drive'){const n=nodes[st.ni];if(n&&n.nav&&n.decide&&!n.navSaid&&!st.turn){const [jx,jz]=nodePos(n),dd=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];if(dd<52&&dd>TR){n.navSaid=true;say(n.correct===LEFT(st.d)?rnd(['Bij het kruispunt naar links!','Hier straks naar links!']):rnd(['Bij het kruispunt naar rechts!','Hier straks naar rechts!']));}}}
     if(ROAM.on&&st.phase==='drive'&&!MONF&&!BOEFF&&!TAXF&&!RWSF&&!TRKF&&!NAV.on&&!MV.on){ROAM.t+=dt;if(ROAM.t>ROAM.wait&&!st.turn&&st.hold<=0){const n=nodes[st.ni];if(n){const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];if(dist>TR+5&&!startCall())ROAM.t=ROAM.wait-1.5;}}}
-    const [px,pz]=truckPose();const tY=TUN&&!AR.on&&Math.abs(st.hz)>.5&&TUN.in(px,pz)?TUN.y(pz):0;truck.position.set(px,AR.on?AR.y:HELF&&HL.m?HL.y:tY,pz);truck.rotation.y=Math.atan2(st.hx,st.hz)-Math.atan2(st.loV||0,Math.max(3,st.v));if(TRKF)trkFollow();if(AR.on)truck.rotation.x=AR.pitch;else if(TUN)truck.rotation.x=tY?-Math.atan(TUN.slope(pz)):0;
+    const [px,pz]=truckPose();const tY=TUN&&!AR.on&&Math.abs(st.hz)>.5&&TUN.in(px,pz)?TUN.y(pz):0;truck.position.set(px,AR.on?AR.y:HELF&&HL.m?HL.y:tY,pz);truck.rotation.y=Math.atan2(st.hx,st.hz)-Math.atan2((st.loV||0)*(st.v<0?-1:1),Math.max(3,Math.abs(st.v)));if(TRKF)trkFollow();if(AR.on)truck.rotation.x=AR.pitch;else if(TUN)truck.rotation.x=tY?-Math.atan(TUN.slope(pz)):0;
     if(TUN&&!TUN.st){TUN.st=1;TUN.stencil();}
     truck.userData.wheels.forEach(w=>w.rotation.x+=st.v*dt/(truck.userData.monster?1.15:.45));stepTraffic(dt);if(AMBF&&CR&&!ROAM.on){const qx=endP.x+DV[endP.d][0]*9,qz=endP.z+DV[endP.d][1]*9;traffic.forEach(c=>{if(!c.g.visible)return;const [cx,cz]=carPos(c);if(Math.hypot(cx-qx,cz-qz)<22)respawn(c);});}if(BOEFF&&CH.rbObj.length)traffic.forEach(c=>{if(!c.g.visible)return;const [cx,cz]=carPos(c);if(CH.rbObj.some(o=>Math.hypot(cx-o.position.x,cz-o.position.z)<14))respawn(c);});WBLK.length=0;stepWild(dt,t);stepZebra(dt,t);if(FREE)stepTrack(dt,t,st.x,st.z);stepWalkers(dt,t);stepGapers(dt,t);stepInd(dt,t);stepRainC(dt);if(AMBK)ambUpdate(dt,t);kidsUpdate(dt,t);
     if(LK&&mom&&!st.momIn&&st.t>1.1){st.momIn=true;const a=mom.g.position.clone(),b=new T.Vector3(px-1.5,.26,pz+.4);mom.mode='walk';mom.g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
