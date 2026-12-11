@@ -667,7 +667,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div class="coins" id="coinChip" aria-label="Sterren"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span class="coinNum">0</span></div>
     <div class="title"><div class="flogo" aria-label="Finn op missie"><b>FINN</b><span>OP MISSIE!</span></div><div class="sign"><div class="rods"><i></i><i></i></div><div class="bd"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Finn World Mission's</b><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23a" stroke="#d99400" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div></div>
     <div class="grow1"></div>
-    <div id="ver">v12.95 beta</div>
+    <div id="ver">v12.96 beta</div>
     <div id="shopUI" hidden>
       <div class="stop"><button class="sback" id="shopBack" aria-label="Terug"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbal" id="shopBal"></div></div>
       <div class="sheet2"><div class="sw" id="shopCols"></div><div class="row" id="shopItems"></div><div class="wlab">Stuur <small>voor deze auto</small></div><div class="wrow" id="shopWheels"></div><button class="buy" id="shopBuy" hidden></button></div><div id="shopWpv" hidden></div>
@@ -705,6 +705,7 @@ window.SpeechSynthesisUtterance=U;})();</script>
     <div id="mirrorFrame" hidden></div>
     <div class="dhud pad">
       <button class="roundbtn home" aria-label="Terug naar de garage"><svg viewBox="0 0 30 30"><path d="M4 15 L15 5 L26 15 M8 12 V25 H22 V12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="roundbtn" id="navX" hidden aria-label="Stop met de route" style="pointer-events:auto;background:#e0453a;margin-left:10px"><svg viewBox="0 0 30 30" width="26" height="26"><path d="M8 8 L22 22 M22 8 L8 22" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></button>
       <div class="track"><div class="trackline"></div><svg class="ticon end" id="tEnd" viewBox="-110 -100 220 150"></svg><svg class="ticon" id="tB" viewBox="-110 -90 220 140"></svg><svg class="ticon" id="tA" viewBox="-110 -90 220 140"></svg></div>
       <div class="coins"><svg viewBox="0 0 40 40" class="coinIcon"></svg><span id="dcoins">0</span></div>
     </div>
@@ -5998,7 +5999,7 @@ function openSettings(sure){$('sheetKick').textContent='Spel';$('sheetTitle').te
     <button class="sitm" data-reset="${sure?2:1}"><span class="sic" style="background:#e8453c"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stx"><b>${sure?'Weet je het zeker?':'Spel resetten'}</b><small>${sure?'Tik nog een keer om alle sterren en missies te wissen':'Wist alle sterren en gehaalde missies'}</small></span>${sure?'':CHV}</button>
     ${sure?'<div class="ssure"><button class="vpill sdel" data-reset="2">Ja, wis alles</button><button class="vpill" data-cancel>Nee, toch niet</button></div>':''}
   </div>
-  <div class="sfoot">Versie v12.95 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
+  <div class="sfoot">Versie v12.96 beta<br>Voice-over: Kirsten Meijer<br><span>Tekening van Sanne: Vecteezy.com · Boevenauto: &quot;130&quot; door mononofu (Sketchfab), CC BY 4.0 · Finn lopend: lijf van &quot;reda (from Amusnaw adventure)&quot; door zeroual.elmehdi en hoofd van &quot;Animated boy with star t-shirt&quot; door Chenzoss (beide Sketchfab, CC BY-NC 4.0), aangepast</span><div class="scopy"><b>&copy; 2026 M Production, Apeldoorn. All rights reserved.</b><br>Finn World Mission&#39;s and all of its content, including its code, graphics, characters, sounds and voice recordings, are protected by copyright. No part of this game may be copied, reproduced, distributed, modified or used in any other way without prior written permission from M Production.<br>Third-party content credited above remains the property of its respective owners and is used under their licences.</div></div>`;$('sheet').hidden=false;}
 const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',STOPI='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',DELI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',MUTEI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',BKUPI='<svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',BKDNI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',CHKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const VCATS=['Garage en menu','Onderweg','Politie','Politie en boef','Brandweer','Ambulance','Trein','Wasstraat'];
 function vCat(t){const k=VKEY(t);return PCAT[k]||(S.heardCat&&S.heardCat[k])||'Garage en menu';}
@@ -9680,26 +9681,47 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);g.setDrawRange(0,0);
     const tx=tex(64,128,(q,w,h)=>{q.clearRect(0,0,w,h);q.fillStyle='rgba(255,255,255,.45)';q.fillRect(3,0,4,h);q.fillRect(w-7,0,4,h);q.fillStyle='rgba(240,196,70,.42)';q.fillRect(7,0,w-14,h);q.fillStyle='rgba(255,255,255,.6)';q.beginPath();q.moveTo(16,h*.72);q.lineTo(w/2,h*.46);q.lineTo(w-16,h*.72);q.lineTo(w-16,h*.86);q.lineTo(w/2,h*.6);q.lineTo(16,h*.86);q.closePath();q.fill();});
     tx.wrapT=T.RepeatWrapping;const m=new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});const me=new T.Mesh(g,m);me.frustumCulled=false;me.renderOrder=2;me.visible=false;scene.add(me);return {me,m,tx,pos,uv,MX,t:0};})();
-  function routeTick(dt){const R2=ROUTE;R2.tx.offset.y-=dt*.9;R2.odo=(R2.odo||0)+Math.abs(st.v||0)*dt;const show=FD&&st.phase==='drive'&&!st.fdPark&&nodes&&nodes[st.ni]&&(!ROAM.on||NAV.on);R2.me.visible=!!show;if(!show)return;R2.t-=dt;if(R2.t>0)return;R2.t=0;
+  function routeTick(dt){const R2=ROUTE;R2.tx.offset.y-=dt*.9;R2.tt=(R2.tt||0)+dt;navXTick();if(ownRoute(R2,dt))return;R2.odo=(R2.odo||0)+Math.abs(st.v||0)*dt;const show=FD&&st.phase==='drive'&&!st.fdPark&&nodes&&nodes[st.ni]&&(!ROAM.on||NAV.on);R2.me.visible=!!show;if(!show)return;R2.t-=dt;if(R2.t>0)return;R2.t=0;
     /* route over de rechterrijbaan: hoeken worden mooie ronde bochten */
     const hl0=fdDims().hl,C=[];for(let k=st.ni;k<nodes.length&&C.length<40;k++){const q=nodes[k];if(q.end){C.push({e:1,x:endP.x+DV[RIGHT(endP.d)][0]*LO,z:endP.z+DV[RIGHT(endP.d)][1]*LO});break;}C.push({x:q.gx*B,z:q.gz*B});}
     if(!C.length){R2.me.visible=false;return;}
+    routeBuild(R2,C,[DV[st.d][0],DV[st.d][1]],[st.x+st.hx*hl0*.6,st.z+st.hz*hl0*.6]);}
+  function routeBuild(R2,C,din0,f0){
     const nd=(dx,dz)=>{const L=Math.hypot(dx,dz)||1;return [dx/L,dz/L];},rt=d=>[-d[1],d[0]];
-    let din=[DV[st.d][0],DV[st.d][1]];const K=[];
+    let din=din0;const K=[];
     for(let i=0;i<C.length;i++){const c=C[i];if(c.e){K.push({x:c.x,z:c.z,a:din,b:din});break;}
       const nx=C[i+1];const dout=nx?(nx.e?nd(nx.x-c.x,nx.z-c.z):nd(nx.x-c.x,nx.z-c.z)):din;const ri=rt(din),ro=rt(dout),dot=din[0]*dout[0]+din[1]*dout[1];
       if(dot>.7)K.push({x:c.x+ri[0]*LI,z:c.z+ri[1]*LI,a:din,b:dout});else if(dot<-.7){K.push({x:c.x+ri[0]*LI,z:c.z+ri[1]*LI,a:din,b:din});K.push({x:c.x+ro[0]*LI,z:c.z+ro[1]*LI,a:dout,b:dout});}
       else K.push({x:c.x+ri[0]*LI+ro[0]*LI,z:c.z+ri[1]*LI+ro[1]*LI,a:din,b:dout});din=dout;}
     /* start: vlak voor de auto, en snel invoegen op de rijbaan */
-    const f0=[st.x+st.hx*hl0*.6,st.z+st.hz*hl0*.6],P2=[f0];
+    const P2=[f0];
     {const k0=K[0],d0=k0.a,r0=rt(d0),lx=k0.x,lz=k0.z,along=(f0[0]-lx)*d0[0]+(f0[1]-lz)*d0[1],m=Math.min(-1,along+5);P2.push([lx+d0[0]*m,lz+d0[1]*m]);}
     K.forEach((k,i)=>{const turn=(k.a[0]*k.b[0]+k.a[1]*k.b[1])<.7;if(!turn){P2.push([k.x,k.z]);return;}
       const pv=P2[P2.length-1],nx=K[i+1]||k,Rr=Math.max(1.5,Math.min(7,Math.hypot(k.x-pv[0],k.z-pv[1])*.45,Math.hypot(nx.x-k.x,nx.z-k.z)*.45||7));
       const A=[k.x-k.a[0]*Rr,k.z-k.a[1]*Rr],Bq=[k.x+k.b[0]*Rr,k.z+k.b[1]*Rr];for(let q=0;q<=8;q++){const u=q/8,w0=(1-u)*(1-u),w1=2*u*(1-u),w2=u*u;P2.push([A[0]*w0+k.x*w1+Bq[0]*w2,A[1]*w0+k.z*w1+Bq[1]*w2]);}});
-    let n2=0,acc=0;const W=1.25,add2=(x,z,dx,dz)=>{if(n2>=R2.MX)return;const L=Math.hypot(dx,dz)||1,rx=-dz/L*W/2,rz=dx/L*W/2,y=gY(x,z)+.05;R2.pos.set([x-rx,y,z-rz,x+rx,y,z+rz],n2*6);R2.uv.set([0,(acc+R2.odo)/2.6,1,(acc+R2.odo)/2.6],n2*4);n2++;};
+    let n2=0,acc=0;const W=1.25,add2=(x,z,dx,dz)=>{if(n2>=R2.MX)return;const L=Math.hypot(dx,dz)||1,rx=-dz/L*W/2,rz=dx/L*W/2,y=gY(x,z)+.3+.06*Math.sin((acc+R2.odo)*.45-R2.tt*2.4);/* zwevend, met een zachte golf */R2.pos.set([x-rx,y,z-rz,x+rx,y,z+rz],n2*6);R2.uv.set([0,(acc+R2.odo)/2.6,1,(acc+R2.odo)/2.6],n2*4);n2++;};
     for(let i=0;i<P2.length-1;i++){const a=P2[i],b=P2[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);if(L<.05)continue;const N2=Math.max(1,Math.ceil(L/.9));for(let j=0;j<N2;j++){const u=j/N2;add2(a[0]+dx*u,a[1]+dz*u,dx,dz);acc+=L/N2;}if(i===P2.length-2)add2(b[0],b[1],dx,dz);}
     const g=R2.me.geometry;g.setDrawRange(0,Math.max(0,(n2-1)*6));g.attributes.position.needsUpdate=true;g.attributes.uv.needsUpdate=true;}
 
+  /* eigen auto: gele strook over de weg naar het doel (in plaats van de gele pijl) */
+  function ownRoute(R2,dt){const on=!!(OWN&&OWN.drv&&WLK.tgt&&!MCD.busy);if(!on){R2.own=null;return false;}R2.me.visible=true;
+    const SEG=BSEG.length?BSEG:MSEG;if(!SEG.length){R2.me.visible=false;return true;}
+    R2.ot=(R2.ot||0)-dt;if(!R2.own||R2.ot<=0||R2.own.tg!==WLK.tgt){R2.ot=.6;
+      const near=(px,pz)=>{let b=null;SEG.forEach(q=>{const ax=q[0]*B,az=q[1]*B,bx=q[2]*B,bz=q[3]*B,dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz,u=Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/L2)),qx=ax+dx*u,qz=az+dz*u,dd=Math.hypot(px-qx,pz-qz);if(!b||dd<b.dd)b={dd,q,x:qx,z:qz};});return b;};
+      const S=near(OWN.x,OWN.z),G=near(WLK.tgt[0],WLK.tgt[1]);if(!S||!G){R2.me.visible=false;return true;}
+      const hx=Math.sin(OWN.h),hz=Math.cos(OWN.h),K=(a,b)=>a+','+b,adj=new Map();SEG.forEach(q=>{const a=K(q[0],q[1]),b=K(q[2],q[3]);(adj.get(a)||adj.set(a,[]).get(a)).push([q[2],q[3]]);(adj.get(b)||adj.set(b,[]).get(b)).push([q[0],q[1]]);});
+      const ends=q=>[[q[0],q[1]],[q[2],q[3]]];let best=null;
+      const same=S.q===G.q;if(same&&((G.x-S.x)*hx+(G.z-S.z)*hz)>-2)best={c:0,path:[]};
+      ends(S.q).forEach(e0=>{const ex=e0[0]*B,ez=e0[1]*B,dd=Math.hypot(ex-S.x,ez-S.z),back=((ex-S.x)*hx+(ez-S.z)*hz)<0?B*1.2:0;
+        const dist=new Map([[K(...e0),0]]),prev=new Map(),q=[e0];while(q.length){const c=q.shift(),kc=K(...c);(adj.get(kc)||[]).forEach(n=>{const kn=K(...n);if(dist.has(kn))return;dist.set(kn,dist.get(kc)+1);prev.set(kn,c);q.push(n);});}
+        ends(G.q).forEach(g=>{const kg=K(...g);if(!dist.has(kg))return;const c=dd+back+dist.get(kg)*B+Math.hypot(g[0]*B-G.x,g[1]*B-G.z);if(!best||c<best.c){const path=[];let cur=g;while(cur){path.unshift(cur);cur=prev.get(K(...cur));}best={c,path};}});});
+      if(!best){R2.me.visible=false;return true;}
+      R2.own={tg:WLK.tgt,C:best.path.map(p=>({x:p[0]*B,z:p[1]*B})).concat([{e:1,x:G.x,z:G.z}]),S};}
+    const C=R2.own.C.slice();/* knooppunten die je al voorbij bent overslaan */while(C.length>1&&!C[0].e){const c=C[0],n=C[1],dx=n.x-c.x,dz=n.z-c.z,L=Math.hypot(dx,dz)||1;if(((OWN.x-c.x)*dx+(OWN.z-c.z)*dz)/L>-1&&Math.hypot(OWN.x-c.x,OWN.z-c.z)<B*.6){C.shift();R2.own.C.shift();}else break;}
+    const c0=C[0],hx=Math.sin(OWN.h),hz=Math.cos(OWN.h);let din=[c0.x-OWN.x,c0.z-OWN.z];const dl=Math.hypot(din[0],din[1]);if(dl<.5)din=[hx,hz];else{din=[din[0]/dl,din[1]/dl];/* recht houden op de rijbaan */if(Math.abs(din[0])>Math.abs(din[1]))din=[Math.sign(din[0]),0];else din=[0,Math.sign(din[1])];}
+    routeBuild(R2,C,din,[OWN.x+hx*(OWN.hl||2)*.6,OWN.z+hz*(OWN.hl||2)*.6]);return true;}
+  function navXTick(){const b=$('navX');if(!b)return;const show=!!(st.run&&((WLK.tgt&&(WLK.on||(OWN&&OWN.drv)))||(NAV.usr&&((NAV.on&&NAV.D===NAV.usr)||NAV.pend===NAV.usr))));if(b.hidden===show)b.hidden=!show;
+    if(!b.dataset.w){b.dataset.w=1;b.addEventListener('click',e=>{e.stopPropagation();WLK.tgt=null;ROUTE.own=null;if(NAV.usr&&(NAV.D===NAV.usr||NAV.pend===NAV.usr)){NAV.on=false;NAV.D=null;NAV.pend=null;nodes.length=Math.min(nodes.length,st.ni+1);}NAV.usr=null;b.hidden=true;try{sfx.pop();}catch(_){}say(rnd(['Oké, we stoppen met de route. Rij maar lekker rond!','Route gestopt. Je mag weer overal heen rijden.']));});}}
   function stepDrive(dt){if(st.hold>0){st.hold-=dt;st.v=0;return;}const G=st.gear||'D';if(st.lcT>0)st.lcT-=dt;if(G==='R'||st.v<-.01){reverseStep(dt,G);return;}const n=nodes[st.ni],target=G==='N'?0:LV.v*1.4;
     if(st.turn){const tr=st.turn;tr.phi=Math.min(Math.PI/2,tr.phi+Math.max(st.v,G==='N'?0:4)*dt/TR);const a=tr.phi,o=DV[tr.o],i=DV[tr.i];
       st.x=tr.c[0]+TR*(-Math.cos(a)*o[0]+Math.sin(a)*i[0]);st.z=tr.c[1]+TR*(-Math.cos(a)*o[1]+Math.sin(a)*i[1]);
@@ -9937,7 +9959,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     [0,.15,.3].forEach((d,i)=>tone([880,1100,1320][i],.12,'triangle',.08,d));say(D.arr);}
   function navGo(D){NAV.pend=null;
     if(D.site&&D.k==='wash'&&!MONF&&!SITES.some(q=>q.vis)){NAV.on=false;NAV.pend={wash:D};return;}
-    NAV.pend=D;say(rnd(['Daar gaan we heen! Volg de gele pijl.','Goed idee! Volg de gele pijl.','Op weg! Kijk goed naar de gele pijl.']));}
+    NAV.pend=D;NAV.usr=D;say(rnd(['Daar gaan we heen! Volg de gele strook.','Goed idee! Volg de gele strook.','Op weg! Kijk goed naar de gele strook.']));}
   function navTick(){const p=NAV.pend;if(!p||!ROAM.on||st.phase!=='drive'||st.turn||st.hold>0)return;const n=nodes[st.ni];if(!n||n.end||n.edge)return;
     const [jx,jz]=nodePos(n),dist=(jx-st.x)*DV[st.d][0]+(jz-st.z)*DV[st.d][1];if(dist<TR+5)return;if(st.choice!=null&&st.choice!==st.d)return;
     NAV.pend=null;if(p.wash){NAV.on=false;if(!startCall(p.wash.site)){NAV.pend=null;}return;}if(!navStart(p)){NAV.on=false;}}
@@ -10200,14 +10222,14 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   /* gele pijl op de grond vóór Finn (of vóór de auto), in de kijkrichting zodat hij altijd in beeld is; hij draait naar het doel en bolletjes wijzen de weg */
   function navArw(t,car){if(!WLK.arw)return;const px=car?OWN.x:WLK.x,pz=car?OWN.z:WLK.z;
     if(WLK.tgt&&Math.hypot(WLK.tgt[0]-px,WLK.tgt[1]-pz)<(car?9:6)){WLK.tgt=null;say(rnd(['Je bent er!','Gevonden! Je bent er.']));}
-    const on=!!WLK.tgt&&(car?!MCD.busy:!WLK.busy);WLK.arw.visible=on;if(WLK.dotG)WLK.dotG.visible=on;if(!on)return;
+    const on=!!WLK.tgt&&!car&&!WLK.busy;/* in de auto: geen pijl meer, de gele strook wijst de weg */WLK.arw.visible=on;if(WLK.dotG)WLK.dotG.visible=on;if(!on)return;
     const hd=car?OWN.h:WLK.h,ang=Math.atan2(WLK.tgt[0]-px,WLK.tgt[1]-pz),gy0=car?OWN.y:(WLK.gy!=null?WLK.gy:(WLK.boy?WLK.boy.g.position.y:0));
     const bo=(car?OWN.hl+3.2:3.4)+Math.sin(t*5)*.25,rx=Math.cos(hd),rz=-Math.sin(hd),sd=(Math.sin(ang)*rx+Math.cos(ang)*rz)<-.15?-1:1,lat=car?0:1.7*sd,ax=px+Math.sin(hd)*bo+rx*lat,az=pz+Math.cos(hd)*bo+rz*lat;/* lopen: iets opzij (naar de kant van het doel), anders staat Finn ervoor */
     if(!WLK.agT||t-WLK.agT>.15){WLK.agT=t;let y=null;try{y=walkGround(ax,az);}catch(e){}WLK.agY=(y!=null&&Math.abs(y-gy0)<.6)?Math.max(y,gy0):gy0;}
     WLK.arw.position.set(ax,WLK.agY+.1,az);WLK.arw.rotation.y=ang;WLK.arw.scale.setScalar(car?1.6:1);
     const fx=Math.sin(ang),fz=Math.cos(ang),dist=Math.hypot(WLK.tgt[0]-ax,WLK.tgt[1]-az),ph=(t*1.6)%1,sp=car?2.6:1.6;
     WLK.dots.forEach((d,i)=>{const u=(car?3.2:1.7)+(i+ph)*sp;d.visible=u<dist-2;d.position.set(ax+fx*u,WLK.agY+.08,az+fz*u);d.material.opacity=.9;d.scale.setScalar((car?1.5:1)*(1-(i+ph)/9*.5));});}
-  function walkGo(D){WLK.tgt=[D.x,D.z];say(rnd([`Daar gaan we heen! Volg de gele pijl naar ${D.nm}.`,`Goed idee! Volg de gele pijl naar ${D.nm}.`]));}
+  function walkGo(D){WLK.tgt=[D.x,D.z];const w=OWN&&OWN.drv?'gele strook':'gele pijl';say(rnd([`Daar gaan we heen! Volg de ${w} naar ${D.nm}.`,`Goed idee! Volg de ${w} naar ${D.nm}.`]));}
   /* auto's om Finn heen: hij kan er niet doorheen lopen (wel eruit, als een auto op hem stond) */
   function carDims(c){if(c._dm)return c._dm;const ry=c.g.rotation.y,sn=Math.abs(Math.sin(ry)),cs=Math.abs(Math.cos(ry));if(sn<.08||cs<.08){const bb=new T.Box3().setFromObject(c.g),ex=(bb.max.x-bb.min.x)/2,ez=(bb.max.z-bb.min.z)/2;if(ex>.3&&ez>.3&&ex<12&&ez<12){c._dm=sn<.08?[ez,ex]:[ex,ez];return c._dm;}}return [(c.len||4.4)/2+.15,1.05];}
   function walkCars(){const L=[];if(typeof traffic==='undefined')return L;for(const c of traffic){if(!c.g||!c.g.visible)continue;const p=c.g.position;if(Math.abs(p.x-WLK.x)>12||Math.abs(p.z-WLK.z)>12||Math.abs(p.y)>3)continue;const ry=c.g.rotation.y;const dm=carDims(c);L.push([p.x,p.z,Math.sin(ry),Math.cos(ry),dm[0]+.3,dm[1]+.3]);}
