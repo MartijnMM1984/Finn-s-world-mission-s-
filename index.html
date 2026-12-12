@@ -10242,12 +10242,12 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   /* spulletjes in Finns huis. Nieuwe dingen erbij? Eén regel toevoegen:
      f = bestand, h = hoogte in meters (of L = langste kant), u/v = plek op het tafelblad (-1..1 links/rechts, voor/achter), r = draaiing */
   const FHP=[
-    {f:'props/water.glb',h:.36,u:-.15,v:-.2,r:0},/* flesje water: 'WATER BOTEL' door Rana 3D Lab (Sketchfab) */
-    {f:'props/toast.glb',L:.3,u:0,v:.5,r:0},/* ontbijt: 'Breakfast Toast with Fried Egg' door Halabalo067 (Sketchfab, CC BY 4.0) */
-    {f:'props/bestek.glb',L:.26,u:.42,v:.5,r:0},/* bestek: 'Cutlery Set' door Trace of Humanity (Sketchfab, CC BY 4.0) */
+    {f:'props/water.json',h:.36,u:-.15,v:-.2,r:0},/* flesje water: 'WATER BOTEL' door Rana 3D Lab (Sketchfab) */
+    {f:'props/toast.json',L:.3,u:0,v:.5,r:0},/* ontbijt: 'Breakfast Toast with Fried Egg' door Halabalo067 (Sketchfab, CC BY 4.0) */
+    {f:'props/bestek.json',L:.26,u:.42,v:.5,r:0},/* bestek: 'Cutlery Set' door Trace of Humanity (Sketchfab, CC BY 4.0) */
   ];
   function fhProps(){const tb=FH.table2;if(!tb||FH.propsDone||!THREE.GLTFLoader)return;FH.propsDone=1;tb.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(tb),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());
-    FHP.forEach(P=>{fetch(P.f).then(r=>r.arrayBuffer()).then(buf=>new THREE.GLTFLoader().parse(buf,'',gl=>{const m=gl.scene;m.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(m),s2=b2.getSize(new T.Vector3()),c2=b2.getCenter(new T.Vector3()),k=P.L?P.L/Math.max(s2.x,s2.y,s2.z,1e-4):P.h/Math.max(s2.y,1e-4);
+    FHP.forEach(P=>{carData(P.f).then(buf=>new THREE.GLTFLoader().parse(buf,'',gl=>{const m=gl.scene;m.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(m),s2=b2.getSize(new T.Vector3()),c2=b2.getCenter(new T.Vector3()),k=P.L?P.L/Math.max(s2.x,s2.y,s2.z,1e-4):P.h/Math.max(s2.y,1e-4);
         const w=new T.Group();m.position.set(-c2.x,-b2.min.y,-c2.z);w.add(m);w.scale.setScalar(k);w.rotation.y=P.r||0;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};}});
         const wp=new T.Vector3(c.x+P.u*sz.x/2*.8,bb.max.y+.003,c.z+P.v*sz.z/2*.8);FH.I.g.worldToLocal(wp);w.position.copy(wp);FH.I.g.add(w);(FH.props=FH.props||[]).push(w);},e=>console.warn(P.f,e))).catch(e=>console.warn(P.f,e));});}
 
@@ -10256,7 +10256,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
     const big=FH.sofas.map(o=>new T.Box3().setFromObject(o)).sort((a,b)=>{const v=x=>{const q=x.getSize(new T.Vector3());return q.x*q.y*q.z;};return v(b)-v(a);})[0],sc=big.getCenter(new T.Vector3()),tc=new T.Box3().setFromObject(FH.table).getCenter(new T.Vector3());
     let dx=tc.x-sc.x,dz=tc.z-sc.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const I=FHL,k=I.IK;let px=tc.x+dx*Math.max(1.6,L*1.05),pz=tc.z+dz*Math.max(1.6,L*1.05);
     px=I.IX+k*Math.max(.55,Math.min(6.5,(px-I.IX)/k));pz=I.IZ+k*Math.max(-5.05,Math.min(-.35,(pz-I.IZ)/k));
-    fetch('props/tv.glb').then(r=>r.arrayBuffer()).then(buf=>new THREE.GLTFLoader().parse(buf,'',gl=>{const m=gl.scene;m.updateMatrixWorld(true);const G=new T.Group(),K=3.2;
+    carData('props/tv.json').then(buf=>new THREE.GLTFLoader().parse(buf,'',gl=>{const m=gl.scene;m.updateMatrixWorld(true);const G=new T.Group(),K=3.2;
       m.traverse(o=>{if(o.isMesh){o.castShadow=true;FH.tv.parts=(FH.tv.parts||[]).concat(o);}});m.scale.setScalar(K);
       const cab=new T.Mesh(new T.BoxGeometry(1.95,.5,.55),STD('#8a5a32',{roughness:.75}));cab.position.y=.25;cab.castShadow=true;cab.receiveShadow=true;G.add(cab);m.position.y=.5;G.add(m);
       /* scherm: zwart als hij uit is, filmpje als hij aan is */const cv=document.createElement('canvas');cv.width=256;cv.height=128;const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;
@@ -10274,9 +10274,9 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
   function fhOk(x,z){const I=FHL,k=I.IK,lx=(x-I.IX)/k,lz=(z-I.IZ)/k;const R=(a,b,c,d)=>lx>a&&lx<b&&lz>c&&lz<d;/* woonkamer, twee doorgangen, slaapkamer, keuken */return R(.3,6.85,-5.3,-.1)||R(6.8,7.35,-4.2,-3.4)||R(6.8,7.35,-1.15,-.35)||R(7.3,11.6,-6.75,-3.15)||R(7.3,10.95,-2.6,.95);}
   function fhIn(){if(FH.in)return;BINP&&BINP.then(P=>{});const I=FHL,k=I.IK;if(!FH.I){const g=new T.Group();g.position.set(I.IX,I.IY,I.IZ);scene.add(g);FH.I={g};/* het binnenhuis zweeft hoog boven de stad, met een groot grasveld eromheen */
       const gr=new T.Mesh(new T.PlaneGeometry(700,700),STD('#7cc86a',{roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.set(8,-.02,-3);gr.receiveShadow=true;g.add(gr);
-      initBinnen().then(P=>{if(!P)return;const inner=new T.Group();inner.scale.setScalar(k);inner.position.y=.32*k;const seen=new Set();P.forEach(p=>{if(p.m&&p.m.color&&!seen.has(p.m)){seen.add(p.m);const PQ={parquet_a:'#a8784c',parquet_b:'#966a42',parquet_c:'#b38253'}[p.n];/* houten vloer: warm en wat donkerder */if(PQ)p.m.color.set(PQ).convertSRGBToLinear();else p.m.color.multiplyScalar(.8);}/* iets minder fel in het zonlicht */const m=new T.Mesh(p.g,p.m);m.castShadow=p.g.boundingSphere.radius<3;m.receiveShadow=true;
+      initBinnen().then(P=>{if(!P)return;const inner=new T.Group();inner.scale.setScalar(k);inner.position.y=.32*k;const seen=new Set();P.forEach(p=>{if(p.m&&p.m.color&&!seen.has(p.m)){seen.add(p.m);const PQ={parquet_a:'#a8784c',parquet_b:'#966a42',parquet_c:'#b38253',table_claire:'#9c7046'}[p.n];/* eettafel: warm eikenhout i.p.v. wit *//* houten vloer: warm en wat donkerder */if(PQ)p.m.color.set(PQ).convertSRGBToLinear();else p.m.color.multiplyScalar(.8);}/* iets minder fel in het zonlicht */const m=new T.Mesh(p.g,p.m);m.castShadow=p.g.boundingSphere.radius<3;m.receiveShadow=true;
           if(p.n==='porte'){/* de voordeur binnen: op een scharnier, zodat je hem dicht en open kunt tikken */const pv=new T.Group();pv.position.set(0,0,-4.28);m.position.set(0,0,4.28);pv.add(m);inner.add(pv);FH.door2={pv,m,shut:0,want:0};return;}
-          if(p.n==='canape')(FH.sofas=FH.sofas||[]).push(m);if(p.n==='drap'||p.n==='couverture')(FH.beds=FH.beds||[]).push(m);if(p.n==='table_noire')FH.table=m;if(p.n==='table_claire')FH.table2=m;inner.add(m);});g.add(inner);FH.inner=inner;WLK.solid=null;g.updateMatrixWorld(true);fhProps();fhTV();});}
+          if(p.n==='canape')(FH.sofas=FH.sofas||[]).push(m);if(p.n==='drap'||p.n==='couverture')(FH.beds=FH.beds||[]).push(m);if(p.n==='table_noire')FH.table=m;if(p.n==='table_claire')FH.table2=m;if(p.n==='chaise')(FH.chairs=FH.chairs||[]).push(m);inner.add(m);});g.add(inner);FH.inner=inner;WLK.solid=null;g.updateMatrixWorld(true);fhProps();fhTV();});}
     if(!FH.tapOn){FH.tapOn=1;/* op het hele scherm luisteren (vóór andere knoppen/lagen), knoppen zelf overslaan */let d0=null;const skip=e=>e.target&&e.target.closest&&e.target.closest('button,#wStk,#walkHud button,.roundbtn');
       window.addEventListener('pointerdown',e=>{d0=FH.in&&!skip(e)?[e.clientX,e.clientY,performance.now()]:null;},true);
       window.addEventListener('pointerup',e=>{if(!d0||!FH.in)return;const ok=Math.hypot(e.clientX-d0[0],e.clientY-d0[1])<18&&performance.now()-d0[2]<700;d0=null;if(ok)fhTap(e.clientX,e.clientY);},true);}
@@ -10287,7 +10287,7 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
 
   /* binnen tikken: op de deur = dicht/open, op de bank = gaan zitten */
   function fhTap(cx,cy){if(!FH.in||!FH.inner)return false;const el=rd.domElement,r=el.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1),cam);
-    const D2=FH.door2,TVp=(FH.tv&&FH.tv.parts)||[],objs=(FH.sofas||[]).concat(FH.beds||[],D2?[D2.m]:[],TVp);const h=rc.intersectObjects(objs,false)[0];if(!h)return false;if(TVp.includes(h.object)){fhTVtoggle();return true;}
+    const D2=FH.door2,TVp=(FH.tv&&FH.tv.parts)||[],objs=(FH.sofas||[]).concat(FH.beds||[],FH.chairs||[],D2?[D2.m]:[],TVp);const h=rc.intersectObjects(objs,false)[0];if(!h)return false;if(TVp.includes(h.object)){fhTVtoggle();return true;}
     if(D2&&h.object===D2.m){D2.want=D2.want?0:1;try{tone(D2.want?150:220,.18,'square',.05,0,D2.want?90:140);}catch(e){}if(D2.want)say(rnd(['Deur dicht!','Zo, de deur is dicht.']));return true;}
     const p=h.point,isBed=(FH.beds||[]).includes(h.object);if(Math.hypot(p.x-WLK.x,p.z-WLK.z)>(isBed?9:7)){say(isBed?'Loop eerst naar je bed toe.':'Loop eerst naar de bank toe.');return true;}
     if(isBed){/* in bed liggen: lengte van het bed opzoeken, hoofd bij de kant die het dichtst bij een muur staat */const bb=new T.Box3();FH.beds.forEach(o=>bb.union(new T.Box3().setFromObject(o)));const c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());
@@ -10296,10 +10296,11 @@ const myBeac=blinkers.slice(bl0);const beacL=[];if(NIGHT){[-1,1].forEach(k=>{con
       const fx=alongX?dir:0,fz=alongX?0:dir,L=WBH*.98,hx=alongX?head+dir*.35:c.x,hz=alongX?c.z:head+dir*.35;const top=bb.max.y;
       WLK.sit={lie:true,x:hx+fx*L,z:hz+fz*L,y:top+.12,h:Math.atan2(fx,fz),bx:c.x,bz:c.z};WLK.x=WLK.sit.x;WLK.z=WLK.sit.z;WLK.h=WLK.sit.h;WLK.hL=null;WLK.v=0;try{sfx.pop();}catch(e){}
       say(rnd(['Welterusten, Finn!','Lekker in bed. Slaap lekker!','Even een dutje doen.']));return true;}
-    const tb=new T.Vector3();if(FH.table){new T.Box3().setFromObject(FH.table).getCenter(tb);}else tb.set(WLK.x,0,WLK.z);
-    let dx=tb.x-p.x,dz=tb.z-p.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const sx=p.x+dx*.35,sz=p.z+dz*.35;
-    const rd2=new T.Raycaster(new T.Vector3(sx,p.y+2,sz),new T.Vector3(0,-1,0),0,4),hs=rd2.intersectObjects(FH.sofas,false)[0];const sy=hs?hs.point.y:p.y;
-    WLK.sit={x:sx,z:sz,y:sy,h:Math.atan2(dx,dz)};WLK.x=sx;WLK.z=sz;WLK.h=WLK.sit.h;WLK.hL=null;WLK.v=0;try{sfx.pop();}catch(e){}say(rnd(['Lekker zitten!','Hè hè, even uitrusten.','Wat zit die bank lekker!']));return true;}
+    const isChair=(FH.chairs||[]).includes(h.object),tb=new T.Vector3(),tbl=isChair?FH.table2:FH.table;if(tbl){new T.Box3().setFromObject(tbl).getCenter(tb);}else tb.set(WLK.x,0,WLK.z);
+    /* stoel aan de eettafel: midden op de zitting, met het gezicht naar de tafel */const cc=isChair?new T.Box3().setFromObject(h.object).getCenter(new T.Vector3()):p;
+    let dx=tb.x-cc.x,dz=tb.z-cc.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const sx=cc.x+dx*(isChair?.12:.35),sz=cc.z+dz*(isChair?.12:.35);
+    const rd2=new T.Raycaster(new T.Vector3(sx,p.y+2,sz),new T.Vector3(0,-1,0),0,4),hs=rd2.intersectObjects(isChair?FH.chairs:FH.sofas,false)[0];const sy=hs?hs.point.y:p.y;
+    WLK.sit={x:sx,z:sz,y:sy,h:Math.atan2(dx,dz)};WLK.x=sx;WLK.z=sz;WLK.h=WLK.sit.h;WLK.hL=null;WLK.v=0;try{sfx.pop();}catch(e){}say(isChair?rnd(['Eet smakelijk!','Mmm, ontbijt!','Aan tafel!']):rnd(['Lekker zitten!','Hè hè, even uitrusten.','Wat zit die bank lekker!']));return true;}
   function fhSitTick(){if(!WLK.sit)return;const S=WLK.sit;if(Math.hypot(WLK.fwd||0,WLK.stk||0)>.3||!FH.in){/* opstaan: een stapje naar voren */const fx=Math.sin(S.h),fz=Math.cos(S.h);WLK.sit=null;if(S.lie){WLK.x=S.x+fx*.8;WLK.z=S.z+fz*.8;}else{WLK.x=S.x+fx*.9;WLK.z=S.z+fz*.9;}WLK.gy=FHL.IY+.32*FHL.IK;return;}
     WLK.x=S.x;WLK.z=S.z;WLK.h=S.h;WLK.v=0;WLK.rs=0;}
   function fhSitPose(){const S=WLK.sit,R=WLK.boy;if(!S||!R)return;const B=R.B,r=(b,x,y,z,an)=>boyRw(R,b,x,y,z,an);if(S.lie){r(B.LeftArm,0,0,1,.25);r(B.RightArm,0,0,1,-.25);R.g.position.set(S.x,S.y,S.z);return;}
