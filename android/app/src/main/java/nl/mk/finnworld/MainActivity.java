@@ -205,6 +205,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 catch (Exception e) { weg = false; saveText = null; jsRaw("window.__finnSaved&&window.__finnSaved(false)"); }
             });
         }
+        /** 'Ja, stoppen' in het spel: spel stil en de app naar de achtergrond (blijft in het geheugen). */
+        @JavascriptInterface public void quit() { ui.post(() -> naarAchtergrond()); }
         @JavascriptInterface public boolean speaking() { return tts != null && tts.isSpeaking(); }
     }
 
