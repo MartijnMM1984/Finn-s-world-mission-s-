@@ -1,6 +1,7 @@
 package nl.mk.finnworld;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -34,6 +35,7 @@ import java.util.Locale;
  * Finn World Mission's als Android-app.
  * - Opent het spel van GitHub Pages, dus updates van het spel komen er vanzelf in.
  * - Bij het opstarten alleen de openingsplaat van het spel (zwart tot de pagina er is).
+ * - Terugknop: eerst terug in het spel, in het hoofdmenu vragen of je wilt stoppen; de app blijft dan in het geheugen.
  * - De ingebouwde browser van Android kan niet praten; de stem loopt daarom via Android zelf (FinnTTS).
  */
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
@@ -206,9 +208,32 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         @JavascriptInterface public boolean speaking() { return tts != null && tts.isSpeaking(); }
     }
 
+    /** Terugknop: eerst een stap terug in het spel; in het hoofdmenu vragen of je wilt stoppen. */
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack(); else stopHelemaal();
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("(window.__finnBack?window.__finnBack():false)", r -> {
+            if ("true".equals(r)) return;
+            vraagStoppen();
+        });
+    }
+
+    AlertDialog vraag;
+    void vraagStoppen() {
+        if (vraag != null && vraag.isShowing()) return;
+        vraag = new AlertDialog.Builder(this)
+            .setTitle("Stoppen met spelen?")
+            .setMessage("Het spel blijft klaarstaan. Open je de app weer, dan speel je meteen verder.")
+            .setPositiveButton("Ja, stoppen", (d, w) -> naarAchtergrond())
+            .setNegativeButton("Nee, verder spelen", null)
+            .create();
+        vraag.show();
+    }
+
+    /** Spel stil zetten en de app naar de achtergrond: hij blijft in het geheugen, zodat je direct verder kunt. */
+    void naarAchtergrond() {
+        stil();
+        moveTaskToBack(true);
     }
 
     /** Geluid en spel meteen stil zetten (muziek, motor, stem). */
@@ -224,9 +249,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     }
 
     @Override protected void onPause() { super.onPause(); stil(); }
-    @Override protected void onResume() { super.onResume(); if (web != null) { web.onResume(); web.resumeTimers(); } }
-    // Verlaat je de app (thuisknop, andere app, scherm uit), dan sluit hij helemaal af.
-    @Override protected void onStop() { super.onStop(); if (!weg && !isChangingConfigurations() && !isFinishing()) stopHelemaal(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) { web.onResume(); web.resumeTimers(); jsRaw("window.__finnResume&&window.__finnResume()"); } }
+    // Verlaat je de app (thuisknop, andere app, scherm uit), dan staat het spel stil (geluid uit) maar blijft het in het geheugen.
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }
     @Override protected void onDestroy() {
         if (tts != null) tts.shutdown();
