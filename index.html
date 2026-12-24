@@ -5023,7 +5023,7 @@ function slimScene(scene){slimPatch();scene.updateMatrixWorld=function(force){if
     const n=++SLIM.fr,C=this.children;for(let i=0,l=C.length;i<l;i++){const o=C[i],v=o.visible;
       if(o.__sv===v&&(o.__fz>20||!v)&&(n+i)%(v?8:16)&&((n+i)%8%3||slimSame(o)))continue;
       /* auto's en mensen die ver weg en buiten beeld zijn: alleen hun plek, de onderdelen af en toe */if(v&&o.__off&&(n+i)%6){if(!slimSame(o)){slimKeep(o);o.matrixWorld.multiplyMatrices(this.matrixWorld,o.matrix);o.__nw=true;}continue;}
-      if(slimUpd(o,false)){o.__fz=0;o.__ws=undefined;}else o.__fz=(o.__fz||0)+1;o.__sv=v;}};}
+      if(slimUpd(o,false)){o.__fz=0;o.__wsp=undefined;}else o.__fz=(o.__fz||0)+1;o.__sv=v;}};}
 /* bol om een stilstaande groep; null = nooit overslaan (lampen, bewegende poppetjes, ...) */
 function slimSphere(o){const B=new THREE.Box3(),b=new THREE.Box3(),s=new THREE.Sphere();let bad=false;o.__nf=false;o.traverse(q=>{if(bad)return;if(q.material&&q.material.fog===false)o.__nf=true;/* wolken, gloed: ook ver weg te zien */if(q.isLight||q.isCamera||q.isSkinnedMesh||q.isPoints||q.isLine){bad=true;return;}
     if(q.isSprite){const k=q.matrixWorld.getMaxScaleOnAxis();if(q.material&&q.material.sizeAttenuation===false||q.material&&q.material.depthTest===false&&q.renderOrder>90){bad=true;return;}s.center.setFromMatrixPosition(q.matrixWorld);s.radius=k*1.5;s.getBoundingBox(b);B.union(b);return;}
@@ -5038,7 +5038,7 @@ function slimDraw(rd,scene,cam,sun){if(!SLIM.on||!SLIM.base){rd.render(scene,cam
   F.setFromProjectionMatrix(SLIM.M.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const SF=sun&&sun.castShadow&&sun.shadow.map?sun.shadow.getFrustum():null,C=scene.children;let bud=12;
   for(let i=0,l=C.length;i<l;i++){const o=C[i];if(!o.visible)continue;const mv=!(o.__fz>20);let w;
     if(mv){if(o.__mr===undefined||SLIM.fr>o.__mt){if(bud--<=0)continue;o.__mr=slimReach(o);o.__mt=SLIM.fr+400+i%200;}if(o.__mr<0)continue;w=SLIM.W;w.center.setFromMatrixPosition(o.matrixWorld);w.radius=o.__mr;}
-    else{w=o.__ws;if(w===undefined){if(bud--<=0)continue;w=o.__ws=slimSphere(o);}if(w===null)continue;}
+    else{w=o.__wsp;if(w===undefined){if(bud--<=0)continue;w=o.__wsp=slimSphere(o);}if(w===null)continue;}
     let hide=false;const D=w.center.distanceTo(cp);
     if(in1){if(!(o.__l1t>SLIM.fr-60)){o.__l1t=SLIM.fr+(i%20);let a=false;o.traverse(q=>{if(q.layers.mask&2)a=true;});o.__l1=a;}hide=!o.__l1;}
     if(!hide&&!((o.__nf||w.radius>14||D-w.radius<far)&&F.intersectsSphere(w))){S.center.copy(w.center);S.radius=w.radius+8;hide=!(SF&&SF.intersectsSphere(S));}
